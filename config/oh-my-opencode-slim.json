@@ -16,7 +16,7 @@
       },
       "oracle": {
         "model": "openai/gpt-6.2-sol",
-        "variant": "xhigh",
+        "variant": "high",
         "description": "Catch-all technical reviewer, senior problem solver, and builder for substantial or high-risk fixes.",
         "orchestratorPrompt": "Use @oracle for technical review and strategic/root-cause analysis, and also for substantial, difficult, or high-risk technical fixes that benefit from senior judgment. A review task remains read-only under its selected procedure. For clear ordinary technical implementation, @fixer is the default builder.",
         "skills": [
@@ -34,7 +34,7 @@
       },
       "explorer": {
         "model": "openai/gpt-6-luna",
-        "variant": "low",
+        "variant": "medium",
         "description": "Unified codebase, documentation, and domain research specialist.",
         "orchestratorPrompt": "Use @explorer for codebase discovery and research with its configured research and lore-research skills; it is not limited to grep or code navigation. Keep implementation and review assignments with their matching specialists.",
         "skills": [
@@ -47,8 +47,8 @@
         ]
       },
       "designer": {
-        "model": "openai/gpt-6.2-sol",
-        "variant": "high",
+        "model": "openai/gpt-6.2-astra",
+        "variant": "low",
         "description": "Visual/UI design and modeling specialist; owns visual direction and can implement assigned design work.",
         "orchestratorPrompt": "Use @designer for visual/UI direction, UX, visual review, and modeling work where visual design judgment is central. @creator can directly produce creative assets and @craftsman can handle complex creative refinement; include @designer when visual direction or review is needed rather than treating it as the sole agent permitted to work on visual artifacts.",
         "skills": [
@@ -102,7 +102,7 @@
         "variant": "high"
       },
       "oracle": {
-        "model": "ollama-cloud/glm-5.3",
+        "model": "ollama-cloud/glm-5.4",
         "variant": "high"
       },
       "explorer": {
@@ -114,7 +114,7 @@
         "variant": "high"
       },
       "fixer": {
-        "model": "ollama-cloud/beam",
+        "model": "ollama-cloud/glm-5.4",
         "variant": "high"
       },
       "craftsman": {
