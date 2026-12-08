@@ -52,3 +52,25 @@ Run the isolated setup contract suite with:
 ```sh
 node --test scripts/tests/setup-opencode.test.mjs
 ```
+
+
+## Freehand setup
+
+Freehand discovers personal skills only from `~/.freehand/skills` (or `$FREEHAND_HOME/skills`),
+so this script links each skill directory found in this repository — `.agents/skills`,
+`skills`, and every `plugins/*/skills` that contains a `SKILL.md` — into that directory,
+one link per skill name, letting a later root replace an earlier one of the same name.
+
+```sh
+./scripts/setup-freehand.py            # preview; performs no writes
+./scripts/setup-freehand.py --apply   # create the missing links
+```
+
+Idempotent: rerunning only adds missing links, refuses conflicting or non-symlink paths,
+and leaves correct links untouched. Run it again after adding a skill to a plugin.
+
+It also links `COMMON.md` as `~/.freehand/AGENTS.md`, the global instructions Freehand
+injects into every session — the same shared guidance OpenCode gets via its own
+`AGENTS.md` link.
+
+Tests: `python3 scripts/tests/test_setup_freehand.py` (offline).
