@@ -125,8 +125,32 @@
         "model": "ollama-cloud/inkling-2-small",
         "variant": "medium"
        }
+    },
+    "local": {
+      "extends": "openai",
+      "orchestrator": {
+        "model": "ollama/qwen4:latest"
+      },
+      "oracle": {
+        "model": "ollama/qwen4:latest"
+      },
+      "explorer": {
+        "model": "ollama/qwen4:latest"
+      },
+      "designer": {
+        "model": "ollama/qwen4:latest"
+      },
+      "fixer": {
+        "model": "ollama/qwen4:latest"
+      },
+      "craftsman": {
+        "model": "ollama/qwen4:latest"
+       },
+      "creator": {
+        "model": "ollama/qwen4:latest"
+       }
     }
-  },
+   },
   "agents": {
     "craftsman": {
       "description": "High-powered creative reviewer and refiner for complex work requiring imaginative, sustained iteration.",
