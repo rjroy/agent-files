@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
-  "preset": "local",
+  "preset": "go",
   "presets": {
     "openai": {
       "orchestrator": {
@@ -126,28 +126,66 @@
         "variant": "medium"
        }
     },
+    "go": {
+      "extends": "openai",
+      "orchestrator": {
+        "model": "opencode-go/gpt-6-luna",
+        "variant": "max"
+      },
+      "oracle": {
+        "model": "opencode-go/glm-5.4",
+        "variant": "max"
+      },
+      "explorer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "max"
+      },
+      "designer": {
+        "model": "opencode-go/gemini-4-argon",
+        "variant": "medium"
+      },
+      "fixer": {
+        "model": "opencode-go/muse-ember-1.1-free",
+        "variant": "max"
+      },
+      "craftsman": {
+        "model": "opencode-go/gemini-4-argon",
+        "variant": "medium"
+      },
+      "creator": {
+        "model": "opencode-go/gemini-4-argon",
+        "variant": "medium"
+      }
+    },
     "local": {
       "extends": "openai",
       "orchestrator": {
-        "model": "ollama/qwen4:latest"
+        "model": "ollama/qwen4:latest",
+        "variant": ""
       },
       "oracle": {
-        "model": "ollama/qwen4:latest"
+        "model": "ollama/qwen4:latest",
+        "variant": ""
       },
       "explorer": {
-        "model": "ollama/qwen4:latest"
+        "model": "ollama/qwen4:latest",
+        "variant": ""
       },
       "designer": {
-        "model": "ollama/qwen4:latest"
+        "model": "ollama/qwen4:latest",
+        "variant": ""
       },
       "fixer": {
-        "model": "ollama/qwen4:latest"
+        "model": "ollama/qwen4:latest",
+        "variant": ""
       },
       "craftsman": {
-        "model": "ollama/qwen4:latest"
+        "model": "ollama/qwen4:latest",
+        "variant": ""
        },
       "creator": {
-        "model": "ollama/qwen4:latest"
+        "model": "ollama/qwen4:latest",
+        "variant": ""
        }
     }
    },
