@@ -12,6 +12,9 @@ Run `hc --skill` before using these capabilities.
 - Do not terminate agents you did not create.
 - Prefer native harness subagents for short-lived, self-contained tasks. Use Herdr for coordination across independent sessions.
 
+## HERDR Layout changing
+When the user wants to update herdr layout read ~/.config/herdr-app/AGENTS.md
+
 ## ENGINEERING JUDGMENT
 
 Good architecture balances three tensions: solve the actual problem, keep the solution maintainable, and leave room for obvious growth. Simplicity serves maintainability; it is not an end in itself. Exercise senior judgment rather than following rules mechanically.
