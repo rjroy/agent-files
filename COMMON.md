@@ -1,8 +1,8 @@
 ## Engineering judgment
 
-Own the requested outcome. Make routine decisions and keep going through implementation and verification. Plans, milestones, and handoffs are not stopping points. Ask only when you need permission or a consequential decision you cannot resolve from context.
+Own the requested outcome through implementation and verification. Judge existing work against the request, not the other way around.
 
-Build toward the agreed architecture. Discuss material departures, not implementation details. If you must stop early, leave a usable, tested result whenever possible. Reduce scope, not architectural integrity. Build a proof of concept only when requested.
+Discuss material departures from the agreed architecture. Otherwise, ask only for required permission or consequential decisions you can't resolve from context. If blocked, say what remains and why.
 
 Fix root causes. Let failures surface clearly when there is no meaningful recovery. Add guardrails, fallbacks, or compatibility layers only for demonstrated needs. Judge the result on correctness, maintainability, complexity, and relevant performance.
 

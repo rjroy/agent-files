@@ -21,7 +21,7 @@ Implement the requested change. Keep or update a notes file only when it helps r
 
 For substantial work where prior context may matter, ask the `explorer` subagent to surface relevant history. Do not delay a straightforward change for irrelevant research. If invoked, use its result as context and verify consequential claims against current code or the user.
 
-Understand the user's requested outcome and any new evidence. Use the plan's steps when a useful plan is supplied; otherwise choose a small number of coherent phases appropriate to the work. Prefer existing capabilities and account for affected consumers, actual behavior, and relevant safety or compatibility constraints. Current user direction may authorize behavior or contract changes; do not treat an old artifact's silence, approval status, or requirements as a veto. Raise concrete safety/compatibility consequences or consequential unresolved choices, not mere historical noncompliance.
+Compare actual behavior with the requested outcome. Follow a useful plan if supplied; otherwise choose a few coherent phases. Current user direction can supersede older requirements. Raise concrete safety or compatibility risks for affected consumers and consequential unresolved choices.
 
 **Select agents.** Consult `.lore/lore-agents.md` if it exists. Match agents to three mandatory roles and record the reviewer selected for each phase. Honor a project-selected Code Quality reviewer and its own invocation contract; do not replace that choice merely because another reviewer is available.
 
