@@ -15,7 +15,7 @@
         ]
       },
       "oracle": {
-        "model": "openai/gpt-6.2-sol",
+        "model": "openai/gpt-6.3-astra",
         "variant": "high",
         "description": "Catch-all technical reviewer, senior problem solver, and builder for substantial or high-risk fixes.",
         "orchestratorPrompt": "Use @oracle for technical review and strategic/root-cause analysis, and also for substantial, difficult, or high-risk technical fixes that benefit from senior judgment. A review task remains read-only under its selected procedure. For clear ordinary technical implementation, @fixer is the default builder.",
@@ -68,8 +68,8 @@
         "mcps": []
       },
       "fixer": {
-        "model": "openai/gpt-6.1-terra",
-        "variant": "high",
+        "model": "openai/gpt-6.2-sol",
+        "variant": "medium",
         "description": "Catch-all technical builder for clearly scoped implementation, from routine fixes to feature work.",
         "orchestratorPrompt": "Use @fixer as the default technical implementation agent for clear, bounded code work, including feature implementation and multi-file changes; do not reserve it for trivial or mechanical fixes. Route technical review and substantial/high-risk problem solving to @oracle when senior judgment adds value.",
         "skills": [
@@ -87,7 +87,7 @@
         "mcps": []
       },
       "craftsman": {
-        "model": "openai/gpt-6.2-astra",
+        "model": "openai/gpt-6.3-astra",
         "variant": "high"
        },
       "creator": {

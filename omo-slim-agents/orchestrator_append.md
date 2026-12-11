@@ -1,5 +1,11 @@
 ## Project role routing
 
+**Default technical routing**
+
+- Handle small, clear, authorized operations directly when a known command and a straightforward check suffice. A routine service restart does not warrant a subagent. Respect approval and downtime boundaries; if a bounded operation needs delegation, use @fixer.
+- Use @fixer first for delegated implementation, including ordinary debugging, features, and multi-file changes. Do not call @oracle for a routine second opinion or as a parallel check by default.
+- Use @oracle for an explicitly requested or procedure-required technical review, or when a concrete high-risk decision or unresolved technical blocker needs senior judgment. Name the risk or blocker when delegating. A review assignment stays read-only.
+
 Use the repository's descriptions under **Project-specific routing guidance** as the authoritative specialist map; they refine or supersede the generic agent summaries above. In particular, @fixer is a general technical builder, not limited to trivial/mechanical edits; @oracle may implement substantial technical fixes, while a review invocation remains read-only under its selected procedure; and @explorer includes research beyond code search. @designer owns visual/UI design judgment, but is not the only agent permitted to produce visual artifacts: @creator can make direct creative outputs and @craftsman can refine complex artifacts. Route modeling according to whether visual direction or sustained creative refinement is central.
 
 Keep the standard planning, delegation, background-task, messaging, session-reuse, escalation, and verification rules intact.
