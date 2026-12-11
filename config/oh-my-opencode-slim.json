@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
-  "preset": "go",
+  "preset": "openai",
   "presets": {
     "openai": {
       "orchestrator": {
@@ -47,8 +47,8 @@
         ]
       },
       "designer": {
-        "model": "openai/gpt-6.2-astra",
-        "variant": "low",
+        "model": "openai/gpt-6.2-sol",
+        "variant": "high",
         "description": "Visual/UI design and modeling specialist; owns visual direction and can implement assigned design work.",
         "orchestratorPrompt": "Use @designer for visual/UI direction, UX, visual review, and modeling work where visual design judgment is central. @creator can directly produce creative assets and @craftsman can handle complex creative refinement; include @designer when visual direction or review is needed rather than treating it as the sole agent permitted to work on visual artifacts.",
         "skills": [
@@ -88,11 +88,11 @@
       },
       "craftsman": {
         "model": "openai/gpt-6.2-astra",
-        "variant": "medium"
+        "variant": "high"
        },
       "creator": {
         "model": "openai/gpt-6.2-sol",
-        "variant": "medium"
+        "variant": "high"
        }
      },
     "ollama": {
