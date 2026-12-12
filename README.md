@@ -43,7 +43,7 @@ Setup registers discovered skill roots in your existing OpenCode configuration a
 
 | Installed path | Repository source |
 | --- | --- |
-| `AGENTS.md` | `COMMON.md` |
+| `AGENTS.md` | `AGENTS.md` |
 | `oh-my-opencode-slim/` | `omo-slim-agents/` |
 | `oh-my-opencode-slim.json` | `config/oh-my-opencode-slim.json` |
 
@@ -75,8 +75,7 @@ That integration requires an existing Hermes configuration and its own dependenc
 
 | Path | Purpose |
 | --- | --- |
-| [`COMMON.md`](COMMON.md) | Shared instructions linked into OpenCode. |
-| [`AGENTS.md`](AGENTS.md) | Repository-local agent guidance and Beads task-tracking instructions. |
+| [`AGENTS.md`](AGENTS.md) | Shared instructions for OpenCode, Freehand, and other agents. |
 | [`config/`](config/) | Slim agent roster, models, permissions, and skill/tool access. |
 | [`omo-slim-agents/`](omo-slim-agents/) | Agent prompt bodies and additions to built-in prompts. |
 | [`plugins/`](plugins/) | Skill collections, supporting tools, and plugin code. Not every collection is a runtime plugin. |
@@ -88,7 +87,7 @@ See the [agent guide](omo-slim-agents/README.md) for prompt ownership and preced
 
 ## Maintaining the toolkit
 
-Edit shared guidance in `COMMON.md`, roster settings in `config/oh-my-opencode-slim.json`, and prompt text in `omo-slim-agents/`. Skills keep their instructions in `SKILL.md` alongside supporting resources. Preview setup again after adding skills or moving the checkout, and restart OpenCode after config or prompt changes.
+Edit shared guidance in `AGENTS.md`, roster settings in `config/oh-my-opencode-slim.json`, and prompt text in `omo-slim-agents/`. Skills keep their instructions in `SKILL.md` alongside supporting resources. Preview setup again after adding skills or moving the checkout, and restart OpenCode after config or prompt changes.
 
 Run the isolated OpenCode setup tests with:
 

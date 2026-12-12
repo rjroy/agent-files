@@ -30,7 +30,7 @@ create no backup.
 
 Setup manages exactly two links under the OpenCode config directory:
 
-- `AGENTS.md` to this repository's `COMMON.md`;
+- `AGENTS.md` to this repository's `AGENTS.md`;
 - `oh-my-opencode-slim/` to `omo-slim-agents/`.
 
 It does not link top-level JSON/JSONC, individual prompts, skills, commands, or
@@ -69,7 +69,7 @@ one link per skill name, letting a later root replace an earlier one of the same
 Idempotent: rerunning only adds missing links, refuses conflicting or non-symlink paths,
 and leaves correct links untouched. Run it again after adding a skill to a plugin.
 
-It also links `COMMON.md` as `~/.freehand/AGENTS.md`, the global instructions Freehand
+It also links `AGENTS.md` as `~/.freehand/AGENTS.md`, the global instructions Freehand
 injects into every session — the same shared guidance OpenCode gets via its own
 `AGENTS.md` link.
 

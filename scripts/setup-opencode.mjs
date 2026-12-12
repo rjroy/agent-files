@@ -300,7 +300,7 @@ function restoreConfig(configPath, backup, expectedCurrent) {
 
 function planSetup() {
   const repository = resolveRepository();
-  const instructionsSource = path.join(repository, "COMMON.md");
+  const instructionsSource = path.join(repository, "AGENTS.md");
   const slimSource = path.join(repository, "omo-slim-agents");
   const slimConfigSource = path.join(repository, "config", "oh-my-opencode-slim.json");
   if (!fs.existsSync(instructionsSource) || !fs.statSync(instructionsSource).isFile()) {

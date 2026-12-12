@@ -36,7 +36,7 @@ def _assert_setup_links(config_dir: Path) -> None:
     instructions = config_dir / "AGENTS.md"
     slim_prompts = config_dir / "oh-my-opencode-slim"
     assert instructions.is_symlink()
-    assert instructions.resolve() == REPOSITORY_ROOT / "COMMON.md"
+    assert instructions.resolve() == REPOSITORY_ROOT / "AGENTS.md"
     assert slim_prompts.is_symlink()
     assert slim_prompts.resolve() == REPOSITORY_ROOT / "omo-slim-agents"
 

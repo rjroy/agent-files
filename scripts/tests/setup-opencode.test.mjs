@@ -35,7 +35,7 @@ function createFixture({
   fs.mkdirSync(configDir, { recursive: true });
   fs.copyFileSync(installerSource, fixtureInstaller);
   fs.chmodSync(fixtureInstaller, fs.statSync(installerSource).mode);
-  fs.writeFileSync(path.join(repo, "COMMON.md"), "# Shared instructions\n");
+  fs.writeFileSync(path.join(repo, "AGENTS.md"), "# Shared instructions\n");
   fs.writeFileSync(path.join(repo, "omo-slim-agents", "fixture-agent.md"), "Prompt body\n");
   if (createSlimConfig) {
     fs.mkdirSync(path.join(repo, "config"), { recursive: true });
@@ -137,7 +137,7 @@ function expectedSkillRoots(repo) {
 function assertOnlyManagedLinks(fixture) {
   assert.deepEqual(symlinkPaths(fixture.configDir), ["AGENTS.md", "oh-my-opencode-slim", "oh-my-opencode-slim.json"]);
   for (const [link, source] of [
-    [path.join(fixture.configDir, "AGENTS.md"), path.join(fixture.repo, "COMMON.md")],
+    [path.join(fixture.configDir, "AGENTS.md"), path.join(fixture.repo, "AGENTS.md")],
     [path.join(fixture.configDir, "oh-my-opencode-slim"), path.join(fixture.repo, "omo-slim-agents")],
     [path.join(fixture.configDir, "oh-my-opencode-slim.json"), path.join(fixture.repo, "config", "oh-my-opencode-slim.json")],
   ]) {
@@ -263,7 +263,7 @@ test("already-correct managed links are preserved as no-ops", (t) => {
   const fixture = createFixture({ config: { skills: [] } });
   t.after(fixture.cleanup);
   fs.writeFileSync(fixture.configFile, `${JSON.stringify({ skills: expectedSkillRoots(fixture.repo) }, null, 2)}\n`);
-  fs.symlinkSync(path.join(fixture.repo, "COMMON.md"), path.join(fixture.configDir, "AGENTS.md"));
+  fs.symlinkSync(path.join(fixture.repo, "AGENTS.md"), path.join(fixture.configDir, "AGENTS.md"));
   fs.symlinkSync(path.join(fixture.repo, "omo-slim-agents"), path.join(fixture.configDir, "oh-my-opencode-slim"));
   fs.symlinkSync(path.join(fixture.repo, "config", "oh-my-opencode-slim.json"), path.join(fixture.configDir, "oh-my-opencode-slim.json"));
   const before = snapshotTree(fixture.configDir);
@@ -422,7 +422,7 @@ test("failed partial link rollback restores config and reports any retained crea
   assertFailed(result);
   const retainedLink = path.join(fixture.configDir, "AGENTS.md");
   assert.deepEqual(symlinkPaths(fixture.configDir), ["AGENTS.md"]);
-  assert.equal(path.resolve(path.dirname(retainedLink), fs.readlinkSync(retainedLink)), path.join(fixture.repo, "COMMON.md"));
+  assert.equal(path.resolve(path.dirname(retainedLink), fs.readlinkSync(retainedLink)), path.join(fixture.repo, "AGENTS.md"));
   assert.equal(fs.readFileSync(fixture.configFile).equals(originalConfig), true, "config must be restored");
   assert.deepEqual(regularFiles(fixture.configHome), [fixture.configFile], "successful rollback must consume its backup");
   assert.match(`${result.stdout}\n${result.stderr}`, /rollback/i);

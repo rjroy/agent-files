@@ -98,8 +98,8 @@ def plan(repository: Path, home: Path) -> dict:
         state = link_state(target, source)
         actions.append((name, target, source, state))
     # Freehand injects $FREEHAND_HOME/AGENTS.md into every session as the person's
-    # global instructions; the shared guidance lives in COMMON.md, same as OpenCode.
-    global_links = [(home / "AGENTS.md", (repository / "COMMON.md").resolve())]
+    # global instructions; the shared guidance lives in AGENTS.md, same as OpenCode.
+    global_links = [(home / "AGENTS.md", (repository / "AGENTS.md").resolve())]
     return {"roots": roots, "skills_dir": skills_dir, "actions": actions,
             "global_links": global_links}
 

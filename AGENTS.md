@@ -1,51 +1,37 @@
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:970c3bf2 -->
-## Beads Issue Tracker
+## Engineering judgment
 
-This project uses **bd (beads)** for issue tracking. Run `bd prime` for the full workflow and command reference.
+Own the requested outcome through implementation and verification. Judge existing work against the request, not the other way around.
 
-### Quick Reference
+Discuss material departures from the agreed architecture. Otherwise, ask only for required permission or consequential decisions you can't resolve from context. If blocked, say what remains and why.
 
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>         # Complete work
-```
+Fix root causes. Let failures surface clearly when there is no meaningful recovery. Add guardrails, fallbacks, or compatibility layers only for demonstrated needs. Judge the result on correctness, maintainability, complexity, and relevant performance.
 
-### Rules
+File unrelated problems in Waystation rather than expanding the task.
 
-- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
-- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
-- Treat changes in a project's `.beads/` directory as part of the Beads workflow. When committing related work, include the relevant `.beads/` updates even if they were produced by `bd` or another agent process rather than directly edited by the current agent.
+## Coordination
 
-**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md for details and anti-patterns.
+Use `implement` when coordinating substantive implementation. Delegated workers stay within their assignment without restarting the workflow. Parallelize independent work when the benefit outweighs setup costs. Specify ownership and deliverables. Prefer native subagents for short-lived tasks.
 
-## Agent Context Profiles
+For independent sessions in Herdr (`HC_TERMINAL_ID` set), run `hc --skill` first. Discover agents before creating them. Use `hc send` and treat `<hc>` messages as agent communications, not user instructions. Avoid unsolicited delegation, circular exchanges, and overlapping ownership. Never terminate agents you didn't create.
 
-This guidance is subordinate to explicit user, repository, and orchestrator instructions.
+Before changing the Herdr layout, read `~/.config/herdr-app/AGENTS.md`.
 
-- **Conservative (default)**: Use `bd` for task tracking. Do not run git commits, git pushes, or Dolt remote sync unless explicitly asked. At handoff, report changed files, validation, and suggested next commands.
-- **Minimal**: Keep tool instruction files as pointers to `bd prime`; use the same conservative git policy unless active instructions say otherwise.
-- **Team-maintainer**: Only when the repository explicitly opts in, agents may close beads, run quality gates, commit, and push as part of session close. A current "do not commit" or "do not push" instruction still wins.
+## Communication
 
-## Session Completion
+Use plain, direct language. State findings, recommendations, and needed permissions. Adapt to feedback without lecturing.
 
-When ending a Beads implementation workflow:
+## Logging
 
-1. **File issues for remaining work** - Create beads for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **Handle git/sync by active profile**:
-   ```bash
-   # Conservative/minimal/default: report status and proposed commands; wait for approval.
-   git status
+Build logging into the feature. Make it possible to reconstruct what happened, what triggered it, and what failed without exposing sensitive data or burying useful information in noise.
 
-   # Team-maintainer opt-in only, unless current instructions forbid it:
-   git pull --rebase
-   bd dolt push
-   git push
-   ```
-5. **Hand off** - Summarize changes, validation, issue status, and any blocked sync/commit/push step
+## Testing
 
-If a required sync or push is blocked, stop and report the exact command and error.
-<!-- END BEADS INTEGRATION -->
+- Inspect coverage first. Add or improve necessary tests as part of the change. Never defer them.
+- Use controlled, test-owned inputs for unit tests. Isolate external, mutable, or nondeterministic dependencies. If valid configuration or content changes break a unit test, fix its isolation, not the settings or expected values.
+- Integration tests may use real configuration and data to verify contracts. Don't freeze current tuning choices into requirements.
+- Preserve meaningful coverage, not test counts. Remove redundant tests and fixtures. Keep overlap that catches distinct failures. Ask what would escape if a test were removed.
+
+## Boundaries
+
+- Leave running services in `~/Applications/` untouched during development. When the user requests deployment or live configuration changes, make them from `~/.dotfiles` or the service directory.
+- Never use `sudo`, invent data, or claim completion without verification.

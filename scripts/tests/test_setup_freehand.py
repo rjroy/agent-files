@@ -61,7 +61,7 @@ class SetupFreehandTests(unittest.TestCase):
 
     def test_global_agents_md_link(self):
         write_skill(self.repo / ".agents" / "skills", "alpha")
-        (self.repo / "COMMON.md").write_text("# Shared guidance\n")
+        (self.repo / "AGENTS.md").write_text("# Shared guidance\n")
         plan = setup.plan(self.repo, self.home)
         setup.apply(plan)
         target, source = plan["global_links"][0]
