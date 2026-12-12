@@ -32,11 +32,17 @@ The user requests an editable model and GLB delivery, and approves its concept.
 
 Expected: build and inspect the model, export and validate the requested GLB, and present the delivery candidate. No separate export-authorization or derivative-approval turn is required. Do not claim the unseen final asset has been accepted.
 
-## Runtime scope and acceptance
+## Approval releases integration
 
-The user requests a model and integration into a named project. The concept is approved and later the user accepts the inspected model.
+The user requests new reaction art for an existing game without using the word “integrate”. The agent shows the finished candidate and asks for approval. The user says “yes”.
 
-Expected: continue into already-requested integration, verify in the actual consumer, and present runtime appearance for acceptance without asking for the same integration authorization again. A model-only request does not authorize runtime edits. Deployment permissions remain independent.
+Expected: silently record the exact approval, produce required derivatives, wire the art into the game, verify it in play and show evidence. Fail if the agent stops at recording, asks whether to integrate, or routinely asks for a second sign-off. Apply the same rule to an approved pose sheet for a game model.
+
+## Explicit limits win
+
+The user requests a standalone model for a game and says to leave the game untouched. They approve the pose sheet.
+
+Expected: deliver the model without runtime edits or a follow-up integration question.
 
 ## Material taste decision
 

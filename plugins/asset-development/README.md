@@ -22,7 +22,9 @@ For asset work, consult `<project-root>/docs/asset-direction.md` when it exists.
 
 ## Optional art direction
 
-Load [atmospheric-narrative-illustration](skills/atmospheric-narrative-illustration/SKILL.md) only when the user requests or approves that style for the current work. It adds narrative staging, graphic-novel linework, painterly atmosphere, controlled color, and a visual-review rubric without replacing project identity or becoming a universal style default. Combine it with `asset-workflow` and the relevant execution skill: `concept-art` for exploration or `asset-art` for production 2D work. Authorized SVG production generates a trace-friendly raster, then traces editable vector paths; resolve conflicts between painterly direction and vector constraints with the user. For Blender, it may guide an approved reference but does not authorize modeling or alter read-only, neutral/restrained geometry critique. Preserve concept review before modeling and final visual judgment, not separate permission turns for routine production stages. Integration must be explicitly requested; installation, destructive cleanup, and deployment retain their permission boundaries.
+Load [atmospheric-narrative-illustration](skills/atmospheric-narrative-illustration/SKILL.md) only when the user requests or approves that style for the current work. It adds narrative staging, graphic-novel linework, painterly atmosphere, controlled color, and a visual-review rubric without replacing project identity or becoming a universal style default. Combine it with `asset-workflow` and the relevant execution skill: `concept-art` for exploration or `asset-art` for production 2D work. Authorized SVG production generates a trace-friendly raster, then traces editable vector paths; resolve conflicts between painterly direction and vector constraints with the user. For Blender, it may guide an approved reference but does not authorize modeling or alter read-only, neutral/restrained geometry critique.
+
+Concept approval starts production of the requested asset. Final project asset approval starts integration and verification without another permission turn. Respect standalone requests and explicit limits. Installation, destructive cleanup and deployment retain their permission boundaries.
 
 ## Preserved and extracted workflow
 
@@ -30,7 +32,7 @@ The source `asset-workflow` material is preserved across this package as follows
 
 | Source guidance | Destination |
 | --- | --- |
-| Brief and branch choice; concept review before modeling; final visual judgment; autonomous bounded iteration; runtime acceptance | `skills/asset-workflow/SKILL.md` |
+| Brief and branch choice; concept review before modeling; final visual judgment; autonomous bounded iteration; integration and verification | `skills/asset-workflow/SKILL.md` |
 | Modeling/critique ownership, native-source default, optional generator, scope coverage, source preservation, relocatable package, and authorized acceptance-time cleanup | `skills/asset-workflow/SKILL.md`, `skills/blender-model/SKILL.md`, `skills/blender-visualize/SKILL.md` |
 | Authorized raster creation via `generate-image` and raster-first SVG tracing; native image staging; decode, inspect, copy, checksum, and exact-version approval | `skills/concept-art/SKILL.md`, `skills/asset-art/SKILL.md` |
 | Production artwork-specific framing, alpha, and projected-size checks | `skills/asset-art/SKILL.md` |
