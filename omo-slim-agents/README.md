@@ -3,7 +3,7 @@
 ## Sources of truth
 
 - [`config/oh-my-opencode-slim.json`](../config/oh-my-opencode-slim.json) owns the roster metadata: models, variants, explicit skill/MCP access, permissions, descriptions, and orchestrator routing. It is the repository source of truth; do not edit an installed duplicate.
-- This directory owns prompt text only. The setup links it to `~/.config/opencode/oh-my-opencode-slim/` (or `$XDG_CONFIG_HOME/opencode/oh-my-opencode-slim/`) and installs the config symlink at the sibling `~/.config/opencode/oh-my-opencode-slim.json` (or `$XDG_CONFIG_HOME/opencode/oh-my-opencode-slim.json`). Setup does not register agents. See [`scripts/README.md`](../scripts/README.md#opencode-and-slim-setup) for preview/apply details.
+- This directory owns prompt text. Setup links it into the global OpenCode configuration directory. On Windows, it uses a junction for this directory and installs a refreshable copy of the Slim JSON. See [`scripts/README.md`](../scripts/README.md#opencode-and-slim-setup).
 
 ## Roster
 
@@ -25,4 +25,4 @@ OMO loads `<agent>.md` as a full prompt override and `<agent>_append.md` as an a
 - `fixer_append.md`, `designer_append.md`, `orchestrator_append.md` — focused additions to built-in prompts.
 - `craftsman.md`, `creator.md` — canonical prompt bodies for these custom agents; their config entries intentionally have no duplicate inline prompt.
 
-Prompt loading and config precedence are provided by the installed OMO plugin. Restart OpenCode after changing config or prompt files so the running session reloads them.
+Prompt loading and config precedence are provided by the installed OMO plugin. Use `/reload` if OpenCode has not picked up your edits.

@@ -3,11 +3,13 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const installerSource = path.join(repositoryRoot, "scripts", "setup-opencode.mjs");
+const windows = process.platform === "win32";
+const directoryLinkType = windows ? "junction" : "dir";
 assert.ok(fs.existsSync(installerSource), "expected scripts/setup-opencode.mjs");
 
 function writeSkill(repo, root, skillName) {
@@ -64,13 +66,14 @@ function createFixture({
 }
 
 function runSetup(fixture, args = [], { preload, env = {} } = {}) {
-  const nodeArgs = preload ? ["--import", preload, fixture.fixtureInstaller, ...args] : [fixture.fixtureInstaller, ...args];
+  const nodeArgs = preload ? ["--import", pathToFileURL(preload).href, fixture.fixtureInstaller, ...args] : [fixture.fixtureInstaller, ...args];
   return spawnSync(process.execPath, nodeArgs, {
     cwd: fixture.repo,
     encoding: "utf8",
     env: {
       ...process.env,
       HOME: fixture.home,
+      USERPROFILE: fixture.home,
       XDG_CONFIG_HOME: fixture.configHome,
       ...env,
     },
@@ -135,6 +138,15 @@ function expectedSkillRoots(repo) {
 }
 
 function assertOnlyManagedLinks(fixture) {
+  if (windows) {
+    assert.deepEqual(symlinkPaths(fixture.configDir), ["oh-my-opencode-slim"]);
+    assert.equal(fs.realpathSync(path.join(fixture.configDir, "oh-my-opencode-slim")), path.join(fixture.repo, "omo-slim-agents"));
+    assert.equal(fs.readFileSync(path.join(fixture.configDir, "oh-my-opencode-slim.json"), "utf8"), "{\"preset\":\"fixture\"}\n");
+    const config = JSON.parse(fs.readFileSync(fixture.configFile, "utf8"));
+    assert.ok(config.instructions.some((entry) => path.normalize(entry) === path.join(fixture.repo, "COMMON.md")));
+    assert.ok(config.plugins.includes("oh-my-opencode-slim"));
+    return;
+  }
   assert.deepEqual(symlinkPaths(fixture.configDir), ["AGENTS.md", "oh-my-opencode-slim", "oh-my-opencode-slim.json"]);
   for (const [link, source] of [
     [path.join(fixture.configDir, "AGENTS.md"), path.join(fixture.repo, "AGENTS.md")],
@@ -168,7 +180,7 @@ test("help describes preview and apply modes without touching the fixture", (t) 
   const result = runSetup(fixture, ["--help"]);
   assertSuccessful(result);
   assert.match(`${result.stdout}\n${result.stderr}`, /--apply/);
-  assert.match(result.stdout, /three approved global links/);
+  assert.match(result.stdout, /shared instructions, and Slim/);
   assert.deepEqual(snapshotTree(fixture.temp), before, "help must be side-effect free");
 });
 
@@ -221,9 +233,9 @@ test("tilde and symlink-alias skill roots deduplicate canonically without rewrit
   t.after(fixture.cleanup);
   const homeRepository = path.join(fixture.home, "repository");
   fs.mkdirSync(homeRepository, { recursive: true });
-  fs.symlinkSync(path.join(fixture.repo, "skills"), path.join(homeRepository, "skills"), "dir");
+  fs.symlinkSync(path.join(fixture.repo, "skills"), path.join(homeRepository, "skills"), directoryLinkType);
   const repositoryAlias = path.join(fixture.repo, "skills-alias");
-  fs.symlinkSync(path.join(fixture.repo, "skills"), repositoryAlias, "dir");
+  fs.symlinkSync(path.join(fixture.repo, "skills"), repositoryAlias, directoryLinkType);
   const originalValues = ["~/repository/skills", repositoryAlias];
   const original = { skills: { paths: originalValues, custom: "keep" } };
   fs.writeFileSync(fixture.configFile, `${JSON.stringify(original, null, 2)}\n`);
@@ -239,12 +251,17 @@ test("tilde and symlink-alias skill roots deduplicate canonically without rewrit
 test("a configured ancestor covers descendant skill roots without rewriting config or making a backup", (t) => {
   const fixture = createFixture({ config: { skills: ["/placeholder"] } });
   t.after(fixture.cleanup);
-  const original = `${JSON.stringify({ skills: [fixture.repo] }, null, 2)}\n`;
+  const config = { skills: [fixture.repo] };
+  if (windows) {
+    config.instructions = [path.join(fixture.repo, "COMMON.md")];
+    config.plugins = ["oh-my-opencode-slim"];
+  }
+  const original = `${JSON.stringify(config, null, 2)}\n`;
   fs.writeFileSync(fixture.configFile, original);
 
   assertSuccessful(runSetup(fixture, ["--apply"]));
   assert.equal(fs.readFileSync(fixture.configFile, "utf8"), original);
-  assert.deepEqual(regularFiles(fixture.configHome), [fixture.configFile]);
+  assert.equal(regularFiles(fixture.configHome).some((file) => file.includes(".bak-")), false);
   assertOnlyManagedLinks(fixture);
 });
 
@@ -259,7 +276,7 @@ test("reapplying an already-applied setup is a no-op", (t) => {
   assertOnlyManagedLinks(fixture);
 });
 
-test("already-correct managed links are preserved as no-ops", (t) => {
+test("already-correct managed links are preserved as no-ops", { skip: windows }, (t) => {
   const fixture = createFixture({ config: { skills: [] } });
   t.after(fixture.cleanup);
   fs.writeFileSync(fixture.configFile, `${JSON.stringify({ skills: expectedSkillRoots(fixture.repo) }, null, 2)}\n`);
@@ -306,7 +323,7 @@ test("a non-file Slim config source is rejected without partial installation", (
   assert.deepEqual(snapshotTree(fixture.temp), before);
 });
 
-test("a conflicting AGENTS.md is preserved and prevents all planned changes", (t) => {
+test("a conflicting AGENTS.md is preserved and prevents all planned changes on Unix", { skip: windows }, (t) => {
   const fixture = createFixture({ config: { skills: [] } });
   t.after(fixture.cleanup);
   const agentsLink = path.join(fixture.configDir, "AGENTS.md");
@@ -324,7 +341,7 @@ test("a dangling Slim-directory link is preserved and prevents creation of AGENT
   const fixture = createFixture({ config: { skills: [] } });
   t.after(fixture.cleanup);
   const slimLink = path.join(fixture.configDir, "oh-my-opencode-slim");
-  fs.symlinkSync(path.join(fixture.temp, "missing slim target"), slimLink);
+  fs.symlinkSync(path.join(fixture.temp, "missing slim target"), slimLink, directoryLinkType);
   const before = snapshotTree(fixture.temp);
 
   const result = runSetup(fixture, ["--apply"]);
@@ -333,11 +350,17 @@ test("a dangling Slim-directory link is preserved and prevents creation of AGENT
   assert.deepEqual(snapshotTree(fixture.temp), before, "preflight failure must not create AGENTS.md or edit config");
 });
 
-test("missing configuration is an error with no partial installation", (t) => {
+test("missing configuration is an error on Unix and bootstraps Windows", (t) => {
   const fixture = createFixture({ createConfig: false });
   t.after(fixture.cleanup);
   const before = snapshotTree(fixture.temp);
   const result = runSetup(fixture, ["--apply"]);
+  if (windows) {
+    assertSuccessful(result);
+    assertOnlyManagedLinks(fixture);
+    assert.deepEqual(JSON.parse(fs.readFileSync(fixture.configFile, "utf8")).skills, expectedSkillRoots(fixture.repo));
+    return;
+  }
   assertFailed(result);
   assert.deepEqual(snapshotTree(fixture.temp), before);
 });
@@ -380,7 +403,7 @@ test("a config changed after preflight is preserved and installation aborts", (t
   assert.deepEqual(symlinkPaths(fixture.configDir), []);
 });
 
-test("failed partial link rollback restores config and reports any retained created link", (t) => {
+test("failed partial link rollback restores config and reports any retained created link", { skip: windows }, (t) => {
   const fixture = createFixture({ config: { skills: [] } });
   t.after(fixture.cleanup);
   const originalConfig = fs.readFileSync(fixture.configFile);
@@ -459,7 +482,7 @@ test("commented JSONC is either preserved by a supported editor or refused witho
   }
 });
 
-test("a symlinked top-level config is refused and its managed target remains untouched", (t) => {
+test("a symlinked top-level config is refused and its managed target remains untouched", { skip: windows }, (t) => {
   const fixture = createFixture({ createConfig: false });
   t.after(fixture.cleanup);
   const managedTarget = path.join(fixture.temp, "managed opencode config.json");
@@ -471,4 +494,36 @@ test("a symlinked top-level config is refused and its managed target remains unt
   const result = runSetup(fixture, ["--apply"]);
   assertFailed(result);
   assert.deepEqual(snapshotTree(fixture.temp), before);
+});
+
+test("Windows refresh requires explicit approval and keeps the previous Slim JSON", { skip: !windows }, (t) => {
+  const fixture = createFixture();
+  t.after(fixture.cleanup);
+  assertSuccessful(runSetup(fixture, ["--apply"]));
+  const installed = path.join(fixture.configDir, "oh-my-opencode-slim.json");
+  const previous = fs.readFileSync(installed, "utf8");
+  const revised = '{"preset":"revised"}\n';
+  fs.writeFileSync(path.join(fixture.repo, "config", "oh-my-opencode-slim.json"), revised);
+  const before = snapshotTree(fixture.configDir);
+  assertFailed(runSetup(fixture, ["--apply"]));
+  assertSuccessful(runSetup(fixture, ["--refresh-slim"]));
+  assert.deepEqual(snapshotTree(fixture.configDir), before);
+  assertSuccessful(runSetup(fixture, ["--apply", "--refresh-slim"]));
+  assert.equal(fs.readFileSync(installed, "utf8"), revised);
+  const backup = fs.readdirSync(fixture.configDir).find((name) => name.startsWith("oh-my-opencode-slim.json.bak-"));
+  assert.equal(fs.readFileSync(path.join(fixture.configDir, backup), "utf8"), previous);
+});
+
+test("a Windows junction failure rolls back fresh config files", { skip: !windows }, (t) => {
+  const fixture = createFixture({ createConfig: false });
+  t.after(fixture.cleanup);
+  const preload = writePreload(fixture, "fail-junction.mjs", `
+    import fs from "node:fs";
+    fs.symlinkSync = () => { throw new Error("injected junction failure"); };
+  `);
+  const before = snapshotTree(fixture.configDir);
+  const result = runSetup(fixture, ["--apply"], { preload });
+  assertFailed(result);
+  assert.match(result.stderr, /injected junction failure/);
+  assert.deepEqual(snapshotTree(fixture.configDir), before);
 });

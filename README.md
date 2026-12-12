@@ -17,9 +17,9 @@ The configured roster is Orchestrator, Explorer, Fixer, Oracle, Designer, Creato
 
 ### Prerequisites
 
-- An existing OpenCode installation with oh-my-opencode-slim configured.
+- An existing OpenCode installation. On Linux, configure oh-my-opencode-slim first; on Windows the setup registers it for OpenCode V2.
 - Node.js 18 or later for the setup script.
-- An existing regular `opencode.json` or `opencode.jsonc` in `$XDG_CONFIG_HOME/opencode/`, or `~/.config/opencode/` when `XDG_CONFIG_HOME` is unset.
+- A regular `opencode.json` or `opencode.jsonc` in `$XDG_CONFIG_HOME/opencode/` or `~/.config/opencode/`. Windows setup can create one if neither exists.
 - Model providers and any MCP services required by your chosen agent configuration.
 
 The checked-in Slim configuration contains personal model selections and tool access settings. Review [`config/oh-my-opencode-slim.json`](config/oh-my-opencode-slim.json) before adopting it.
@@ -39,17 +39,33 @@ node scripts/setup-opencode.mjs
 node scripts/setup-opencode.mjs --apply
 ```
 
-Setup registers discovered skill roots in your existing OpenCode configuration and creates these links under the OpenCode config directory:
+On Windows, run the same Node commands in PowerShell from the checkout:
 
+<<<<<<< Updated upstream
 | Installed path | Repository source |
 | --- | --- |
 | `AGENTS.md` | `AGENTS.md` |
 | `oh-my-opencode-slim/` | `omo-slim-agents/` |
 | `oh-my-opencode-slim.json` | `config/oh-my-opencode-slim.json` |
+=======
+```powershell
+Set-Location "$env:USERPROFILE\.agents"
+node scripts/setup-opencode.mjs
+node scripts/setup-opencode.mjs --apply
+```
+>>>>>>> Stashed changes
 
-Restart OpenCode after applying changes. The script does not install OpenCode, the Slim plugin, providers, MCP servers, or individual collection dependencies.
+Setup registers skill roots directly from the checkout. The integration differs by platform:
 
-**Safety notes:** setup refuses conflicting paths rather than overwriting them, and keeps a recoverable backup when it changes the OpenCode config. It accepts strict JSON only, even for `.jsonc` files, and refuses missing, malformed, symlinked, or ambiguous configs. If chezmoi manages your configuration, reconcile its source before the next chezmoi apply. Keep the checkout in place because the installed links point to it.
+| Repository source | Linux | Native Windows |
+| --- | --- | --- |
+| `COMMON.md` | Global `AGENTS.md` symlink | Direct `instructions` entry |
+| `omo-slim-agents/` | `oh-my-opencode-slim/` symlink | `oh-my-opencode-slim/` directory junction |
+| `config/oh-my-opencode-slim.json` | `oh-my-opencode-slim.json` symlink | Installed copy; refresh with `node scripts/setup-opencode.mjs --apply --refresh-slim` |
+
+Windows setup runs without administrator rights or Developer Mode. OpenCode loads the registered Slim package; use `/reload` if the changes have not appeared. The directories under `plugins/` contribute skills. Optional executable integrations such as the [segment evaluator](plugins/segment-evaluator/README.md) have their own activation steps.
+
+Setup refuses conflicting paths and keeps a backup of configs it modifies. It accepts strict JSON only, even in a `.jsonc` file. If chezmoi manages your configuration, reconcile its source before the next chezmoi apply. Keep the checkout in place because the live paths point to it.
 
 ## Everyday usage
 
@@ -87,7 +103,11 @@ See the [agent guide](omo-slim-agents/README.md) for prompt ownership and preced
 
 ## Maintaining the toolkit
 
+<<<<<<< Updated upstream
 Edit shared guidance in `AGENTS.md`, roster settings in `config/oh-my-opencode-slim.json`, and prompt text in `omo-slim-agents/`. Skills keep their instructions in `SKILL.md` alongside supporting resources. Preview setup again after adding skills or moving the checkout, and restart OpenCode after config or prompt changes.
+=======
+Edit shared guidance in `COMMON.md`, roster settings in `config/oh-my-opencode-slim.json`, and prompt text in `omo-slim-agents/`. Skills keep their instructions in `SKILL.md` alongside supporting resources. Preview setup again after adding a skill collection or moving the checkout. On Windows, refresh the installed Slim JSON after changing the roster.
+>>>>>>> Stashed changes
 
 Run the isolated OpenCode setup tests with:
 

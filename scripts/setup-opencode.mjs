@@ -1,17 +1,23 @@
 #!/usr/bin/env node
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const HELP = `Usage: node scripts/setup-opencode.mjs [--apply] [--help]
+const windows = process.platform === "win32";
+const slimPackage = "oh-my-opencode-slim";
+const HELP = `Usage: node scripts/setup-opencode.mjs [--apply] [--refresh-slim] [--help]
 
-Preview planned OpenCode setup changes by default. Use --apply to update an
-existing OpenCode config and create the three approved global links.
+Preview planned OpenCode setup changes by default. Use --apply to register
+repository skills, shared instructions, and Slim configuration.
+On Windows, --refresh-slim replaces the installed Slim JSON with the repository
+version and saves a backup.
 `;
 
 function parseArgs(args) {
   let apply = false;
   let help = false;
+  let refreshSlim = false;
   for (const arg of args) {
     if (arg === "--help" || arg === "-h") {
       help = true;
@@ -21,9 +27,13 @@ function parseArgs(args) {
       apply = true;
       continue;
     }
+    if (arg === "--refresh-slim" && windows) {
+      refreshSlim = true;
+      continue;
+    }
     throw new Error(`Unknown option: ${arg}\n\n${HELP.trim()}`);
   }
-  return { apply, help };
+  return { apply, help, refreshSlim };
 }
 
 function resolveRepository() {
@@ -97,7 +107,10 @@ function readConfig(configDirectory) {
   const jsoncExists = fs.lstatSync(jsoncPath, { throwIfNoEntry: false });
   if (jsonExists && jsoncExists) throw new Error("Both opencode.json and opencode.jsonc exist; refusing ambiguous config.");
   const configPath = jsonExists ? jsonPath : jsoncExists ? jsoncPath : null;
-  if (!configPath) throw new Error(`OpenCode config is required at ${jsonPath} or ${jsoncPath}.`);
+  if (!configPath) {
+    if (windows) return { configPath: jsonPath, config: { $schema: "https://opencode.ai/config.json" }, snapshot: null };
+    throw new Error(`OpenCode config is required at ${jsonPath} or ${jsoncPath}.`);
+  }
 
   const stat = fs.lstatSync(configPath);
   if (stat.isSymbolicLink()) throw new Error(`Refusing symlinked OpenCode config: ${configPath}`);
@@ -107,7 +120,7 @@ function readConfig(configDirectory) {
   const original = snapshot.bytes;
   let config;
   try {
-    config = JSON.parse(original.toString("utf8"));
+    config = JSON.parse(original.toString("utf8").replace(/^\uFEFF/, ""));
   } catch (error) {
     const kind = configPath.endsWith(".jsonc")
       ? "JSONC comments and extended syntax are unsupported; .jsonc must contain strict JSON"
@@ -134,6 +147,7 @@ function expandHome(value, home) {
 function resolveConfiguredRoot(value, configDirectory, home) {
   if (typeof value !== "string" || isUrl(value)) return null;
   const expanded = expandHome(value, home);
+  if (windows && !path.isAbsolute(expanded)) return null;
   const absolute = path.resolve(configDirectory, expanded);
   try {
     if (!fs.statSync(absolute).isDirectory()) return null;
@@ -165,13 +179,12 @@ function addSkillRoots(config, configDirectory, roots, home) {
     assign = (next) => { config.skills = next; };
   } else if (config.skills === undefined) {
     existing = [];
-    assign = (next) => { config.skills = { paths: next }; };
+    assign = (next) => { config.skills = windows ? next : { paths: next }; };
   } else if (config.skills && typeof config.skills === "object" && !Array.isArray(config.skills)) {
-    if (config.skills.paths === undefined) config.skills.paths = [];
-    if (!Array.isArray(config.skills.paths)) {
+    if (config.skills.paths !== undefined && !Array.isArray(config.skills.paths)) {
       throw new Error("Unsupported skills.paths value; expected an array while preserving the skills object shape.");
     }
-    existing = config.skills.paths;
+    existing = config.skills.paths ?? [];
     assign = (next) => { config.skills.paths = next; };
   } else {
     throw new Error("Unsupported skills config; expected a skills array or an object with skills.paths.");
@@ -190,19 +203,16 @@ function addSkillRoots(config, configDirectory, roots, home) {
   return added;
 }
 
-function isCorrectLink(target, source) {
-  const stat = fs.lstatSync(target, { throwIfNoEntry: false });
-  if (!stat) return false;
-  if (!stat.isSymbolicLink()) throw new Error(`Refusing existing path: ${target}`);
-  const linkedPath = path.resolve(path.dirname(target), fs.readlinkSync(target));
-  if (linkedPath !== source) throw new Error(`Refusing conflicting or dangling link: ${target} -> ${fs.readlinkSync(target)}`);
-  return true;
+function linkPointsTo(target, source) {
+  return path.relative(source, path.resolve(path.dirname(target), fs.readlinkSync(target))) === "";
 }
 
 function inspectLink(target, source) {
   const stat = fs.lstatSync(target, { throwIfNoEntry: false });
   if (!stat) return false;
-  return isCorrectLink(target, source);
+  if (!stat.isSymbolicLink()) throw new Error(`Refusing existing path: ${target}`);
+  if (!linkPointsTo(target, source)) throw new Error(`Refusing conflicting or dangling link: ${target} -> ${fs.readlinkSync(target)}`);
+  return true;
 }
 
 function writeDurableFile(filePath, bytes, mode) {
@@ -223,6 +233,8 @@ function writeDurableFile(filePath, bytes, mode) {
 }
 
 function syncDirectory(directory) {
+  // Node cannot open a directory for fsync on Windows. The files themselves are flushed.
+  if (windows) return;
   const fd = fs.openSync(directory, "r");
   try {
     fs.fsyncSync(fd);
@@ -298,7 +310,45 @@ function restoreConfig(configPath, backup, expectedCurrent) {
   syncDirectory(path.dirname(configPath));
 }
 
-function planSetup() {
+function addWindowsConfig(config, instructionsSource) {
+  const instructions = config.instructions ?? [];
+  if (!Array.isArray(instructions)) throw new Error("Expected an instructions array in OpenCode config.");
+  const shared = instructionsSource.split(path.sep).join("/");
+  if (!instructions.some((entry) => typeof entry === "string" && path.isAbsolute(entry)
+    && path.relative(entry, instructionsSource) === "")) {
+    config.instructions = [...instructions, shared];
+  }
+
+  const plugins = config.plugins ?? [];
+  const legacyPlugins = config.plugin ?? [];
+  if (!Array.isArray(plugins) || !Array.isArray(legacyPlugins)) {
+    throw new Error("Expected a plugins array in OpenCode config.");
+  }
+  const hasSlim = [...plugins, ...legacyPlugins].some((entry) => {
+    const target = typeof entry === "string" ? entry : Array.isArray(entry) ? entry[0] : entry?.package;
+    return typeof target === "string" && (target === slimPackage || target.startsWith(`${slimPackage}@`));
+  });
+  if (!hasSlim) config.plugins = [...plugins, slimPackage];
+}
+
+function planWindowsSlim(configDirectory, source, refreshSlim) {
+  const target = path.join(configDirectory, `${slimPackage}.json`);
+  const jsonc = path.join(configDirectory, `${slimPackage}.jsonc`);
+  if (fs.lstatSync(jsonc, { throwIfNoEntry: false })) throw new Error(`Refusing existing Slim config override: ${jsonc}`);
+  const bytes = fs.readFileSync(source);
+  const stat = fs.lstatSync(target, { throwIfNoEntry: false });
+  if (!stat) return { target, source, bytes, snapshot: null };
+  if (stat.isSymbolicLink()) {
+    inspectLink(target, source);
+    return null;
+  }
+  const snapshot = captureConfigSnapshot(target);
+  if (snapshot.bytes.equals(bytes)) return null;
+  if (!refreshSlim) throw new Error(`Slim config differs from ${source}: ${target}. Use --refresh-slim to replace it with a backup.`);
+  return { target, source, bytes, snapshot };
+}
+
+function planSetup({ refreshSlim }) {
   const repository = resolveRepository();
   const instructionsSource = path.join(repository, "AGENTS.md");
   const slimSource = path.join(repository, "omo-slim-agents");
@@ -313,24 +363,29 @@ function planSetup() {
     throw new Error(`Slim configuration is missing: ${slimConfigSource}`);
   }
 
-  const home = process.env.HOME;
+  const home = windows ? os.homedir() : process.env.HOME;
   const configHome = process.env.XDG_CONFIG_HOME || (home ? path.join(home, ".config") : null);
   if (!configHome) throw new Error("Cannot locate config home; set XDG_CONFIG_HOME or HOME.");
   const configDirectory = path.resolve(configHome, "opencode");
   const { configPath, config, snapshot } = readConfig(configDirectory);
+  const originalConfig = JSON.stringify(config);
   const skillRoots = discoverSkillRoots(repository);
   const addedSkillRoots = addSkillRoots(config, configDirectory, skillRoots, home);
-  const updated = addedSkillRoots.length ? `${JSON.stringify(config, null, 2)}\n` : snapshot.bytes.toString("utf8");
-  const configChanged = !Buffer.from(updated).equals(snapshot.bytes);
+  if (windows) addWindowsConfig(config, instructionsSource);
+  const configChanged = !snapshot || JSON.stringify(config) !== originalConfig;
+  const updated = configChanged ? Buffer.from(`${JSON.stringify(config, null, 2)}\n`) : snapshot.bytes;
 
   const links = [
-    { target: path.join(configDirectory, "AGENTS.md"), source: instructionsSource },
-    { target: path.join(configDirectory, "oh-my-opencode-slim"), source: slimSource },
-    { target: path.join(configDirectory, "oh-my-opencode-slim.json"), source: slimConfigSource },
+    { target: path.join(configDirectory, slimPackage), source: slimSource, type: windows ? "junction" : "dir" },
   ];
+  if (!windows) {
+    links.unshift({ target: path.join(configDirectory, "AGENTS.md"), source: instructionsSource, type: "file" });
+    links.push({ target: path.join(configDirectory, `${slimPackage}.json`), source: slimConfigSource, type: "file" });
+  }
   for (const link of links) link.existedCorrectly = inspectLink(link.target, link.source);
+  const slimCopy = windows ? planWindowsSlim(configDirectory, slimConfigSource, refreshSlim) : null;
 
-  return { repository, configDirectory, configPath, snapshot, updated, configChanged, addedSkillRoots, links };
+  return { configDirectory, configPath, snapshot, updated, configChanged, addedSkillRoots, links, slimCopy };
 }
 
 function printPlan(plan, apply) {
@@ -340,28 +395,43 @@ function printPlan(plan, apply) {
   for (const link of plan.links) {
     console.log(`${link.existedCorrectly ? "Keep" : verb} ${link.target} -> ${link.source}`);
   }
+  if (plan.slimCopy) {
+    const operation = plan.slimCopy.snapshot ? (apply ? "Refresh" : "Would refresh") : (apply ? "Copy" : "Would copy");
+    console.log(`${operation} ${plan.slimCopy.source} -> ${plan.slimCopy.target}`);
+  }
   if (plan.configChanged) {
+    console.log(`${plan.snapshot ? (apply ? "Update" : "Would update") : verb} ${plan.configPath}`);
+    if (windows) console.log("Register shared instructions and Slim in the global config as needed.");
     for (const root of plan.addedSkillRoots) console.log(`${change} skill root ${root} in ${plan.configPath}`);
   } else {
     console.log(`Keep config unchanged: ${plan.configPath}`);
   }
-  if (plan.configChanged) {
+  if ((plan.configChanged && plan.snapshot) || plan.slimCopy?.snapshot) {
     console.log("A recoverable backup will be kept beside the config. Reconcile chezmoi source if this file is managed.");
   }
-  console.log("Restart OpenCode to activate changes.");
+  console.log("Use /reload in OpenCode if changes have not appeared.");
 }
 
 function applyPlan(plan) {
   const createdLinks = [];
-  let configReplacement = null;
+  const writtenFiles = [];
   try {
-    assertConfigSnapshot(plan.configPath, plan.snapshot);
-    if (plan.configChanged) {
-      configReplacement = replaceConfig(plan.configPath, plan.snapshot, Buffer.from(plan.updated));
+    if (plan.snapshot) assertConfigSnapshot(plan.configPath, plan.snapshot);
+    if (windows) fs.mkdirSync(plan.configDirectory, { recursive: true });
+    const files = [];
+    if (plan.slimCopy) files.push(plan.slimCopy);
+    if (plan.configChanged) files.push({ target: plan.configPath, snapshot: plan.snapshot, bytes: plan.updated });
+    for (const { target, snapshot, bytes } of files) {
+      if (snapshot) {
+        writtenFiles.push({ target, ...replaceConfig(target, snapshot, bytes) });
+      } else {
+        writeDurableFile(target, bytes, 0o600);
+        writtenFiles.push({ target, writtenSnapshot: captureConfigSnapshot(target) });
+      }
     }
     for (const link of plan.links) {
       if (link.existedCorrectly) continue;
-      fs.symlinkSync(link.source, link.target);
+      fs.symlinkSync(link.source, link.target, link.type);
       const created = { target: link.target, source: link.source, dev: null, ino: null };
       createdLinks.push(created);
       const stat = fs.lstatSync(link.target);
@@ -371,7 +441,7 @@ function applyPlan(plan) {
       }
     }
     if (createdLinks.length) syncDirectory(plan.configDirectory);
-    return configReplacement?.backup ?? null;
+    return writtenFiles.flatMap(({ backup }) => backup ? [backup] : []);
   } catch (error) {
     const rollbackErrors = [];
     for (const created of createdLinks.reverse()) {
@@ -384,7 +454,7 @@ function applyPlan(plan) {
           stat.dev !== created.dev ||
           stat.ino !== created.ino ||
           !stat.isSymbolicLink() ||
-          path.resolve(path.dirname(target), fs.readlinkSync(target)) !== source
+          !linkPointsTo(target, source)
         ) {
           rollbackErrors.push(`preserved changed path ${target}`);
           continue;
@@ -394,11 +464,16 @@ function applyPlan(plan) {
         rollbackErrors.push(`could not remove created link ${created.target}: ${cleanupError.message}`);
       }
     }
-    if (configReplacement) {
+    for (const { target, backup, writtenSnapshot } of writtenFiles.reverse()) {
       try {
-        restoreConfig(plan.configPath, configReplacement.backup, configReplacement.writtenSnapshot);
+        if (backup) {
+          restoreConfig(target, backup, writtenSnapshot);
+        } else {
+          assertConfigSnapshot(target, writtenSnapshot);
+          fs.unlinkSync(target);
+        }
       } catch (restoreError) {
-        rollbackErrors.push(`could not restore config from ${configReplacement.backup}: ${restoreError.message}`);
+        rollbackErrors.push(`could not roll back ${target}: ${restoreError.message}`);
       }
     }
     if (rollbackErrors.length) throw new Error(`${error.message}; rollback incomplete: ${rollbackErrors.join("; ")}`);
@@ -412,11 +487,10 @@ function main() {
     console.log(HELP.trimEnd());
     return;
   }
-  const plan = planSetup();
+  const plan = planSetup(options);
   printPlan(plan, options.apply);
   if (options.apply) {
-    const backup = applyPlan(plan);
-    if (backup) console.log(`Config backup: ${backup}`);
+    for (const backup of applyPlan(plan)) console.log(`Config backup: ${backup}`);
   }
 }
 
