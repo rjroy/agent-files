@@ -33,5 +33,8 @@ Build logging into the feature. Make it possible to reconstruct what happened, w
 
 ## Boundaries
 
+- Keep ad hoc scripts, logs, test homes, and disposable builds in a private per-run directory under `/tmp/opencode` (or the project's designated temporary root). Never use the real home directory or its cache for scratch space. If the temporary root is unsuitable, ask before changing location.
+- Register cleanup before starting work (`trap` or `finally`). Stop only your own children, remove only your own scratch directory, and verify cleanup even after failure. Report any leftovers. Keep requested deliverables and recovery backups separate.
+- For disposable profiles, set `HOME`, `TMPDIR`, and the XDG config, cache, data, state and runtime paths explicitly inside the run directory. Changing `HOME` alone leaves inherited XDG paths pointing at the real profile.
 - Leave running services in `~/Applications/` untouched during development. When the user requests deployment or live configuration changes, make them from `~/.dotfiles` or the service directory.
 - Never use `sudo`, invent data, or claim completion without verification.
