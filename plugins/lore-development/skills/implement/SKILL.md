@@ -53,12 +53,15 @@ distinct plausible defects or important safety/compatibility boundaries. The ful
 suite passing is not enough when it does not demonstrate the requested behavior.
 Do not create requirement IDs, exhaustive mappings, or one test per step or goal.
 
-**Own coordination.** This invocation coordinates correctness and engineering
-quality; delegated writers, testers, and reviewers execute only their bounded
-assignments and do not restart `implement`. Scale quality scrutiny to the work:
-substantive implementation receives an independent engineering-quality assessment
-after functional verification; a small, obvious change needs only a delegated
-lightweight quality check, not an additional deep review.
+**Own coordination.** The orchestrator is responsible for getting checks and
+independent reviews done, evaluating evidence, and routing troubleshooting and
+routine corrections to the assigned agents. Do not ask the user to verify the
+work or sign off on routine checks and corrections. Delegated writers, testers,
+and reviewers execute only their bounded assignments and do not restart
+`implement`. Scale quality scrutiny to the work: substantive implementation
+receives an independent engineering-quality assessment after functional
+verification; a small, obvious change needs only a delegated lightweight quality
+check, not an additional deep review.
 
 ### 2. Execute Phases
 
@@ -178,9 +181,9 @@ with the finding and correction context. Preserve stable finding IDs and the
 existing limits: escalate after two failed attempts on one finding, or three
 correction rounds in a phase. Do not reopen accepted unrelated surfaces.
 
-**Record.** Share concise results and evidence with the caller. Update existing
-notes when useful for resumption; do not create phase trackers or obligation
-maps as ceremony.
+**Record.** Share concise results and evidence with the caller, not updates for
+each routine handoff, check, or correction. Update existing notes when useful
+for resumption; do not create phase trackers or obligation maps as ceremony.
 
 ### 3. Validate
 
@@ -207,7 +210,8 @@ Two conditions require human intervention. Everything else is autonomous.
 1. **Stuck loop**: Two failed attempts on one finding, or three correction rounds in one phase. Present the finding IDs and failure history.
 2. **Material uncertainty**: New evidence reveals a choice that could materially change the outcome and the user's current direction does not resolve it. Explain the trade-off and ask. A conflict with an old artifact alone is not a blocker; follow current user direction and surface concrete safety or compatibility consequences.
 
-Do not ask for confirmation between phases.
+Do not ask for confirmation between phases or repeat permission requests for
+steps already authorized.
 
 ## Divergence
 

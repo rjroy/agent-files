@@ -132,11 +132,11 @@ When editing an existing image or generating a related variant within authorized
 - Keep the same narrative beat even when shifting the rendering treatment.
 - For a requested localized change, explicitly instruct the model to leave everything else unchanged.
 - Treat exact text and reference-image fidelity as hard constraints when supplied in the brief.
-- Preserve approved versions and submit a separate candidate for exact-version approval through the execution workflow; a style correction does not authorize overwriting approved work.
+- Preserve approved versions and work on a separate candidate. Follow the execution workflow for any required sign-off; a style correction does not authorize overwriting approved work.
 
 ## Evaluation rubric
 
-Inspect actual candidate images at full size **and** thumbnail size. For prompt-only reviews, assess the proposed direction and state that no image has been inspected. Ask:
+The agent applies this rubric to actual candidate images at full size **and** thumbnail size. Do not hand it to the user as QA. For prompt-only reviews, assess the proposed direction and state that no image has been inspected. Ask:
 
 - **Story:** Can a viewer state what's happening without an explanation?
 - **Focus:** Is the intended subject the first thing the eye finds?
@@ -192,7 +192,7 @@ photoreal gloss, excessive ornament, or distracting extra figures.
 ## Relationship to execution skills
 
 - [asset-workflow](../asset-workflow/SKILL.md) owns the brief, branch choice, authorization, visual checkpoints, source preservation, and handoff. Use this overlay to inform visual direction, not replace that workflow. A sufficient brief needs no separate approval turn; style selection or a passing review is not visual acceptance.
-- [concept-art](../concept-art/SKILL.md) owns exploratory concept generation and verified exact-version review. [asset-art](../asset-art/SKILL.md) owns production 2D artwork, SVG/raster mode, technical verification, and exact-version artwork approval. Both require a sufficient brief and an explicit image-creation request. SVG production generates a trace-friendly raster with the built-in image tool and traces it into editable vector paths. Adapt painterly texture and atmosphere to the approved vector constraints, or resolve conflicts with the user; this overlay does not supply an alternative route. A concept is not production art.
+- [concept-art](../concept-art/SKILL.md) owns exploratory concept generation and verification. [asset-art](../asset-art/SKILL.md) owns production 2D artwork, SVG/raster mode, and agent verification. Both require a sufficient brief and an explicit image-creation request. SVG production generates a trace-friendly raster through the authorized image route and traces it into editable vector paths. Adapt painterly texture and atmosphere to the approved vector constraints, or resolve conflicts with the user; this overlay does not supply an alternative route. A concept is not production art.
 - [blender-model](../blender-model/SKILL.md) owns requested model construction/revision. Exact concept approval releases an already-requested model without another permission turn; a concept-only request does not authorize modeling. An approved illustration may guide composition, silhouette, and mood and is not a pixel-matching contract unless explicitly requested. Do not turn painterly texture, haze, or presentation effects into geometry requirements without an approved reason.
 - [blender-visualize](../blender-visualize/SKILL.md) owns authorized read-only rendering and inspection of actual saved geometry. Preserve neutral/restrained diagnostic views; do not beautify or hide defects to satisfy this style. Separate observed shape issues from lighting/material presentation, and do not replace model-render evidence with generated imagery. A render is not model approval or consumer-fidelity proof.
-- [asset-production](../asset-production/SKILL.md) owns derivatives, including candidates prepared before source acceptance. Follow `asset-workflow` after final project asset approval: integrate and verify without another permission turn unless the user limited delivery. This style overlay alone grants no permissions.
+- [asset-production](../asset-production/SKILL.md) owns derivatives. Follow `asset-workflow` for authorized integration and in-consumer verification, and honor any reserved sign-off. This style overlay alone grants no permissions.

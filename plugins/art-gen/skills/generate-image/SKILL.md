@@ -14,6 +14,8 @@ For normal image work, use the OpenAI routes below in order. If the user has exp
 2. **Otherwise use OpenAI via Codex.** If built-in availability, OpenAI selection, or the needed input capability cannot be confirmed before calling it, use the Codex route below for new images or edits. This is a route decision before rendering, not a retry. Do not silently substitute a different model when the user requires a specific one.
 3. **Replicate is opt-in.** Use the scripts below only for a special use case the user explicitly authorizes on Replicate, such as a requested Replicate model, video integration, or background-removal route. Confirm paid use and any material limitations first. Availability of a token, an installed script, or a catalog entry is not authorization.
 
+Handle route checks, output verification, and routine troubleshooting and correction within the authorized scope. Report the verified result or a concrete blocker, not routine progress updates or a request for the user to check your work. Do not ask again for permission to carry out an already authorized step.
+
 If an attempted render fails or the output cannot be verified, report the stage and what happened. A remote request may already have completed or incurred a charge. Check only a documented status mechanism where applicable. Do not automatically retry, switch routes, use a placeholder, or claim success; get explicit authorization for any retry or route change after an attempt.
 
 ## OpenCode built-in image generation and editing
