@@ -60,7 +60,7 @@ defects: an obligation with no evidence reference, an evidence record whose
 declared target differs from the terminal snapshot, a reviewer record naming an
 obsolete evidence target, or an accepted-manifest mismatch. It would report those
 facts to the terminal reviewer and commit-safety operator. It would not accept,
-reject, change Beads state, or decide whether a behavioral check is sufficient.
+reject, change task tracker state, or decide whether a behavioral check is sufficient.
 
 That boundary is potentially useful at a different time than manifest equality.
 Before terminal acceptance, a later phase can alter a file relevant to an earlier
@@ -95,12 +95,12 @@ mechanisms as instruction source, not observed runtime enforcement
 
 | Criterion | Disposition under no change |
 | --- | --- |
-| Authoritative inputs | No new inputs or authority are introduced. Beads remains task/dependency authority, Git remains source authority, source/task/notes artifacts carry obligations and evidence, and terminal independent review remains the acceptance decision. |
+| Authoritative inputs | No new inputs or authority are introduced. The task tracker remains authoritative for tasks and dependencies, Git remains source authority, source/task/notes artifacts carry obligations and evidence, and terminal independent review remains the acceptance decision. |
 | Obligation, reviewer, and manifest join | The required manual join is the `implement` obligation-to-evidence table, evidence and reviewer decisions, terminal acceptance review, and accepted manifest. A potential supplemental receipt could verify declared references and snapshot targets, but would report to, not replace, the reviewer. No receipt is added because a manual-reconciliation failure has not been evidenced. |
 | Relevant-change invalidation | Before terminal acceptance, the reviewer manually determines whether later changes stale earlier evidence. After acceptance, exact accepted-manifest inequality invalidates commit readiness and requires validation and review of the delta. No checker-specific rule is introduced. |
 | False-block handling | Existing handling is narrow: if a later hook changes only a generated tracker export, inspect and report that change narrowly rather than rerunning the workflow. A new checker would need comparable exception policy and therefore creates false-block risk without demonstrated benefit. |
 | Rollback or removal | No artifact, schema, command, or configuration is added, so rollback is unnecessary. The decision is reversible: a later, evidenced design can supersede this document without data migration or cleanup. |
-| Focused behavioral validation | No runtime implementation is authorized, so no checker test is applicable. A later proposal must test missing references, obsolete evidence/reviewer targets after a relevant later-phase change, manifest mismatch after acceptance, permitted generated-export handling, and removal with no effect on Beads, Git, or terminal review. |
+| Focused behavioral validation | No runtime implementation is authorized, so no checker test is applicable. A later proposal must test missing references, obsolete evidence/reviewer targets after a relevant later-phase change, manifest mismatch after acceptance, permitted generated-export handling, and removal with no effect on the task tracker, Git, or terminal review. |
 
 ## Guardrails and revisit threshold
 

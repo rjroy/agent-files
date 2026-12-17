@@ -105,7 +105,7 @@ upstream origin, authorship, signature, or supply-chain provenance.
   local-vLLM provider, interpolates `VLLM_API_KEY`, and names a localhost HTTP
   endpoint (lines 21-43). No copied/symlinked files, configuration, provider,
   plugin, hook, or host registration/load trace was created or run.
-- The baseline contract remains: Beads owns task/dependency state, Git owns
+- The baseline contract remains: the task tracker owns task/dependency state, Git owns
   source, and candidate records are only run-local evidence
   ([trial protocol](workflow-comparison-candidates-and-trial-protocol.md),
   lines 40-43). OpenCode compatibility is **inconclusive**. Static source

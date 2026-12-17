@@ -1,12 +1,6 @@
 tmp
 *.local.json
 __pycache__/
-
-# Beads / Dolt files (added by bd init)
-.dolt/
-*.db
-.beads-credential-key
-.beads/proxieddb/
 /.lore/local/
 
 /skills/impeccable/

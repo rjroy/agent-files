@@ -11,7 +11,7 @@ tags: [workflow, segments, evidence, implementation]
 The source protocol is historical and superseded for formal trials. This work
 does not authorize, register, or conduct a formal workflow comparison. Formal
 trials require a separately reviewed, current protocol and remain subject to
-Beads/Git authority and independent acceptance.
+task tracker and Git authority and independent acceptance.
 
 ## Phases and checklist
 
@@ -75,7 +75,7 @@ Beads/Git authority and independent acceptance.
 | Private V2 prompt hook behavior | Isolated OpenCode v2.0.14 no-resume prompt observation stored one active `unknown` candidate and no prompt body; this evidence covers prompt capture only |
 | Recall, explicit tools, and context hook host integration | Mocked V2 adapter tests only; no private host test of those paths and no global plugin registration claim |
 | Final review acceptance | SE-FINAL-001 accepted; final changed-file manifest and validation are listed in the handoff below |
-| Beads/Git/independent acceptance stay authoritative | Only explicit user/reviewer judgment or a traceable external record can adjudicate; no Beads/Git mutation exists; independent review remains required |
+| Task tracker, Git, and independent acceptance stay authoritative | Only explicit user/reviewer judgment or a traceable external record can adjudicate; no writes to the task tracker or Git; independent review remains required |
 
 ## Log
 
@@ -162,8 +162,8 @@ Beads/Git authority and independent acceptance.
   `<project>/opencode.jsonc` and singular top-level package key `plugin`, plus
   process-level `SEGMENT_EVALUATOR_ALLOWED_DIRECTORY` setup. No shim, project
   package registration, or global activation was created by this issue.
-- Beads and Git remain authoritative. The package imports neither Forge nor
-  Factory and does not mutate Beads/Git. Open follow-up outside this issue:
+- The task tracker and Git remain authoritative. The package imports neither
+  Forge nor Factory and writes to neither the tracker nor Git. Open follow-up outside this issue:
   separately review a trusted judgment/verification path and decide whether any
   global activation is warranted; neither is authorized here.
 - Accepted changed-file manifest:

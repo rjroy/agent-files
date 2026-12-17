@@ -1,6 +1,6 @@
-import type {
-  Actor, Attribution, Criterion, CriterionFinding, CriterionVersion,
-  EvidenceReference, Outcome, OutcomeAdjudication, Segment,
+import {
+  EVIDENCE_KINDS, type Actor, type Attribution, type Criterion, type CriterionFinding, type CriterionVersion,
+  type EvidenceReference, type Outcome, type OutcomeAdjudication, type Segment,
 } from "./types";
 
 const now = () => new Date().toISOString();
@@ -177,7 +177,7 @@ function validateAttribution(value: unknown): asserts value is Attribution {
       !["explicit", "inferred", "reconstructed", "external-record"].includes(value.source)) throw new Error("invalid attribution");
 }
 function validateEvidence(value: unknown): asserts value is EvidenceReference {
-  if (!isRecord(value) || !nonEmpty(value.uri) || !["test", "artifact", "git", "beads", "review", "session", "other"].includes(value.kind)) throw new Error("invalid evidence reference");
+  if (!isRecord(value) || !nonEmpty(value.uri) || !EVIDENCE_KINDS.some((kind) => kind === value.kind)) throw new Error("invalid evidence reference");
 }
 function assertUniqueIds(items: unknown[], label: string): void {
   const ids = items.map((item) => isRecord(item) ? item.id : undefined);

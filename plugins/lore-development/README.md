@@ -21,7 +21,6 @@ Skills use four `.lore/` zones (`local/`, `work/`, `reference/`, `learned/`) —
 | `/lore-development:vision` | Capture project-level purpose and direction |
 | `/lore-development:design` | Make technical decisions when the "how" is the problem |
 | `/lore-development:prep-plan` | Discuss an evidence-informed approach; optionally record a disposable working plan |
-| `/lore-development:migrate` | Preview and optionally move legacy work specs/plans/tasks/notes into intents and gitignored local paths |
 | `/lore-development:refactor` | Diagnose code smells and discuss bounded cleanup options; does not edit code |
 | `/lore-development:implement` | Orchestrate implementation from the current request, optionally informed by lore context |
 | `/lore-development:engineering-quality-review` | Independently assess software engineering quality without editing |
@@ -29,7 +28,6 @@ Skills use four `.lore/` zones (`local/`, `work/`, `reference/`, `learned/`) —
 | `/lore-development:retro` | Capture what happened in a session as free-form notes |
 | `/lore-development:poke-holes` | Challenge ideas adversarially |
 | `/lore-development:define-validation` | Define AI validation criteria for work in progress |
-| `/lore-development:install-formula` | Install the reusable Beads workflow formula in a project |
 
 ## Idea Capture
 
@@ -83,10 +81,6 @@ delete or untrack them as part of adopting local storage. To initialize local
 storage in a project, run `python3 <path-to-lore-development>/scripts/ensure_local.py <project-root>`. It creates `.lore/local/` and adds `/.lore/local/` to the project root's `.gitignore` without replacing existing content. In a Git worktree it verifies effective ignore behavior and fails without rewriting explicit `.lore/local` negations; in a non-Git project it prepares the rule for future Git initialization. If Git is unavailable, the helper warns that effective ignore behavior could not be verified. When invoked from a lore-development skill, resolve the helper relative to that installed skill, not the project working directory. Field-guide's init can invoke it when the plugins are installed as siblings; separately installed plugins do not assume a shared source tree. Static skill guidance cannot force a model to execute the helper; direct setup is available for non-skill workflows.
 
 **Layered reference directories.** When `.lore/reference/` outgrows its flat layout, use the sibling `/field-guide:stratify` skill to group reference pages and repair their links. It changes page locations, not page contents or frontmatter. The `.lore/learned/` zone remains available for operational learning and is maintained explicitly rather than by an active skill.
-
-### Migrating from the old layout
-
-Pre-work-layout projects may have legacy directories directly under `.lore/` (`specs/`, `design/`, `retros/`, `plans/`, and others). Use optional `/lore-development:migrate` to preview moving recognized historical folders into `work/` and local `plans/`, `tasks/`, and `notes/`. Legacy HTML artifacts are converted to Markdown with original-byte backups in ignored local storage. Unmapped data is reported and left untouched; migration requires explicit confirmation and is not needed to use current skills.
 
 ## Agent prompt bodies and procedures
 
@@ -216,9 +210,8 @@ modules: [affected-modules]
 The `explorer` can find documents without frontmatter through body-text
 search, but treats them as lower-confidence legacy material because lifecycle
 and module metadata are unavailable. Do not rewrite project histories en masse.
-Use the optional `/migrate` skill for preview-first layout transition and status
-normalization of mapped legacy files. Field-guide's `/field-guide:stratify`
-organizes reference pages without changing their contents or lifecycle metadata.
+Field-guide's `/field-guide:stratify` organizes reference pages without changing
+their contents or lifecycle metadata.
 
 Document bodies are Markdown by default. Embed raw inline HTML only where a visual carries meaning Markdown cannot (color-coding, inline-`<svg>` charts, side-by-side comparison) — never inside a fenced code block, and with no `<script>` or external resources. See the "Body Format" section of `shared/frontmatter-schema.md`.
 

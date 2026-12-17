@@ -163,8 +163,10 @@ prompt bodies, tool arguments, command output, environment, or secrets.
   `captureIncomplete: true` with outcome `unknown`; they do not throw out of tool
   execution or block ordinary agent work. Callers must not claim the record was
   saved when this warning is present.
-- Beads remains authoritative for issue/task status, Git for source state, and
-  independent review for acceptance. This plugin cannot change those systems.
+- The issue tracker remains authoritative for issue/task status, Git for source
+  state, and independent review for acceptance. Use `issue` evidence for issue
+  references. Stored records with unsupported evidence kinds fail validation
+  and are left unchanged.
 - These tools are evidence capture, not formal-trial authorization, and do not
   replace current independently reviewed protocols.
 - Read-modify-write operations (including open/duplicate checks) are serialized

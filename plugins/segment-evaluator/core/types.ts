@@ -40,10 +40,12 @@ export interface Criterion {
   versions: CriterionVersion[];
 }
 
+export const EVIDENCE_KINDS = ["test", "artifact", "git", "issue", "review", "session", "other"] as const;
+
 export interface EvidenceReference {
   /** Pointer/URI to evidence; never inline transcript or command output. */
   uri: string;
-  kind: "test" | "artifact" | "git" | "beads" | "review" | "session" | "other";
+  kind: (typeof EVIDENCE_KINDS)[number];
   description?: string;
 }
 

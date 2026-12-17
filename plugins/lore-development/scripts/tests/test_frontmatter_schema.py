@@ -80,7 +80,7 @@ class TestOptionalFields(unittest.TestCase):
             "Optional list of records, each with string `author`, `at`, and `text`",
             "Optional list of records, each with string `text` and boolean `done`",
             "Optional boolean",
-            "not a replacement for Beads task tracking",
+            "not a replacement for the project issue tracker",
             "preserve its comments, todos, star, and unrelated frontmatter",
             "Do not add empty annotation fields",
             "Do not infer approval, completion, or permission to implement",

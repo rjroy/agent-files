@@ -37,7 +37,6 @@ FIELD_TYPES = {
     "related": "list",
     "source": "string",
     "sequence": "integer",
-    "legacy_status": "string",
 }
 
 # Schema section: "Status Values". All lore documents share one lifecycle.

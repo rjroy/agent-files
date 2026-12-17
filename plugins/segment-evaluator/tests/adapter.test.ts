@@ -877,7 +877,7 @@ describe("OpenCode V2 segment tools", () => {
     await writer.call("segment_record_intervention", { segmentId, triggeredBy: "failed attempt", category: "recovery-direction", actor: "user", changed: "retry with new path", outcome: "retry initiated", rescueCausal: true, rescueExplanation: "The path enabled retry" });
     await writer.call("segment_record_criterion_finding", { segmentId, criterionId: "export", criterionVersion: 1, status: "not-met", attribution, evidence: [{ uri: "review://finding", kind: "review" }] });
     await writer.call("segment_revise_criterion", { segmentId, criterionId: "export", text: "Export notebook with citations", attribution, agreement: "agreed" });
-    await writer.call("segment_adjudicate", { segmentId, outcome: "failed", attribution, rationale: "User judged export attempt failed", evidence: [{ uri: "beads://failure", kind: "beads" }] });
+    await writer.call("segment_adjudicate", { segmentId, outcome: "failed", attribution, rationale: "User judged export attempt failed", evidence: [{ uri: "issue://project/failure", kind: "issue" }] });
     await writer.call("segment_attach_harness_lesson", { segmentId, text: "Use the new export path", provenance: attribution, applicability: "Notebook exports" });
     const writerRecall = await writer.call("segment_recall_workspace", { limit: 5 });
     expect(writerRecall.records[0].criteria[0]).toMatchObject({ agreement: "agreed", annotationStatus: "unverified model-tool annotation" });
@@ -914,8 +914,8 @@ describe("OpenCode V2 segment tools", () => {
     expect(types).toContain("criterion-version");
     expect(types).toContain("criterion-finding");
     expect(types).toContain("adjudication");
-    expect(pages.filter((entry) => entry.type === "evidence-reference").map((entry) => entry.reference.uri)).toEqual([
-      longEvidenceUri, "review://finding", "beads://failure",
+    expect(pages.filter((entry) => entry.type === "evidence-reference").map((entry) => [entry.reference.uri, entry.reference.kind])).toEqual([
+      [longEvidenceUri, "artifact"], ["review://finding", "review"], ["issue://project/failure", "issue"],
     ]);
     expect(longEvidenceUri.length).toBeGreaterThan(240);
     expect(pages.find((entry) => entry.type === "evidence-reference").reference.description).toBe("Notebook artifact");

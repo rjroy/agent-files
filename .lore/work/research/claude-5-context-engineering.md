@@ -52,7 +52,7 @@ The advice is model-dependent. A mixed-model harness may need model-specific con
 
 ## Potential Application Here
 
-This repository already uses progressive disclosure through skills, but its global instruction context contains duplicated sections, repeated Beads guidance, categorical wording, and operational details that could potentially move closer to the relevant tool or skill. A useful audit would classify every instruction as one of:
+This repository already uses progressive disclosure through skills, but its global instruction context contains duplicated sections, repeated task tracking guidance, categorical wording, and operational details that could potentially move closer to the relevant tool or skill. A useful audit would classify every instruction as one of:
 
 - Hard invariant that belongs globally
 - Repository-specific gotcha

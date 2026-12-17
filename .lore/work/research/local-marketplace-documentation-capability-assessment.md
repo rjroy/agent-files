@@ -41,7 +41,7 @@ The local marketplace README lists Forge `0.14.0` and Factory `0.1.0` in its plu
 
 ## Decision-relevant limits and unknowns
 
-The evidence supports retaining the existing OpenCode workflow as the supported runtime. Treat Forge graph and Factory dry-run concepts as documentation-backed adaptation candidates, not plugins ready to install. Do not replace Beads, current work artifacts, or existing acceptance practices: the local material supplies no reconciliation design between Beads and Forge/Factory state.
+The evidence supports retaining the existing OpenCode workflow as the supported runtime. Treat Forge graph and Factory dry-run concepts as documentation-backed adaptation candidates, not plugins ready to install. Do not replace the task tracker, current work artifacts, or existing acceptance practices: the local material supplies no reconciliation design between the task tracker and Forge/Factory state.
 
 The critical unresolved claims are whether the claimed upstream remains available and maintained, which exact revision the local tree represents, whether an OpenCode adapter exists upstream, and whether the required dispatch, hook, model-routing, and lifecycle surfaces work with this OpenCode version. If one of those claims becomes decision-critical, an explicitly authorized, isolated smoke test can target that claim. Runtime testing is not a blanket prerequisite for the documentation conclusions above.
 

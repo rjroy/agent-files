@@ -2,7 +2,7 @@ import type { Plugin as OpenCodePlugin } from "@opencode/plugin/promise/plugin";
 import { realpath, stat } from "node:fs/promises";
 import { isAbsolute } from "node:path";
 import {
-  addAttempt, createSegment, linkSession, outcomeOf, recordFinding,
+  addAttempt, createSegment, EVIDENCE_KINDS, linkSession, outcomeOf, recordFinding,
   reviseCriterion, setHarnessLesson, StorageSegmentStore, validateSegment,
   type Attribution, type EvidenceReference, type Segment,
 } from "./core";
@@ -830,4 +830,4 @@ const attributionSchema = objectSchema({
   source: enumSchema(["explicit", "inferred", "reconstructed", "external-record"] as const),
   reference: string("Traceable provenance reference"), sessionId: string("Source session ID"),
 }, ["actor", "source"]);
-const evidenceArray = { type: "array", maxItems: 30, items: objectSchema({ uri: string("Evidence URI or stable pointer"), kind: enumSchema(["test", "artifact", "git", "beads", "review", "session", "other"] as const), description: string("Short evidence description") }, ["uri", "kind"]) };
+const evidenceArray = { type: "array", maxItems: 30, items: objectSchema({ uri: string("Evidence URI or stable pointer"), kind: enumSchema(EVIDENCE_KINDS), description: string("Short evidence description") }, ["uri", "kind"]) };

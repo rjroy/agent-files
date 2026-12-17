@@ -63,7 +63,7 @@ approved disposable trial root. The required boundary is: a temporary `HOME`,
 a minimal explicit environment allowlist, no configured credentials, a
 read-only candidate-source mount/copy, one writable condition root, a disabled
 network namespace, `PYTHONDONTWRITEBYTECODE=1`, and child processes confined to
-the same namespace with no writable host mount. Beads is not touched by
+the same namespace with no writable host mount. The task tracker is not touched by
 condition tooling.
 
 **Isolation feasibility is pending.** A reviewer must select and verify a

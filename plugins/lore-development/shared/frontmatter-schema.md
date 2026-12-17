@@ -76,7 +76,7 @@ comments:
     at: "2026-10-06"
     text: Please clarify this point.
 todos:
-  - text: Check the migration boundary
+  - text: Check the scope boundary
     done: false
 starred: true
 ```
@@ -84,7 +84,7 @@ starred: true
 | Field | Required shape | Notes |
 |-------|----------------|-------|
 | comments | Optional list of records, each with string `author`, `at`, and `text` | A comment is review context; it does not approve or authorize work. |
-| todos | Optional list of records, each with string `text` and boolean `done` | Document-level follow-ups only, not a replacement for Beads task tracking. |
+| todos | Optional list of records, each with string `text` and boolean `done` | Document-level follow-ups only, not a replacement for the project issue tracker. |
 | starred | Optional boolean | A marker for a document; it does not indicate approval or priority authorization. |
 
 Do not add empty annotation fields to new documents. When editing an existing
@@ -107,7 +107,7 @@ Every document in all four zones, including nested reference and learned documen
 | `completed` | The agent completed the work applicable to the document. This does not imply user approval. |
 | `archived` | The document is archived for any reason. |
 
-Status describes document/work lifecycle, not maturity, correctness, currency, or authority. Do not infer approval from arbitrary edits; user editing that signals approval/acceptance is explicit approval. Current user direction can revise an approved artifact; approval is not a veto or a mandatory gate. Do not ask for approval on minor transitions or every document. Approval includes the user asking to proceed to the relevant next process step; do not treat agent guesses or a generic request to do work as approval of a particular artifact. Field-guide freshness uses separate `fg-status` metadata (for example `current`/`stale`) and is not this lifecycle field. Beads issue status is also separate.
+Status describes document/work lifecycle, not maturity, correctness, currency, or authority. Do not infer approval from arbitrary edits; user editing that signals approval/acceptance is explicit approval. Current user direction can revise an approved artifact; approval is not a veto or a mandatory gate. Do not ask for approval on minor transitions or every document. Approval includes the user asking to proceed to the relevant next process step; do not treat agent guesses or a generic request to do work as approval of a particular artifact. Field-guide freshness uses separate `fg-status` metadata (for example `current`/`stale`) and is not this lifecycle field. Issue status is also separate.
 
 The schema validator enforces only these four values uniformly in `.lore/work/`, `.lore/local/`, `.lore/reference/` (including subdirectories), and `.lore/learned/`.
 
@@ -217,20 +217,7 @@ not chosen an implementation; discuss options and useful validation in the plan.
 
 Older `.lore/work/specs/` documents remain discoverable historical context. Their
 requirement IDs and validation sections do not make them authoritative for
-current work. Explicit migration normalizes old lifecycle status to the four
-values and records a changed original value in optional `legacy_status`. This
-does not make a document newly authored or confer authority. Do not rewrite
-project histories merely to normalize status.
-
-On explicitly migrated artifacts, old `draft`/`open`/`pending`/`in_progress`
-become `draft`; `approved` stays `approved`; `completed`/`complete`/
-`implemented`/`executed`/`resolved` become `completed`; `archived`/
-`superseded`/`parked`/`outdated`/`wontfix`/`skipped` become `archived`.
-Old `current` and `active` become `completed`: those labels describe maintained
-or agent-produced content, not explicit user approval or guaranteed currency.
-An unrecognized value blocks preview rather than guessing. This migration is
-limited to mapped legacy-layout artifacts; it does not normalize project
-histories, wikis, or current-zone files en masse.
+current work. Do not rewrite project histories merely to normalize status.
 
 ### Brainstorm
 

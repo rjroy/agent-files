@@ -345,8 +345,11 @@ class TestStatusValues(unittest.TestCase):
             findings = scan_directory(lore)
             status_errs = [f for f in findings if f["error_type"] == "invalid_status"]
             self.assertEqual(len(status_errs), 1)
-            self.assertIn("approved", status_errs[0]["message"])
-            self.assertIn("wip", status_errs[0]["message"])
+            message = status_errs[0]["message"]
+            self.assertIn("Invalid status 'wip'", message)
+            self.assertIn("draft, approved, completed, archived", message)
+            self.assertIn("update this document's status to a listed value", message)
+            self.assertNotIn("migrate", message)
 
     def test_legacy_intent_marker_does_not_bypass_four_status_schema(self):
         legacy = (

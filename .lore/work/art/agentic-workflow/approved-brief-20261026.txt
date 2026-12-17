@@ -1,3 +1,5 @@
+Historical production brief. The task tracker wording below matches the current WebP, not the exact original generation prompt.
+
 AUTHORIZATION
 The user explicitly delegated visual decisions and authorized generation via asset-art and Codex: "I want to see what you generate so assume everything is approved. All the way through generating through using codex. Just show me the finished result". This approves the production description and generation, not exact-version artwork acceptance, derivatives, or integration.
 
@@ -14,7 +16,7 @@ COMPOSITION AND GRAPH SEMANTICS
 Top 18%: title and modest subtitle, with a small folio label "WORKFLOW / FIELD GUIDE".
 Middle 43%: main horizontal route from HUMAN DIRECTION to a dominant ORCHESTRATOR hub to EVIDENCE & REVIEW. Draw one clear solid forward arrow from human direction to orchestrator and one from orchestrator to evidence. Under the human-to-orchestrator connection, show a dashed side branch called SHAPE AS NEEDED with the three optional skills, returning to orchestrator. The optional branch must not look mandatory; the direct route remains visible. A small optional /retro branch can leave evidence toward the context layer, labeled observations, never automatic lessons. Use no numbered lifecycle stages.
 Lower 30%: a left module holding the seven-role specialist bench, connected bidirectionally to orchestrator; a right module for durable context. Show a single elegant return line from context toward the earlier human/orchestrator area, labeled "Context for future work". Do not let lines cross text. Route specialists only when useful; not every role participates every time. Role names should be clearly scanned in a clean two-column or compact three-column list, not an overloaded seven-card row.
-Bottom 9%: a fine ruled foundation strip for Beads and Git. Do not crowd the footer.
+Bottom 9%: a fine ruled foundation strip for the task tracker and Git. Do not crowd the footer.
 Feel free to tune exact proportions for outstanding balance and readability, while preserving the graph semantics and all important facts. No extra invented facts or compulsory ceremony.
 
 EXACT COPY (use these concise labels; linebreaks may vary):
@@ -61,9 +63,9 @@ CONTEXT FOR FUTURE WORK
 .lore/local/ — Disposable scratch
 Prior lore informs the next task
 
-BEADS: Tasks + dependencies
+TASK TRACKER: Tasks + dependencies
 agentic = ready to execute · escalate = user decision
 GIT: Source + verified checkpoints
 Issue sequences: dedicated branch · checkpoint per issue
 
-Accuracy guardrails: this is custom configuration of an existing plugin, not a custom plugin implementation. Do not add model assignments. Do not include .lore/learned/. Do not imply /retro writes the reference wiki, optional steps are required, every request needs a plan or Beads sequence, or remote pushes are automatic. Shared history and maintained knowledge are durable context; local scratch is explicitly disposable and must not be drawn as equally durable. Human retains decisions and approvals. Return only the generated native image path and a concise result summary.
+Accuracy guardrails: this is custom configuration of an existing plugin, not a custom plugin implementation. Do not add model assignments. Do not include .lore/learned/. Do not imply /retro writes the reference wiki, optional steps are required, every request needs a plan or a sequence of tracked tasks, or remote pushes are automatic. Shared history and maintained knowledge are durable context; local scratch is explicitly disposable and must not be drawn as equally durable. Human retains decisions and approvals. Return only the generated native image path and a concise result summary.

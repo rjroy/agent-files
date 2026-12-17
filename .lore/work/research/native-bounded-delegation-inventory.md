@@ -22,7 +22,7 @@ unmet, independent-parallel work unit nor a loaded and effective router path.
 
 This is a source-only finding. It does not configure, invoke, or trial OpenCode
 delegation, and does not import Teamsters or any marketplace execution layer.
-It preserves Beads as task/dependency authority, Git as source authority, and
+It preserves the task tracker as task/dependency authority, Git as source authority, and
 independent review as the acceptance boundary.
 
 ## Current workflow inventory
@@ -33,7 +33,7 @@ independent review as the acceptance boundary.
 | Retry and partial result | Failed checks return to implementation; only failed checks are re-run; two failed attempts on one finding or three correction rounds require escalation ([implement](../../../plugins/lore-development/skills/implement/SKILL.md), Execute Phases and Escalation). | The source has bounded correction and honest escalation, but no aggregation contract for child partial success. That is not a demonstrated gap while work remains serial. |
 | Acceptance | Each phase has mapped validation and review; after local gates, one terminal acceptance review reconciles all obligations ([implement](../../../plugins/lore-development/skills/implement/SKILL.md), Initialize, Execute Phases, Validate). | A child saying it is complete is insufficient. This remains the acceptance boundary. |
 | Resumption and changed state | Notes carry phase progress, evidence, failures, and decisions; work reported already done must still be validated. After terminal acceptance, the manifest records porcelain status, index identity, and working-tree hash; later commits require manifest equality ([implement](../../../plugins/lore-development/skills/implement/SKILL.md), Output, Execute Phases, Validate, Finalize). | This protects accepted state and detects a later delta. It does not establish a universal pre-write idempotency rule, so a later concurrent/resume proposal must supply one without creating another task-state authority. |
-| Task state and handoff | Beads owns issue status, ownership, dependencies, and blockers; Git owns source state; notes own progress evidence; independent review owns acceptance ([native admission/recovery handoff](../design/native-admission-recovery-handoff.md), Current, source-backed authority and handoff requirements). | A delegation receipt or partial-success summary must not become a second graph, completion store, or acceptance authority. |
+| Task state and handoff | The task tracker owns issue status, ownership, dependencies, and blockers; Git owns source state; notes own progress evidence; independent review owns acceptance ([native admission/recovery handoff](../design/native-admission-recovery-handoff.md), Current, source-backed authority and handoff requirements). | A delegation receipt or partial-success summary must not become a second graph, completion store, or acceptance authority. |
 
 ## Installed router source inventory
 
@@ -66,7 +66,7 @@ but cannot mark the parent accepted. The parent remains unmet until its mapped
 obligations, Git state, targeted validation, and independent review pass.
 
 Before any retry or resumed write, the coordinator must re-read the source and
-notes; inspect current Beads status/dependencies and Git state; compare intended
+notes; inspect current task tracker status and dependencies and Git state; compare intended
 paths and semantic change against current content and any accepted manifest; and
 record a no-op when the desired change already exists. It must stop rather than
 infer when ownership, changed state, or side-effect completion is ambiguous.

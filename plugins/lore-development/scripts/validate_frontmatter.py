@@ -399,8 +399,7 @@ def validate_file(filepath, root, status_values=None):
                     "invalid_status",
                     f"Invalid status '{data['status']}' "
                     f"(valid for {doc_type}: {valid_str}); "
-                    "run /lore-development:migrate only for legacy-layout files, "
-                    "or update this document's status to a listed value",
+                    "update this document's status to a listed value",
                     field="status",
                 )
             )

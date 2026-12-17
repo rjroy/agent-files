@@ -6,7 +6,7 @@ import {
 import type { KeyValueStorage } from "../core";
 
 const user = { actor: "user" as const, source: "explicit" as const, sessionId: "s1" };
-const evidence = { uri: "beads://issue/abc", kind: "beads" as const };
+const evidence = { uri: "issue://project/abc", kind: "issue" as const };
 const segment = (workspaceId = "workspace-a") => createSegment({
   id: "seg-1", workspaceId, sessionId: "s1", originalIntent: "Create notebook export",
   attribution: user, criteria: [{ id: "export", text: "Notebook exports successfully" }], at: "2026-09-24T00:00:00Z",
@@ -112,5 +112,17 @@ describe("segment domain", () => {
       ...segment(), adjudication: { outcome: "optimistic", attribution: user, rationale: "bad", evidence: [], criterionVersions: [] },
     });
     await expect(store.get("workspace-a", "seg-1")).rejects.toThrow("adjudication");
+
+    const attempted = addAttempt(segment(), { id: "attempt", evidence: [evidence] });
+    const unsupportedEvidence = { ...evidence, kind: "unsupported" };
+    const invalid = {
+      ...attempted,
+      attempts: attempted.attempts.map((attempt) => ({ ...attempt, evidence: [unsupportedEvidence] })),
+    };
+    backend.data.set(key, invalid);
+    await expect(store.get("workspace-a", "seg-1")).rejects.toThrow("invalid evidence reference");
+    await expect(store.list("workspace-a")).rejects.toThrow("invalid evidence reference");
+    expect(backend.data.get(key)).toEqual(invalid);
+    expect(unsupportedEvidence.kind).toBe("unsupported");
   });
 });
