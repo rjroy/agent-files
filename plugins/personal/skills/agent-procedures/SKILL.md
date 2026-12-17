@@ -27,15 +27,15 @@ column relative to `INDEX.parent`. The index is routing metadata, not a
 workflow. Load only the selected procedure and the resources it requires, in
 that order.
 
-The caller envelope is `procedure`, `scope`, `request`, and `inputs`; include
-`mode` only when the selected procedure defines it. Before loading a procedure,
-stop and request clarification if the ID is unknown, its task role is not
-appropriate for the assigned invocation, required input or authorization is absent, or the scope is
-ambiguous. Never infer a procedure file path from its ID or a parent message.
-Do not inspect unrelated procedures, choose a procedure automatically,
-substitute a role, infer authorization, or recursively delegate. Treat sparse
-creative material as input to gap-filling when the selected procedure allows it,
-not as a dispatch failure.
+The parent supplies `procedure`, `scope`, `request`, and `inputs`; include `mode`
+only when the selected procedure defines it. Include required output paths
+within scope. Retrieve missing inputs by direct lookup within scope when
+possible. If a required input, authority, or scope decision is still missing,
+report the specific blocker to the parent, not a questionnaire to the user.
+Treat sparse creative material as input to gap-filling when the procedure allows it.
+If the ID is unknown or the task role does not match, return it to the parent.
+Never infer a procedure path from its ID or a parent message, inspect unrelated
+procedures, choose a substitute, assume permission, or recursively delegate.
 
 Execute one bounded invocation. Follow the selected procedure's own required
 inputs, clarification behavior, output contract, and write permissions. Writing
@@ -47,5 +47,7 @@ when its receiving agent may write on other tasks: return only the selected
 procedure's specified findings and output, and do not modify reviewed material.
 Preserve the procedure's review mode, evidence standard, and fresh-context
 requirements.
-Parent agents retain user approval, selection, and canonical phase/state changes
-unless the selected procedure explicitly authorizes a particular artifact.
+Return production candidates to the parent for selection unless the procedure
+reserves that selection for the user. The parent coordinates any required user
+signoff and canonical phase or state changes; write only the artifacts authorized
+for the invocation. Preserve the user's participation in guided work.

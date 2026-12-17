@@ -4,7 +4,7 @@ Image-to-video models available for generation.
 
 ## Cost Warning
 
-Prices below are historical and non-authoritative. Before requesting authorization, quote the current integration- or provider-reported price for the proposed settings, or mark the cost unknown. Always confirm with the user before generating a video.
+Prices below are historical and non-authoritative. Use the current integration- or provider-reported price for the proposed settings, or mark the cost unknown. Use Replicate for video only when specific render authorization covers Replicate and any cost, or an existing video budget and Replicate approval cover the render.
 
 ## Models
 

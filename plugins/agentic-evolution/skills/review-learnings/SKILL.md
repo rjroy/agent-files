@@ -1,13 +1,18 @@
 ---
 name: review-learnings
-description: Audit captured skill improvement candidates on explicit request and recommend action or no action without implementing changes.
+description: Review skill improvement candidates on request or proactively after repeated failures, repeated corrections, or a concrete improvement opportunity. Keep review-only requests read-only; improve execution only within established authority.
 ---
 
 # Review learnings
 
-Run only when the user explicitly requests a learning review. Resolve this
-skill's loader-provided directory to its real path and find its ancestor
-`plugins/agentic-evolution`; its `.inbox/` is the shared inbox across projects.
+Review on request. During ongoing work, proactively review relevant learnings
+when a failure or correction recurs, or when evidence suggests a concrete
+improvement to execution. Focus on candidates relevant to the task; don't
+turn routine friction into a full inbox audit. A review-only request stays
+read-only, even if you would normally have write access.
+
+Resolve this skill's loader-provided directory to its real path and find its
+ancestor `plugins/agentic-evolution`; its `.inbox/` is shared across projects.
 Do not substitute the current working directory. If the location cannot be
 resolved, report that and stop. If the inbox is absent or contains no published
 `.md` notes, report that there is nothing to review. Before reading it, require
@@ -41,6 +46,27 @@ exhaustive audit. Compare against existing guidance to identify duplicates,
 conflicts, and whether the observation is project-specific or broadly reusable.
 Do not promote a single project assumption into a global rule without evidence.
 
+## Act within established authority
+
+A learning note or recommendation never grants permission. During an
+authorized task, implement a supported execution improvement without a
+second request only if the target and change are within existing write
+authority. Prefer the smallest change that addresses the evidence and
+preserves the workflow's purpose and quality checks. Preserve decisions
+reserved for the user in guided Music Engine, Story Engine, and Judgment
+Engine work.
+
+Before applying a change, make sure independent review and meaningful
+verification are available. Get independent review from a reviewer
+authorized to see the relevant inputs, resolve findings, and verify the final
+change against the observed problem and existing workflow. If you cannot
+complete those checks, report the limitation and do not adopt the improvement.
+
+Do not use this discretion to change governance, permissions, or user
+preferences. Get actual user approval for such changes or other work outside
+the task's authority. For read-only work, do not edit skills or notes, alter
+inbox state, or implement recommendations.
+
 ## Report
 
 For each meaningful group, cite note paths and checked sources, explain the
@@ -53,7 +79,6 @@ evidence and any conflicts or gaps, and recommend one of:
 - No action, with a reason, including when evidence is insufficient or current
   guidance already covers the candidate.
 
-Summarize priorities and uncertainty. Recommendations are not authorization:
-do not create or modify skills, edit or delete notes, change inbox state, or
-implement anything during this review. Any implementation requires separate
-user authorization.
+Summarize priorities and uncertainty. Distinguish what was reviewed from
+what changed, and report the independent review and verification results or
+what prevented application. Do not edit or delete notes to record decisions.

@@ -31,19 +31,21 @@ echo "REPLICATE_API_TOKEN=r8_your_token_here" > .env
 Use the OpenCode skill loader to discover `generate-image` and
 `art-gen-setup`. The setup skill resolves the collection root from its
 loader-provided canonical skill directory and installs the Bun dependencies
-with `bun install` only when setup is requested. The generation skill resolves
+with `bun install` when requested or necessary within the authorized
+project-local workspace. The generation skill resolves
 Replicate catalogs and scripts relative to its own canonical skill directory.
 Media paths still resolve from the user's project working directory.
 
 Replicate scripts require `REPLICATE_API_TOKEN` in the environment. Do not put a
 live token in source control or in a skill prompt. A configured token does not
 authorize a Replicate request. Follow `generate-image` for authorization and
-execution; video always requires confirmation.
+execution. Video requires specific authorization covering the render's
+provider and cost, or an existing video budget and approved provider.
 
 ## Troubleshooting
 
 ### Script dependencies unavailable
-- Use `art-gen-setup` when the user requests dependency setup or repair
+- Use `art-gen-setup` for requested setup or necessary project-local dependencies
 - Verify Bun is installed and the setup completed successfully
 
 ### API errors

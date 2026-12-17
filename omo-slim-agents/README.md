@@ -15,7 +15,7 @@
 - **Creator** produces direct creative work across prose, music, visual art, and modeling.
 - **Craftsman** takes on difficult creative reviews and complex work needing imaginative, sustained refinement.
 
-The technical pair shares relevant technical task skills; Creator and Craftsman share a broad creative skill set. Skills provide task methods, references, and approval gates—not agent identity or automatic authorization. The Orchestrator has parent-level skill access; specialists use explicit configured lists. Procedure task roles (read-only review, bounded writing, or bounded development) are separate from agent names. A receiving agent follows the selected procedure's contract; review remains read-only even for an agent that can write on other tasks. See the [agent-procedures index](../plugins/personal/skills/agent-procedures/references/index.md).
+The technical pair shares relevant technical task skills; Creator and Craftsman share a broad creative skill set. Skills provide task methods, references, and quality checks. They do not grant permissions or change who owns a decision. The Orchestrator has parent-level skill access; specialists use explicit configured lists. Procedure task roles (read-only review, bounded writing, or bounded development) are separate from agent names. A receiving agent follows the selected procedure's contract; review remains read-only even for an agent that can write on other tasks. See the [agent-procedures index](../plugins/personal/skills/agent-procedures/references/index.md).
 
 ## Prompt files
 

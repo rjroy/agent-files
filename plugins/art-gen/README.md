@@ -2,9 +2,9 @@
 
 <img src="art-gen-logo.png" align="right" width="128" height="128" alt="Vibe Garden Logo">
 
-Use [`generate-image`](skills/generate-image/SKILL.md) for image creation, editing, and authorized video/background-removal workflows. It selects the route, checks the actual output, and handles blockers without silently retrying or switching providers. The default image workflow uses OpenAI and does not require a Replicate token or Bun.
+Use [`generate-image`](skills/generate-image/SKILL.md) for image creation, editing, and authorized video/background-removal workflows. It selects the route, checks the actual output, and handles retries or provider changes within authorized limits. The default image workflow uses OpenAI and does not require a Replicate token or Bun.
 
-The bundled scripts are for explicitly authorized Replicate use. [`art-gen-setup`](skills/art-gen-setup/SKILL.md) installs their Bun dependencies only when requested; setup does not generate media.
+The bundled scripts are for Replicate use covered by specific or standing authorization, not a default paid fallback. [`art-gen-setup`](skills/art-gen-setup/SKILL.md) installs their Bun dependencies when requested or necessary within the authorized project-local workspace. Setup does not generate media.
 
 [![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://github.com/rjroy/vibe-garden/releases)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -27,7 +27,7 @@ OpenCode: [Follows generate-image and reports the actual verified saved path]
 ```
 You: Animate my character.png with gentle breathing motion
 
-OpenCode: [Confirms the proposed render before calling the approved video integration]
+OpenCode: [Checks specific render approval or an existing video budget and approved provider, asking only if authorization is missing]
 ```
 
 ---
@@ -79,7 +79,7 @@ OpenCode: [Generates the image, then confirms a separate video render]
 ```
 You: Take my product-shot.png and animate it rotating 360 degrees
 
-OpenCode: [Uses video generation to create rotating product showcase after confirmation]
+OpenCode: [Checks that the video budget and provider cover this rotating product showcase, then verifies the saved video]
 ```
 
 ### Social Media Content
@@ -425,9 +425,9 @@ bun install
 
 ## Troubleshooting
 
-- **Image or video render fails:** Follow `generate-image` diagnostics. Do not retry or switch routes automatically.
+- **Image or video render fails:** Follow `generate-image` diagnostics and check prior status and possible charges before any bounded retry or approved route change.
 - **Saved file cannot be verified:** Check the completion message's actual path and access permissions. The requested destination is not proof the file was written there.
-- **Authorized Replicate script is unavailable:** See the [script configuration](docs/reference/CONFIGURATION.md). Use `art-gen-setup` only when setup is requested.
+- **Authorized Replicate script is unavailable:** See the [script configuration](docs/reference/CONFIGURATION.md) and `art-gen-setup` for local install boundaries.
 
 ---
 

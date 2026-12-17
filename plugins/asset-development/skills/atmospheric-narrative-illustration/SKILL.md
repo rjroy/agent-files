@@ -5,7 +5,7 @@ description: >-
   and visual reviews: cinematic narrative-led scenes, graphic-novel linework,
   painterly environments, controlled palettes, legible silhouettes, and grounded
   surrealism. Use for splash art, concept illustrations, and game imagery when
-  this style is requested or approved; not an asset-creation workflow or authorization.
+  requested or included in established project direction; not an asset-creation workflow or authorization.
 ---
 
 # Atmospheric Narrative Illustration
@@ -14,7 +14,7 @@ description: >-
 
 Create **stylized cinematic illustrations that communicate a story at a glance**. The image should feel like a significant moment in a larger world, not merely a visually attractive collection of objects.
 
-This is an **opt-in creative art-direction overlay**, not a fixed model preset, exact color palette, tool route, or replacement workflow. Apply it only when the user requests or approves this style for the current work. Loading this skill does not authorize image generation, modeling, production derivatives, software installation, or runtime integration. Brief and prompt drafting or visual review alone does not call for generating an image.
+This is a creative art-direction overlay, not a fixed model preset, exact color palette, tool route, or replacement workflow. Apply it when this style is requested or is part of established direction for the current work. Otherwise use visual judgment within the brief rather than imposing this named style. Loading this skill does not authorize image generation, modeling, production derivatives, software installation, or runtime integration. Brief and prompt drafting or visual review alone does not call for generating an image.
 
 ## Project context
 
@@ -192,7 +192,7 @@ photoreal gloss, excessive ornament, or distracting extra figures.
 ## Relationship to execution skills
 
 - [asset-workflow](../asset-workflow/SKILL.md) owns the brief, branch choice, authorization, visual checkpoints, source preservation, and handoff. Use this overlay to inform visual direction, not replace that workflow. A sufficient brief needs no separate approval turn; style selection or a passing review is not visual acceptance.
-- [concept-art](../concept-art/SKILL.md) owns exploratory concept generation and verification. [asset-art](../asset-art/SKILL.md) owns production 2D artwork, SVG/raster mode, and agent verification. Both require a sufficient brief and an explicit image-creation request. SVG production generates a trace-friendly raster through the authorized image route and traces it into editable vector paths. Adapt painterly texture and atmosphere to the approved vector constraints, or resolve conflicts with the user; this overlay does not supply an alternative route. A concept is not production art.
-- [blender-model](../blender-model/SKILL.md) owns requested model construction/revision. Exact concept approval releases an already-requested model without another permission turn; a concept-only request does not authorize modeling. An approved illustration may guide composition, silhouette, and mood and is not a pixel-matching contract unless explicitly requested. Do not turn painterly texture, haze, or presentation effects into geometry requirements without an approved reason.
+- [concept-art](../concept-art/SKILL.md) owns exploratory concept generation and verification. [asset-art](../asset-art/SKILL.md) owns production 2D artwork, SVG/raster mode, and agent verification. Both require a sufficient brief and image creation to be in scope. SVG production generates a trace-friendly raster through the authorized image route and traces it into editable vector paths. Adapt painterly texture and atmosphere to the approved vector constraints, or resolve conflicts with the user; this overlay does not supply an alternative route. A concept is not production art.
+- [blender-model](../blender-model/SKILL.md) owns requested model construction/revision. Use the selected, inspected exact concept and honor reserved review under `asset-workflow`; a concept-only request does not authorize modeling. The selected illustration may guide composition, silhouette, and mood and is not a pixel-matching contract unless explicitly requested. Do not turn painterly texture, haze, or presentation effects into geometry requirements without an approved reason.
 - [blender-visualize](../blender-visualize/SKILL.md) owns authorized read-only rendering and inspection of actual saved geometry. Preserve neutral/restrained diagnostic views; do not beautify or hide defects to satisfy this style. Separate observed shape issues from lighting/material presentation, and do not replace model-render evidence with generated imagery. A render is not model approval or consumer-fidelity proof.
 - [asset-production](../asset-production/SKILL.md) owns derivatives. Follow `asset-workflow` for authorized integration and in-consumer verification, and honor any reserved sign-off. This style overlay alone grants no permissions.

@@ -7,10 +7,15 @@ description: Use when exploring before committing, thinking through trade-offs, 
 
 Bad ideas belong here. Questions without answers belong here. Mistakes are the point.
 
-Don't rush toward solutions. Don't ask for permission to be wrong. When the session reaches a natural pause, offer to save it.
+Don't rush toward solutions. Don't ask for permission to be wrong. At a natural
+pause, save substantive exploration as a draft without asking first. Preserve
+useful ideas, trade-offs, and open questions rather than a transcript. Skip
+trivial exchanges, private material, and anything the user asks not to save.
+If a brainstorm at the intended path is already approved, save the new draft
+under a distinct name rather than overwriting the approved content.
 
 ## Saving
 
-Save to `.lore/work/brainstorm/[topic].md` using kebab-case. Load `../../shared/frontmatter-schema.md (resolved from this skill's base directory)` for the frontmatter fields before writing. New documents start `draft`; use `approved` only for explicit user approval (including editing to approve) or a request for the relevant next process step, never infer it from arbitrary edits. Use `completed` when applicable agent work is done, independently of approval; use `archived` when archived. Status tracks lifecycle, not maturity/correctness. Current user direction may revise approved artifacts; approval is not a veto or mandatory gate. Don't ask approval for minor transitions or every document.
+Save to `.lore/work/brainstorm/[topic].md` using kebab-case. Load `../../shared/frontmatter-schema.md` from this skill's base directory for common frontmatter and lifecycle rules before writing.
 
 Write the body Markdown-first per the "Body Format" section of `../../shared/frontmatter-schema.md (resolved from this skill's base directory)`. Reach for embedded inline HTML only when a sketch or diagram carries the idea in a way prose can't.

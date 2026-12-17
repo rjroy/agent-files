@@ -16,15 +16,15 @@ Skills use four `.lore/` zones (`local/`, `work/`, `reference/`, `learned/`) —
 |-------|---------|
 | `/lore-development:lore-research` | Surface relevant historical context from project `.lore/` without treating it as authority over current direction |
 | `/lore-development:research` | Gather context from outside the project |
-| `/lore-development:brainstorm` | Explore ideas, record "what if" thinking |
+| `/lore-development:brainstorm` | Explore ideas and save substantive "what if" thinking by default |
 | `/lore-development:intent` | Establish the present problem, intended outcomes, boundaries, and why |
-| `/lore-development:vision` | Capture project-level purpose and direction |
+| `/lore-development:vision` | Draft and save substantive project-level direction without waiting for approval |
 | `/lore-development:design` | Make technical decisions when the "how" is the problem |
-| `/lore-development:prep-plan` | Discuss an evidence-informed approach; optionally record a disposable working plan |
-| `/lore-development:refactor` | Diagnose code smells and discuss bounded cleanup options; does not edit code |
+| `/lore-development:prep-plan` | Plan independently from evidence; optionally record a disposable working plan |
+| `/lore-development:refactor` | Diagnose a bounded area and route requested refactors through simplify; assessment-only work is read-only |
 | `/lore-development:implement` | Orchestrate implementation from the current request, optionally informed by lore context |
 | `/lore-development:engineering-quality-review` | Independently assess software engineering quality without editing |
-| `/lore-development:simplify` | Execute user-selected behavior-preserving cleanup with tests and review |
+| `/lore-development:simplify` | Execute bounded behavior-preserving cleanup with tests and review |
 | `/lore-development:retro` | Capture what happened in a session as free-form notes |
 | `/lore-development:poke-holes` | Challenge ideas adversarially |
 | `/lore-development:define-validation` | Define AI validation criteria for work in progress |
@@ -138,19 +138,23 @@ When `/design` or `/intent` completes, you have historical context in `.lore/`. 
 
 ### Plan (fresh session)
 
-Start a new session. Run `/prep-plan` with the artifacts from the explore phase as context. Use them as suggestions, then plan in light of current user direction and evidence.
+Start a new session if it helps. Run `/prep-plan` with any useful artifacts from
+the explore phase. The agent plans independently and makes routine choices
+from current user direction and evidence. Discuss the plan if requested; for
+consequential gaps, investigate and recommend a path before asking. A plan is
+not a presentation or approval checkpoint.
 
 ### Implement (fresh session)
 
 Start a new session for substantial work. Run `/implement` with the current request and any useful context; an optional plan can help, but is not required. The implement skill delegates to sub-agents who get their own fresh context. The orchestrator shouldn't carry exploration history when it needs full attention on dispatching, testing, and reviewing.
 
-### Refactor (diagnose, then choose)
+### Refactor (diagnose, then act if requested)
 
-Use `/refactor` to investigate a bounded area for evidenced maintenance smells
-and discuss whether a behavior-preserving cleanup is worthwhile. It is
-read-only; no finding is a valid outcome. If you choose to proceed, `/simplify`
-executes only the selected scope with tests and review. Behavior changes are
-discussed separately rather than bundled into cleanup.
+Use `/refactor` to investigate a bounded area for concrete maintenance problems.
+An assessment-only request stays read-only; no finding is a valid outcome. For
+a refactor request, the agent selects worthwhile behavior-preserving changes
+and routes them through `/simplify` for implementation, tests, and review
+without a second approval step. Behavior changes stay separate.
 
 ### Capture (same session)
 
@@ -227,5 +231,5 @@ python scripts/validate_frontmatter.py .lore
 - **Context over process** - build lore, not bureaucracy
 - **Independent but connected** - each skill works alone but knows about the others
 - **Trust the LLM** - don't over-specify what modern AI already does well
-- **Human checkpoints** - distillation gates each promotion candidate by user decision
+- **Selective preservation** - distill knowledge when evidence supports it, it will help future work, and it fits the authorized scope.
 - **Compound knowledge** - past learnings automatically surface for new work

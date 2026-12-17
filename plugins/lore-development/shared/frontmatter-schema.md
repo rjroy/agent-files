@@ -103,11 +103,20 @@ Every document in all four zones, including nested reference and learned documen
 | Status | Meaning |
 |--------|---------|
 | `draft` | Agent-created work not yet explicitly approved by the user. Default for new documents. |
-| `approved` | The user explicitly approved the document, including by editing it to approve it, or asked for its relevant next process step. |
+| `approved` | The user actually approved the document, including by making an edit that clearly expresses approval. |
 | `completed` | The agent completed the work applicable to the document. This does not imply user approval. |
 | `archived` | The document is archived for any reason. |
 
-Status describes document/work lifecycle, not maturity, correctness, currency, or authority. Do not infer approval from arbitrary edits; user editing that signals approval/acceptance is explicit approval. Current user direction can revise an approved artifact; approval is not a veto or a mandatory gate. Do not ask for approval on minor transitions or every document. Approval includes the user asking to proceed to the relevant next process step; do not treat agent guesses or a generic request to do work as approval of a particular artifact. Field-guide freshness uses separate `fg-status` metadata (for example `current`/`stale`) and is not this lifecycle field. Issue status is also separate.
+Status describes document/work lifecycle, not maturity, correctness, currency,
+or authority. Mark applicable agent work `completed` when it is done,
+independently of approval or acceptance. A request to proceed or take a next
+step authorizes that step, not approval of the artifact. Do not infer approval
+from arbitrary edits, annotations, or agent judgment. Neither artifact status
+nor artifact approval is a prerequisite for proceeding with authorized work.
+Current user direction can revise an approved artifact. Acceptance of the
+delivered outcome is separate from both document approval and agent completion;
+do not infer one from another. Field-guide freshness (`fg-status`) and issue
+status are also separate.
 
 The schema validator enforces only these four values uniformly in `.lore/work/`, `.lore/local/`, `.lore/reference/` (including subdirectories), and `.lore/learned/`.
 
@@ -141,7 +150,7 @@ sequence: 1
 
 ## Vision-Specific Notes
 
-The vision document lives at `.lore/reference/vision.md` (one per project). It uses the common fields only; `modules` is intentionally omitted because the vision applies to the entire project. Use the shared lifecycle: explicit user approval or a request for its relevant next process step may mark it `approved`; agent completion is `completed`. Freshness is not represented by lifecycle status.
+The vision document lives at `.lore/reference/vision.md` (one per project). It uses the common fields only; `modules` is intentionally omitted because the vision applies to the entire project. Follow the shared lifecycle, including when saving a draft without prior review.
 
 ## Examples
 
@@ -269,7 +278,7 @@ related: [.lore/work/specs/auth-flow.md]
 ...
 ```
 
-New plans start as `draft`. Mark them `approved` only on explicit user approval or when the user asks for the relevant next process step; mark applicable work `completed` when it is done. Implementing a plan does not imply that the plan itself was user-approved.
+New plans start as `draft`. Follow the shared lifecycle above. Implementing a plan does not imply that the plan itself was user-approved.
 
 ### Research
 

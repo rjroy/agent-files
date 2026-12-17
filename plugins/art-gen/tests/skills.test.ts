@@ -19,16 +19,20 @@ const imageSkill = await readFile(
 test("art-gen setup skill is discoverable and collection-rooted", () => {
   expect(skill).toMatch(/^name: art-gen-setup$/m);
   expect(skill).toMatch(/^description: .{30,}$/m);
-  expect(skill).toMatch(/only when the user asks/i);
   expect(skill).toMatch(/resolve the art-gen collection root two directories above it/i);
   expect(skill).toMatch(/bun install/);
   expect(skill).toMatch(/Do not run a generation script as a setup check/i);
-  expect(skill).toMatch(/obtain confirmation before any generation request/i);
+  expect(skill).toMatch(/separate authorization for Replicate and any charges/i);
 });
 
 test("art-gen setup stays distinct from image generation", () => {
   expect(skill).toMatch(/does not generate an image or video/i);
   expect(imageSkill).toMatch(/generate-image skill/i);
+});
+
+test("art-gen setup permits necessary project-local installs but guards shared environments", () => {
+  expect(skill).toMatch(/necessary for an authorized task.+project-local inside the authorized workspace/i);
+  expect(skill).toMatch(/ask before changing a shared installation.+using elevated privileges.+personal environment/i);
 });
 
 test("active art-gen skills use loader-derived OpenCode paths", () => {

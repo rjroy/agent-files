@@ -7,7 +7,8 @@ description: This skill should be used when the user wants to define the north s
 
 The vision is the north star. It doesn't define requirements or validate behavior — it tells you whether a decision is keeping with the spirit of the project or going against it.
 
-If `.lore/reference/vision.md` already exists, load it and offer to review or revise.
+If `.lore/reference/vision.md` already exists, load it. Keep a review-only
+request read-only; revise when the user asks to define or update the vision.
 
 ## Two Paths
 
@@ -30,10 +31,13 @@ The first draft is a conversation starter. Probe:
 
 Principles should be behavioral guidelines, not trait aspirations. "We build for simplicity" is a trait. "Every new feature must justify the complexity it adds" is a guideline.
 
-When the document has been reviewed at least once, offer to save. The user can keep refining or defer.
+Save a substantive draft as soon as there is enough to capture, without waiting
+for review, permission to save, or approval. Refine it as the conversation
+continues and keep tentative choices distinct from settled direction. Skip
+trivial exchanges, private material, and anything the user asks not to save.
 
 ## Saving
 
-Save to `.lore/reference/vision.md`. Load `../../shared/frontmatter-schema.md (resolved from this skill's base directory)` for the frontmatter fields. Set `status: draft` for a new agent-created document; set `approved` only after explicit user approval (including editing to approve) or when the user asks for its relevant next process step. Arbitrary edits are not approval. Mark applicable work `completed` when the agent's work is done; completion does not imply user approval. Status is lifecycle, not maturity or correctness; current user direction can revise approved artifacts without approval becoming a veto or mandatory gate. Do not ask approval for minor transitions or every document. The document body is freeform: what the project is, what it values, what it refuses.
+Save to `.lore/reference/vision.md`. Load `../../shared/frontmatter-schema.md` from this skill's base directory for common frontmatter and lifecycle rules. The document body is freeform: what the project is, what it values, what it refuses.
 
 Write the body Markdown-first per the "Body Format" section of `../../shared/frontmatter-schema.md (resolved from this skill's base directory)`. Reach for embedded inline HTML only when a visual genuinely clarifies the north star.

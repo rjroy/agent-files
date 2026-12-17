@@ -74,6 +74,31 @@ def test_readme_skill_table_matches_active_inventory_and_referenced_files() -> N
     assert "`/field-guide:stratify`" in readme
     assert (PLUGIN_ROOT.parent / "field-guide/skills/stratify/SKILL.md").is_file()
 
+
+def test_shared_workflow_guidance_resolves_relative_to_each_skill() -> None:
+    guidance_skills = {
+        "frontmatter-schema.md": (
+            "brainstorm",
+            "define-validation",
+            "design",
+            "implement",
+            "intent",
+            "prep-plan",
+            "research",
+            "retro",
+            "simplify",
+            "vision",
+        ),
+        "correction-recovery.md": ("design", "implement", "prep-plan", "simplify"),
+    }
+    for filename, skills in guidance_skills.items():
+        for name in skills:
+            skill = PLUGIN_ROOT / "skills" / name / "SKILL.md"
+            reference = f"../../shared/{filename}"
+            assert f"`{reference}`" in skill.read_text(encoding="utf-8"), name
+            assert (skill.parent / reference).is_file()
+
+
 def test_retired_plan_breakdown_is_not_an_active_skill_or_implement_path(
     tmp_path: Path,
 ) -> None:

@@ -7,9 +7,12 @@ description: Capture a possible reusable skill improvement from an observed task
 
 Record a concise candidate when an actual observation suggests a reusable new
 skill or an improvement to an existing one. This is a lead for later review,
-not a rule, instruction, or proof. Continue the current task without asking
-questions, proposing a follow-up, or starting a review. If there is no
-meaningful observation, do nothing.
+not a rule, instruction, or proof. Capture without interrupting the current
+task. Do not write a note in a read-only task or where capture is otherwise
+outside established authority. If there is no meaningful observation, do
+nothing. Capture alone does not start a review;
+use `review-learnings` separately when repeated failures, corrections, or
+a concrete improvement opportunity warrant reviewing relevant learnings.
 
 ## Locate the inbox
 
