@@ -1,1 +1,0 @@
-"""Blind model comparison CLI."""
