@@ -252,10 +252,7 @@
         "story-write-story",
         "writing-style-rules"
       ],
-      "mcps": [],
-      "permission": {
-        "edit": "allow"
-      }
+      "mcps": []
     }
   },
   "companion": {
