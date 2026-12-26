@@ -1,9 +1,11 @@
 ---
 name: story-write-story
-description: Create or resume fiction with the author, from concept and plan decisions through reviewed chapters and final manuscript assessment.
+description: Draft a story, continue a scene or chapter from existing prose or notes, resume a fiction manuscript, or write standalone game narrative such as a journal entry, item lore or a cutscene.
 ---
 
 # Write a story with the author
+
+**Game narrative:** Work inline unless the author asks to create or continue a manuscript or is clearly working on an existing Wyrd manuscript. For mixed requests, use `story-plan-plot` for planning and `story-develop-character` for character work as needed. Give `creator` only the requested prose as a bounded inline task. Respect author decisions, length limits, canon, game state and what each character and the player can know on each route. In a known workspace, apply [file validation](../../utils/file-validation-pattern.md) and [Read and reuse](../story-compound/SKILL.md#read-and-reuse); pass only a short summary of relevant approved preferences as optional context. Check each result against the brief and return it here. Stop without game implementation, manuscript setup, story-directory procedures, chapter workflow or file or state writes.
 
 Match the work to the request. A flash piece needs a compact plan and a single chapter, not a novel's apparatus. For a limited request, stop at the requested boundary and report the next open decision. Keep the author's wording, constraints and unresolved questions visible to the people doing the work. Ask only for consequential missing direction and required approvals.
 

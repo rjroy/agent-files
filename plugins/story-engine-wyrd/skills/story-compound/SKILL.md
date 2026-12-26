@@ -1,6 +1,6 @@
 ---
 name: story-compound
-description: Optionally preserve author-confirmed editorial reasons and scoped preferences for future Wyrd creative work, and check whether they help when reused.
+description: On request, remember, show, change, or forget editorial preferences for fiction and game narrative, such as how to write future NPC dialogue. Get explicit approval before writing any changes.
 ---
 
 # story-compound

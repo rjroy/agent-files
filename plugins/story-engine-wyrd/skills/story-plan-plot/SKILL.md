@@ -1,6 +1,6 @@
 ---
 name: story-plan-plot
-description: Workshop a plot with the author, from finding the next turn or repairing a weak link to shaping a full outline in their chosen form.
+description: Outline a story, fix a plot hole or figure out what happens next when the author is stuck. For branching quests and alternate endings, trace the story consequences of player choices rather than balancing gameplay.
 ---
 
 # Plot workshop
@@ -19,6 +19,7 @@ Choose the approach that fits:
 
 - **Build from a seed.** Take a detail specific to this story seriously. Who can exploit the rule everyone else takes for granted? Follow what they do until someone else's options change. For a quiet piece, try repeating a gesture in a new context and see what the reader now understands.
 - **Repair a sequence.** Trace what leads into the troublesome moment and what depends on it later. If two scenes could swap places, check whether their order matters to the intended effect. Try the smallest repair that preserves what the author likes. Show its downstream cost, including any setup it makes redundant.
+- **Trace a player choice.** Check what the player could know on each route. When branches rejoin, let a consequence survive in who shows up, what they reveal or which promise they expect the player to keep. Don't assume everyone found an optional clue.
 - **Work back from an ending.** Separate what must already be true from what the reader should know. Find an earlier action that makes the ending possible for a reason that makes sense at the time. Preserve deliberate uncertainty.
 
 When two routes genuinely compete, show how they play out. “If she reports the theft, the inquiry exposes her forged signature. If she replaces the cash, her brother knows she found out and can ask her to cover for him again. I'd use the second route to keep the suspense inside the family.” If the intended effect is still unclear, ask about it: “Whose reaction do you want us waiting for, the auditor's or her brother's?”

@@ -1,9 +1,19 @@
 ---
 name: story-review-story
-description: Check continuity across completed story chapters on demand, or request a separate first-time reader reaction. Read-only and informational.
+description: Check continuity, spot contradictions or trace who knows what across story chapters or branching game quest routes. Also offers a separate first-time reader reaction on request. Read-only and informational.
 ---
 
 # Review a story on demand
+
+## Standalone game narrative check
+
+For continuity questions about quest branches, game dialogue or scenes, stay on this path even if no excerpts are supplied. Use available sources. If needed, ask for the relevant game excerpts or file paths and any missing route conditions, then wait here. Never fall through to the manuscript procedure.
+
+Give a fresh read-only `craftsman` the user's question and the exact excerpts, nodes or file paths to compare. Limit the comparison to those sources and supplied route conditions. No story directory, state creation or edits.
+
+Ask the reviewer to trace each reachable route separately. Mutually exclusive outcomes can differ. Where branches rejoin, check what the player and each NPC could know on each incoming route. Cite the choices, conditions and lines or node IDs that conflict on the same route and explain the consequence. Flag missing triggers or offscreen information as unknown, not proof of a contradiction. Return the findings and coverage limits as informational only, never a formal gate. Stop here.
+
+## Manuscript review
 
 Start with the story directory and the user's question. Ask only if the story or the requested scope is unclear. Default to continuity across all completed chapters, even those covered by earlier checkpoints. This review never blocks generation, satisfies an automatic check, changes files or records acceptance.
 

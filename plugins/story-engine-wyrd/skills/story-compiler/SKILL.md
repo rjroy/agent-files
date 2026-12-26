@@ -1,6 +1,6 @@
 ---
 name: story-compiler
-description: Compile approved Wyrd chapter files into a single Markdown manuscript with a linked table of contents.
+description: Stitch together, combine, or export approved Wyrd story chapters as one Markdown manuscript with a linked table of contents.
 ---
 
 # Story Compiler

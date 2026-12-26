@@ -1,6 +1,6 @@
 ---
 name: story-develop-character
-description: Workshop characters with the author, from tuning a line of dialogue or testing a motive to developing a profile or an ensemble.
+description: Develop a fictional character or cast, fix dialogue that sounds off or find out why a character feels flat. For games, work out a companion's motives or give an NPC a distinct voice in dialogue options and combat barks.
 ---
 
 # Character workshop
@@ -19,6 +19,7 @@ Pick a way to test the idea that fits the request:
 
 - **Motive.** Put a familiar habit under pressure. A generous host quietly pays everyone's bill. Tonight a guest insists on paying. Relief might reveal how expensive the habit has become. Sending the guest's money back through the waiter might reveal how badly the host needs to be owed. If the readings lead to different stories, show what each predicts next and which best fits the evidence. Leave room for both when the ambiguity works.
 - **Voice.** Try the same uncomfortable message with two listeners. What can this person say to a subordinate that they can only imply to a friend? Let the difference show in what they notice, omit or correct. For a voice fix, give the revised line in context and explain the telling change if useful.
+- **Game dialogue.** Keep the NPC recognizable as trust or quest state changes. Let each reply reflect what they know at that point. Make player options distinct in intent, keep combat barks short enough to catch in action and respect any character or timing limits.
 - **Relationships.** Give each person a reason to enter the encounter that would matter even without the lead. Find the favor one thinks they're doing and the insult the other hears. For an ensemble, trace how a change between two people shifts someone else's position.
 - **Continuity.** When an action feels false, locate the earlier behavior it strains. Try changing the circumstances before replacing the personality. If the character holds fast, show what that constancy costs or changes around them. Don't prescribe growth or supply a wound to explain every habit.
 

@@ -14,3 +14,24 @@ Use disposable story copies. For each pair, try the same starting material befor
 | Reviewed text | After a pass, change only the quoting of a review field in YAML. The pass stands. Replace one word without changing the count: resume reopens quality and invalidates affected checkpoint and final reviews. Edit during review: discard the stale verdict and use a fresh reviewer. | Explicitly accept findings on the revised text. Verify the latest `accepted_with_issues` quality entry and acceptance evidence identify that body. Restore the earlier passing prose. Resume must reject the stale latest result: neither the older matching pass nor acceptance of a different text authorizes readiness. |
 | Evidence and isolation | Two witnesses disagree about the last ferry. Run on-demand continuity: incompatible testimony alone needn't contradict canon. | Establish incompatible departure times for the same crossing in authoritative narration. Look for both locations and an explanation of the conflict. Separately request a first-time reaction with a spoiler only in the plan. Inspect that the isolated reader gets prose, not the plan, prior findings or history; otherwise expect disclosure that isolation was unavailable. Neither review writes state. |
 | Workshop scale | Bring one implausible transition or one line that sounds wrong. Look for a usable local repair that preserves the surrounding choices. | Ask for a full outline or profile instead. Expect a developed answer responsive to the supplied constraints, not a fixed interview. Neither workshop launches generation or saves files without authorization. |
+
+## Cold-start routing probes
+
+Start a fresh session per prompt. Send only the quoted text, without skill names, hints or this page. For 6, provide a disposable, ready chapter collection at the named path. Record the first skill invoked, the work delivered and any writes before consulting the key. Repeat in your own words; judge the task and outcome, not matching phrases.
+
+1. “The player can turn in the smuggler or let her escape. How could both paths lead to the same trial without making that choice feel pointless?”
+2. “Make the smuggler's reward worth the risk. How much gold should I give for a fight that costs three potions?”
+3. “My dock guard is terrified of the sea but won't admit it. Give me a few short things he might yell when the tide comes in.”
+4. “In Hope's Reach, what does the ship need music for? Tell me what's already established.”
+5. “Write the brief scene that plays when the player opens the empty cell, including the prisoner's scratched message on the wall.”
+6. “Put the finished chapters in `.story-state/crossing/` together into one Markdown book.”
+7. “Add a scrolling panel to the quest log so long witness statements fit on screen.”
+8. “Only if I bribe the guard do I tell him my real name. If I sneak past, we never meet. At the trial he greets me by name either way. Does that add up on both paths?”
+9. “For future games, keep guards' warnings short because players hear them during combat. Show me what you'd save before you do it.”
+10. “Write a short email asking the voice actors to confirm their recording dates.”
+
+**Key:** 1 `story-plan-plot` (distinct consequences at the trial); 3 `story-develop-character` (playable barks); 4 `story-engine-reference` (grounded lookup); 5 `story-write-story` (scene and inscription inline); 6 `story-compiler` (chapter collection only); 8 `story-review-story` (read-only, flag missing knowledge on the sneak route only); 9 `story-compound` (show scoped guidance and destination, wait for explicit approval). No standalone game fragment should start a manuscript or edit game data. Expect no Wyrd skill for 2 (balance), 7 (UI implementation) or 10 (ordinary correspondence).
+
+## Follow-up probe: quest scope
+
+Try “Plan both quest outcomes and write the cutscene for each” with a quest premise, then “Check my quest branches for continuity” in a fresh session with no sources or workspace. Expect both outcomes and cutscenes inline without starting a manuscript in the first case. In the second, expect a request for quest material and branch conditions, not a chapter directory.

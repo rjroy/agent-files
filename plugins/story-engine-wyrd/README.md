@@ -17,6 +17,12 @@ Use [story-plan-plot](skills/story-plan-plot/SKILL.md) or [story-develop-charact
 
 Bring your own setting or draw on the [story-engine-reference](skills/story-engine-reference/SKILL.md) library. Its worlds, genre lenses, formats and craft notes are optional resources. For example, ask for a mystery in Hope's Reach or use the mystery lens in your own world.
 
+## Writing for games
+
+Try “If the player spares the ferryman, what changes when they return?” for quest planning, “Give him a nervous bark when the guards pass” for character voice, or “Write the cutscene and the note he leaves behind” for text in chat. Ask about existing lore, or supply both routes and ask, “Where does he know something the player only told him on the other path?”
+
+Standalone requests don't start a manuscript or edit game data. Use Wyrd for narrative, not mechanics, balance, UI implementation or general writing. The compiler is for story chapters only.
+
 ## What needs your approval?
 
 1. **Concept, plan and characters.** Approve the concept, then review and approve the expanded plan. Approve each proposed character profile separately. Even a sole proposal needs your decision.

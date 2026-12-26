@@ -1,5 +1,5 @@
 ---
-description: Find world rules, genre lenses, format notes or optional craft references for a story or an author-led plot or character workshop.
+description: Look up world rules for a Wyrd setting or check game lore against the project's canon. Find guidance on genre, story format or fiction craft rather than general technical documentation.
 ---
 
 # Story Engine reference
@@ -8,7 +8,7 @@ This is a passive library. The calling skill runs the conversation and decides w
 
 Resolve paths relative to this `SKILL.md`. List the relevant directory to discover available files. Check titles and contents rather than guessing a filename from the author's wording. Read only what bears on the current question.
 
-- `story/worlds/` holds setting rules and examples. For a selected world, check the source (for example, `story/worlds/world-hopes-reach.md`) before relying on a rule. Keep established canon separate from illustrative possibilities. For an original world, use the author's material without requiring a library match.
+- `story/worlds/` holds setting rules and examples. For a selected world, check the source (for example, `story/worlds/world-hopes-reach.md`) before relying on a rule. Library examples don't establish canon for a story or game. Use the project's established lore and flag conflicts. For an original world, use the author's material without requiring a library match.
 - `story/lenses/` offers optional genre overlays. For example, `story/lenses/lens-mystery.md` can inform how clues surface within the world's rules. A lens doesn't replace those rules.
 - `story/formats/` offers optional guidance on scale and shape, such as `story/formats/format-short-story.md`. Follow the requested form and length.
 - `story/theory/` covers structure, character, prose and dialogue. Consult the relevant passage for a specific craft problem, for example `story/theory/theory-dialogue-and-voice.md` for subtext.
