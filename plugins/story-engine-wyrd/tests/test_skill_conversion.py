@@ -58,7 +58,16 @@ def test_story_dispatch_references_have_procedure_files() -> None:
 def test_chapter_frontmatter_fields_match_schema() -> None:
     schema = (COLLECTION / "docs" / "story-bible-schema.md").read_text(encoding="utf-8")
     selection = (SKILLS / "story-write-story" / "sample-selection.md").read_text(encoding="utf-8")
-    chapter_schema = schema.split("### Chapter File Schema", 1)[1].split("### Verbalized Sampling Files", 1)[0]
+    chapter_section = re.split(
+        r"^### Chapter File Schema[ \t]*$", schema, maxsplit=1, flags=re.MULTILINE
+    )[1]
+    chapter_section = re.split(r"^#{1,3}[ \t]+", chapter_section, maxsplit=1, flags=re.MULTILINE)[0]
+    chapter_frontmatter = re.search(
+        r"^```markdown[ \t]*\n---[ \t]*\n(.*?)^---[ \t]*$",
+        chapter_section,
+        re.MULTILINE | re.DOTALL,
+    )
+    assert chapter_frontmatter is not None, "Chapter File Schema must show fenced frontmatter"
     template_start = selection.index("### Selected chapter frontmatter")
     template_start = selection.index("```yaml", template_start) + len("```yaml")
     template_end = selection.index("```", template_start)
@@ -67,5 +76,6 @@ def test_chapter_frontmatter_fields_match_schema() -> None:
         "chapter_number", "chapter_title", "word_count", "target_word_count",
         "generated", "quality_checked", "quality_review_status", "status",
     ):
-        assert f"{field}:" in chapter_schema
-        assert re.search(rf"^\s*{field}:", template, re.MULTILINE)
+        field_pattern = rf"^[ \t]*{field}:"
+        assert re.search(field_pattern, chapter_frontmatter.group(1), re.MULTILINE)
+        assert re.search(field_pattern, template, re.MULTILINE)

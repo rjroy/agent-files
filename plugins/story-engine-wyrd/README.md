@@ -2,111 +2,89 @@
 
 <img src="assets/logo.svg" width="120" align="right" />
 
-A prose fiction system for creating stories across multiple formats, fictional worlds, and genre lenses. Built for writers who want collaborative AI assistance without surrendering authorship.
+Wyrd is a collection of skills for writing prose fiction with an AI collaborator. Workshop a single problem or build a story over multiple sessions. You decide what becomes part of the story.
 
-## Features
+## Start with a request
 
-### Multi-Format Support
-- **Flash Fiction** — Single chapter, complete story
-- **Short Story** — 2–5 chapters, contained narratives
-- **Epic** — 6–15 chapters, expansive world-building
-- **Serialized** — 15+ chapters, novel-length narratives
+Ask in ordinary language. Give the premise, constraints and stopping point you already have.
 
-### Six Distinct Story Worlds
-Each world has unique mechanics, character archetypes, and narrative conventions:
+- **Start a story:** “Write a short mystery about a ferryman who takes names as payment. Show me the concept before planning.”
+- **Work on a plot:** “The reader learns the ferryman's secret too soon. Help me move the reveal without changing the ending.”
+- **Develop a character:** “Give the ferryman a reason to refuse a fare. Show how he'd say no to his daughter.”
+- **Resume:** “Continue `.story-state/the-last-crossing/`. Show me the chapter choices I left open.”
 
-- **Telvaren** — Memory-shifting reality where what's remembered becomes truth
-- **Valdris** — Gothic realm with death as a navigable threshold
-- **Virelan** — Sacred industrial steampunk where divine judgment operates through machinery
-- **Brightvale** — Performance vs authenticity in a world of emotional survival
-- **Hope's Reach** — Deep space vessel where music is survival technology
-- **Trap Streets** — Hidden pocket dimensions for the unwelcome and displaced
+Use [story-plan-plot](skills/story-plan-plot/SKILL.md) or [story-develop-character](skills/story-develop-character/SKILL.md) for a standalone workshop. They can save an outline or profile with your approval, but don't start a story or change its canon. Choose [story-write-story](skills/story-write-story/SKILL.md) when you want saved decisions, chapter drafts and review across sessions.
 
-### Genre Lenses
-Transform stories across worlds using thematic lenses: mystery, romance, horror, coming-of-age.
+Bring your own setting or draw on the [story-engine-reference](skills/story-engine-reference/SKILL.md) library. Its worlds, genre lenses, formats and craft notes are optional resources. For example, ask for a mystery in Hope's Reach or use the mystery lens in your own world.
 
-### Verbalized Sampling
-Instead of single outputs, the engine generates 5 distinct candidate approaches with probabilities for each creative decision. You select the best direction, reducing mode collapse and improving creative diversity.
+## What needs your approval?
 
-### Persistent State
-All work saves to `.story-state/` with metadata tracking, allowing resumption from any chapter or creative phase.
+1. **Concept, plan and characters.** Approve the concept, then review and approve the expanded plan. Approve each proposed character profile separately. Even a sole proposal needs your decision.
+2. **Chapter drafts.** One finished draft goes to review by default. Ask for alternatives when the difference is worth reading in full: “Show this chapter from the ferryman's perspective and from his daughter's.” You choose unless you explicitly delegate that choice. In that case the writing skill reads the finished versions and explains the tradeoff. For a quicker comparison, ask to discuss the approaches without drafting both.
+3. **Review findings.** Each selected chapter gets a quality review. Continuity checks run every three chapters. A blocking finding pauses progress for revision, your own edits or explicit acceptance. `accepted_with_issues` preserves the finding; it isn't a pass. Changed text needs fresh review.
 
-## Skills
+The writing skill coordinates decisions, saves selected text and records outcomes. `creator` produces only the assigned proposals, drafts or planning files. Each review uses a fresh, read-only `craftsman` and explains the evidence and its effect on the story. Final review covers the manuscript in batches, passing notes forward between independent reviews. The last chapter alone doesn't mark the story complete.
 
-- **`story-write-story`** — Main resumable story-creation workflow, with user approval gates for concept selection, plan approval, and chapter-quality decisions.
-- **`story-review-story`** — Informational, read-only continuity review of an existing story bible.
-- **`story-plan-plot`** — Collaborative plot planning, structure troubleshooting, and outline refinement.
-- **`story-develop-character`** — Collaborative character creation and refinement.
+## Ask for a separate read
 
-Invoke a skill conversationally by asking for its described task; provide a story directory, outline, or resume plan path when relevant. Slash-command syntax is no longer used.
+[story-review-story](skills/story-review-story/SKILL.md) checks continuity across completed chapters on demand. For example: “Check `.story-state/the-last-crossing/` for who knows the ferryman's name and when.”
 
-## Procedure Task Roles and Retained Agents
+For a different question, explicitly request a **manuscript-only first read**: “Where did you first suspect the daughter, and what tipped you off?” A separate reader sees the prose and reader-facing headings without the plan, conversation or prior findings. This reveals what comes through on the page, but can't check the text against your intentions. Both reads are informational: they don't edit files, block progress or replace scheduled reviews.
 
-The system delegates concept development, character building, and prose generation to the retained `creator` agent through bounded-development and bounded-writing procedures:
+## Find and resume a story
 
-- **`creator` + `story-engine-wyrd-concept-developer` procedure** — Explores story premise, identifies core conflicts, and validates world fit
-- **`creator` + `story-engine-wyrd-character-builder` procedure** — Develops detailed character profiles with depth and consistency
-- **`creator` + `story-engine-wyrd-prose-writer` procedure** — Executes chapter writing with attention to voice, pacing, and sensory detail
+Give the story directory, even before planning, or the path to its `PLAN.md`. Files appear as work progresses:
 
-The `story-write-story` parent handles all sample selection and workflow state. The retained `craftsman` agent receives the `story-engine-wyrd-story-reviewer` procedure and one explicit quality, continuity, or final-review mode per fresh invocation; each review invocation is read-only and returns findings. Procedure IDs identify task procedures, not dispatch targets. The parent applies review outcomes to schema-defined frontmatter/metadata and handles any user-approved revisions. Review does not grant permission to edit story files without user approval.
-
-## Skills
-
-### `story-engine-reference`
-Passive reference library providing access to story worlds, narrative theory modules, genre lenses, and format guidelines. The story planning and character skills load relevant materials as needed.
-
-### `story-compiler`
-Aggregates completed chapters into final story documents with metadata, formatting, and optional export.
-
-## Workflow
-
-1. **Concept** — Specify format, world (optional), and story premise
-2. **Planning** — Develop plot outline and character profiles
-3. **Writing** — Generate chapters with verbalized sampling for creative decisions
-4. **Review** — Multi-pass quality and continuity checking
-5. **Iteration** — Resume at any point to revise or extend
-
-## Story State
-
-Stories store work in `.story-state/[StoryName]/`:
-
-```
-.story-state/Cyberpunk-Heist/
-├── metadata.json          # Progress tracking
-├── PLAN.md               # Plot outline
-├── characters.md         # Character profiles
-├── chapter-1.md
-├── chapter-2.md
-└── ...
+```text
+.story-state/the-last-crossing/
+  metadata.json
+  concept-approved.md
+  PLAN.md
+  characters/
+  chapters/chapter-01.md
+  world-state/
+  plot-threads/
+  quality-rubrics.md
+  final-review-notes.md
 ```
 
-Resume any story by asking to continue and providing its PLAN.md path.
+Stories with parts use `chapters/part-N/chapter-NN.md` and keep numbering across parts. Pending choices stay in sample files at the story root. Resume checks the saved decisions, actual text and review records for the earliest unfinished step. Older choices and approved work stay in place; old scores and probabilities have no effect on selection. See the [story bible schema](docs/story-bible-schema.md) for file formats and review states.
 
-## Getting Started
+If an older story restarts numbering in each part, keep the files in place. You can approve a [verified chapter mapping](docs/story-bible-schema.md#part-local-chapter-numbers) for compilation.
 
-1. **Write a story:** Ask for a story in natural language and include any format, world, or premise details you already know.
-2. **Let the engine guide you:** Respond to format and world questions
-3. **Make creative decisions:** Select between 5 candidate approaches for each chapter
-4. **Review and iterate:** Ask for an informational continuity review of the story directory
+### Optional Author Guidance
 
-## Theory and Craft
+Try: “For future mysteries, put a fair clue in view before the first accusation; it makes the reveal feel earned. Show me what you'd save.” Approve the proposed Markdown edit to save scoped guidance in `.story-state/author-guidance.md` in this workspace. Keep one-story reasons in that story's optional `editorial-notes.md` instead. Ask to inspect, narrow, or retire an entry at any time.
 
-The engine draws from narrative craft fundamentals covering:
-- Story structure and pacing
-- Character development and motivation
-- Prose craft and voice
-- Dialogue and interaction
-- World-building and setting
+Writing, resuming, plot planning, and character development can reuse applicable guidance without changing canon, selections, or reviews. The engine checks whether it helped at the next natural feedback point. Choosing or accepting a draft never saves a preference.
 
-Reference these modules throughout the writing process for craft guidance.
+[story-compound](skills/story-compound/SKILL.md) requires your explicit approval of the exact change and destination before any guidance is saved, updated or removed.
 
-## Philosophy
+## Compile a manuscript
 
-The Story Engine is built on three principles:
+Compilation is separate from writing and review. From `plugins/story-engine-wyrd/`, use a recent `uv` and Python 3.10+ to install PyYAML and markdown-it-py from the script's PEP 723 metadata:
 
-1. **Collaborative, not substitute** — You decide what happens; the engine handles execution
-2. **Judgment stays with you** — Verbalized sampling gives you options, not decisions
-3. **Persistent and resumable** — Your work survives interruption; resume from anywhere
+```sh
+test -e .venv || uv venv .venv
+uv pip install --python .venv/bin/python -r skills/story-compiler/scripts/compile_story.py
+```
+
+Replace `STORY_DIR` with your story directory. The compiler installs nothing at runtime.
+
+```sh
+.venv/bin/python skills/story-compiler/scripts/compile_story.py STORY_DIR
+```
+
+The compiler requires a POSIX system with `os.O_NOFOLLOW` and `os.O_NONBLOCK` and a filesystem that supports hard links for safe publication. Native Windows is not supported. See [story-compiler](skills/story-compiler/SKILL.md) for output details. Use `--allow-partial` only with explicit author approval to compile despite identified gaps. Never silently replace an existing output.
+
+## Tests
+
+After setup, install pytest only if needed for testing:
+
+```sh
+uv pip install --python .venv/bin/python pytest
+.venv/bin/python -m pytest tests/
+```
 
 ## License
 

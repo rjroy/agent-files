@@ -1,78 +1,52 @@
-# Story Sample Selection Procedure
+# Select and preserve a candidate
 
-The `story-write-story` parent performs selection directly using this procedure; there is no delegated sampling-curator agent. Parent owns all workflow state, file writes, metadata changes, and cleanup. Parse and preserve the selected sample's full content rather than summarizing it.
+The `story-write-story` parent handles this step. Paths below are relative to the validated story directory. Read [the schema](../../docs/story-bible-schema.md) before writing. Never ask a creator or reviewer to decide for the author.
 
-## Parse candidates
+## Read the actual choices
 
-Read the sample file and extract each candidate's number, content, probability, differentiator, diversity dimensions, and phase-specific metadata. Expect five candidates, but proceed with available candidates and warn if fewer exist. If probabilities cannot be parsed, assign equal weights and warn. If all probabilities are within 0.02, note the tie. Validate that parsed probabilities approximately sum to 1.0 (0.95–1.05); warn but proceed otherwise. Require at least one parseable candidate.
+Read the whole sample file. Match its stage, character or global chapter to the current task. Identify each `## Sample N: label` and its full payload, including internal headings, scene breaks and ending. For prose take the text under `### Chapter Prose` through the end of that sample. Distinguish wrapper fields from content; don't split on a heading quoted inside prose. Verify unique IDs, nonempty complete bodies, actual count `k`, and a meaningful differentiator when there are alternatives. Check requested coverage before presenting a set as complete.
 
-Always display differentiators, probabilities, and diversity dimensions when presenting options. Do not present a recommendation for concept or character selection: all candidates receive equal consideration and the user must choose explicitly.
+Reuse old Verbalized Sampling (VS) files in place, including unpadded filenames and pending or cancelled sets. Preserve original IDs, order, metadata and every option. Ignore legacy probabilities, ranks and diversity fields for decisions; don't compute replacements. If an old count disagrees, inventory the real choices and disclose the discrepancy. If bodies are ambiguous, incomplete or missing, preserve the file, identify the gap and resolve it before selection. Never silently drop alternatives or regenerate a pending set.
 
-## Choose by phase
+## Who chooses
 
-- **Concept** (`concept-samples.md`): present all candidates and wait for the user's explicit selection. Never choose automatically.
-- **Character** (`character-samples-[name].md`): present all candidates and wait for the user's explicit selection for each character. Never choose automatically.
-- **Prose** (`chapter-[NN]-samples.md`): select the highest-probability candidate without prompting by default. If the user requested “show all options,” present all candidates and wait for an explicit choice. When probabilities tie within 0.02, choose the first and note the tie unless the user requested options.
+Read the subject's pre-dispatch `generation_notes` and `selection_pending` before applying defaults. Match the actual set to the saved count and variants. One file or one finished option cannot cancel a hold or satisfy a request for multiple drafts. If authority or coverage is unclear, preserve the set and clarify. A request to see one draft first requires presenting it and waiting for approval, even after interruption.
 
-For interactive choices, use OpenCode's supported question capability if available; otherwise ask the user conversationally. If the user cancels, preserve the sample file, set `selection_pending: true` in parent-owned `metadata.json`, and stop before writing or cleanup. Resume later from this selection stage, not by regenerating samples.
+- **Concept and each character:** show every candidate neutrally, with enough of the idea and its consequences to distinguish them and a path to the full text. Wait for explicit author selection or approval, even for one. A request to change an option isn't approval of the result.
+- **Chapter:** advance a single finished draft by default. Honor a requested decision point or a pending/cancelled author choice even for one. For multiple finished drafts, present all in file order, identify concrete differences in the writing and provide access to the full drafts. Wait for the author's choice unless they explicitly delegate this decision. If delegated, read all finished texts, choose against the brief and approved plan, and explain the tradeoff using specific passages or moments. No scores or rankings.
+- **Short comparison:** compare what's there without generating replacements. A discussion, sketch or excerpt isn't a selected draft. If the author wants a blend or rejects the set, clarify the change only as needed and obtain permission before replacing existing samples. Return the new work through the same gate.
 
-## Write selected content and update parent state
+While waiting or on cancellation, retain the stage, file and identity of the choice with `selection_pending: true` in `metadata.json`. Stop without promotion or cleanup. On resume, return to that choice. Record an explicit decision against the exact sample version so an interrupted promotion can be recovered. Reconfirm if the candidate changed.
 
-Before writing a character profile or selected chapter, load `../../docs/story-bible-schema.md` relative to this skill directory. Treat that schema as authoritative for the final file's required frontmatter and body. Copy the complete selected candidate body; remove only VS wrapper fields (sample number, probability, differentiator, diversity dimensions) that do not belong in the final file. Do not summarize, truncate, or rewrite any selected creative content.
+## Promote the complete selection
 
-Write the complete selected candidate to its destination with schema-required frontmatter:
+Strip only sample packaging. Preserve the creative body verbatim, including formatting. Add schema frontmatter and the canonical heading once; never summarize, improve or silently fill missing content. Validate identity against the plan where applicable. Keep unrelated metadata on authorized updates.
 
-| Sample | Destination |
-| --- | --- |
-| Concept | `.story-state/[Story]/concept-approved.md`, including `selected_sample` and `selection_probability` metadata |
-| Character | `.story-state/[Story]/characters/[role]-[name].md`; frontmatter includes required `name`, `role`, `created`, and `last_updated` from the story-bible schema |
-| Prose | `.story-state/[Story]/chapters/chapter-[NN].md`; frontmatter includes schema-required `chapter_number`, `chapter_title`, `word_count`, `target_word_count`, `generated`, `quality_checked`, and `status` |
+| Story-root input | Parent destination | `current_phase` transition |
+| --- | --- | --- |
+| `concept-samples.md` | `concept-approved.md` with title, phase, `selected_from`, `selected_sample`, creation date and full concept | `concept-sampling` → `concept-approved` |
+| `character-samples-[name].md` | `characters/[role]-[name].md` with `name`, `role`, `created`, `last_updated` and `# Character Profile: [Name]` | `character-sampling` → `character-approved` |
+| `chapter-[NN]-samples.md` | `chapter-NN.md` in the [existing manuscript layout](SKILL.md#3-chapters) (new story: `chapters/[part-N/]chapter-NN.md`), with `# Chapter [N]: [Title]` and all selected prose | `prose-sampling` → `prose-approved` |
 
-### Selected character frontmatter
+### Selected chapter frontmatter
 
-Derive `name` and `role` from the selected sample's `character_name` and `role`; set both dates to the current ISO date:
-
-```yaml
----
-name: "[Character name]"
-role: "[protagonist|antagonist|supporting]"
-created: "[YYYY-MM-DD]"
-last_updated: "[YYYY-MM-DD]"
----
-```
-
-Use the story-bible schema's `# Character Profile: [Name]` heading and preserve every selected profile section/body in full.
-
-### Selected chapter frontmatter before first review
-
-Initialize a generated chapter as pending review without claiming it has passed:
+Stop if placement is uncertain. Use the global number, approved plan title and target, actual prose count and generation date. On authorized revisions preserve the exact path and any [legacy part-local numbering](../../docs/story-bible-schema.md#reading-older-stories); use the verified global mapping for workflow identity. A finished draft is **not** a reviewed chapter.
 
 ```yaml
 ---
 chapter_number: [N]
 chapter_title: "[Title from PLAN.md]"
-word_count: [count of complete selected prose]
+word_count: [actual count]
 target_word_count: "[target from PLAN.md]"
 generated: "[YYYY-MM-DD]"
 quality_checked: false
 quality_review_status: pending
-status: complete
+status: pending
 ---
 ```
 
-The body contains the chapter heading followed by the complete selected prose. Verify all required fields and the full body were written before changing parent metadata or deleting samples. `quality_checked: false` and `quality_review_status: pending` are the required initial state until the parent applies a reviewer result.
+## Verify before cleanup
 
-Only after the destination write succeeds, update parent-owned metadata: `concept-sampling` → `concept-approved`, `character-sampling` → `character-approved`, or `prose-sampling` → `prose-approved`; set `selection_pending: false` and record the chosen sample/probability in generation notes. A failed destination write must not advance phase or delete the sample file; preserve state and offer retry/recovery.
-
-Only after a successful chosen-content write and state update, delete the corresponding sample file. If deletion fails, warn but continue; the chosen content remains valid. Do not clean up samples on cancellation, failed writes, or before successful selection.
-
-Return a concise summary of selected candidate, probability, differentiator, destination, phase transition, and whether cleanup succeeded. The parent then proceeds to the next workflow stage.
-
-## Recovery
-
-- Fewer than five candidates: warn and allow choice among available candidates.
-- Malformed probabilities: use equal weights, warn, and retain the recorded original data if possible.
-- Malformed sample structure: best-effort parse; report unparseable entries and require at least one usable candidate.
-- User rejects all options: ask what should change and offer to regenerate samples with user guidance; do not discard existing samples without permission.
-- Cancellation: preserve samples and mark selection pending for resume.
-- Cleanup failure: warn, but do not roll back a successful selection.
+1. Recheck source and destination versions. Don't replace a canonical file without authority for that exact revision. Write, then reread the **entire** destination. Verify path, parsed fields, heading and exact equality to the expected full body, not just length or excerpts. For continuation, also verify the retained original passage.
+2. Only after that match, apply the transition, set `selection_pending: false`, and append the subject, sample ID, decision basis and destination to `generation_notes`. Concept promotion leaves `plan_approved: false`; chapter promotion opens pending quality review, marks the chapter incomplete and invalidates any stale results. Reread and verify the saved state against the promoted artifact.
+3. Only after both checks remove the unchanged, corresponding workflow sample file, unless the author wants it kept. Never delete unrelated, uncertain or author-edited files. Check cleanup and report leftovers. Any failed write or verification preserves the samples for [recovery](../../utils/agent-error-pattern.md); a cleanup failure alone doesn't undo verified work.

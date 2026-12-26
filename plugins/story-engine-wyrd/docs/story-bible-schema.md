@@ -1,1261 +1,314 @@
 ---
-description: Schema documentation for .story-state/ directory structure and all story bible markdown files
-version: 1.0.0
+description: Files, approvals and review state for a Wyrd story workspace
+version: 2.0.0
 created: 2025-11-16
-last_updated: 2025-11-16
+last_updated: 2026-12-25
 authored_by:
   - Ronald Roy <gsdwig@gmail.com>
 ---
 
 # Story Bible Schema Documentation
 
-This document defines the complete schema for the `.story-state/` directory structure and all story bible files used by the multi-agent `story-write-story` skill. These schemas serve as the contract for all agent outputs and orchestrator file operations.
+Use this contract for new stories. For existing work, see [Reading older stories](#reading-older-stories) before writing. Dates are `YYYY-MM-DD`. Examples show file contents, not defaults for the story.
 
 ## Directory Structure
 
-### Flat Chapter Organization
-
-For stories without explicit part structure:
-
-```
+```text
 .story-state/
-└── [Story-Title]/
-    ├── PLAN.md                          # Master plan with story concept and chapter summaries
-    ├── metadata.json                    # Progress tracking and state management
-    ├── quality-rubrics.md               # Validation criteria for quality checks
-    ├── final-review-notes.md            # Final read-through agent's progressive notes
-    ├── characters/
-    │   ├── protagonist-[name].md        # Main character profile
-    │   ├── antagonist-[name].md         # Primary antagonist profile
-    │   └── supporting-[name].md         # Supporting character profiles
-    ├── world-state/
-    │   ├── mechanics.md                 # Established world rules (magic/tech systems)
-    │   ├── locations.md                 # Places visited in the story
-    │   └── timeline.md                  # Chronological event tracking
-    ├── plot-threads/
-    │   ├── thread-[name].md             # Individual plot thread tracking
-    │   └── thread-status.md             # Active/resolved thread summary
-    └── chapters/
-        ├── chapter-01.md                # Generated prose for chapter 1
-        ├── chapter-02.md                # Generated prose for chapter 2
-        └── ...
+  author-guidance.md                optional, shared within this workspace
+  <story>/
+    metadata.json
+    concept-approved.md
+    PLAN.md
+    quality-rubrics.md
+    characters/[role]-[name].md
+    chapters/chapter-NN.md          flat layout
+    chapters/part-N/chapter-NN.md   alternative layout with parts
+    world-state/mechanics.md
+    world-state/timeline.md
+    plot-threads/thread-status.md
+    plot-threads/thread-[name].md
+    final-review-notes.md
+    editorial-notes.md              optional, story-local
 ```
 
-### Part-Based Chapter Organization
+Start with metadata and the four directories `characters/`, `chapters/`, `world-state/` and `plot-threads/`. Add files as the corresponding work exists. [Temporary samples](#sample-files) live directly under `<story>/`. Use [validated paths](../utils/file-validation-pattern.md); the directory name is stable even if the display title changes.
 
-For stories with explicit part structure (e.g., 3-act structure, multi-book series):
+Use one chapter layout per new story. `NN` is the **global chapter number**, padded to at least two digits in filenames. If part 1 ends at chapter 8, part 2 starts with `chapters/part-2/chapter-09.md`, `chapter_number: 9`. Order by number, not filename. Part boundaries don't reset review coverage.
 
-```
-.story-state/
-└── [Story-Title]/
-    ├── PLAN.md
-    ├── metadata.json
-    ├── quality-rubrics.md
-    ├── final-review-notes.md
-    ├── characters/
-    │   └── ...
-    ├── world-state/
-    │   └── ...
-    ├── plot-threads/
-    │   └── ...
-    └── chapters/
-        ├── part-1/
-        │   ├── chapter-01.md
-        │   ├── chapter-02.md
-        │   └── ...
-        ├── part-2/
-        │   ├── chapter-01.md
-        │   ├── chapter-02.md
-        │   └── ...
-        └── part-3/
-            └── ...
-```
-
-**Naming Conventions**:
-- Directory names use kebab-case derived from story title (e.g., "Cyberpunk Rebellion" → `Cyberpunk-Rebellion/`)
-- Character files use role prefix: `protagonist-`, `antagonist-`, `supporting-`
-- Chapter files use zero-padded numbers: `chapter-01.md`, `chapter-02.md`, etc.
-- Plot thread files use descriptive names: `thread-redemption-arc.md`, `thread-conspiracy-reveal.md`
+The parent handles author decisions, promotion to approved files, state, review records and cleanup. Creator writes only an explicitly assigned sample file (`sampling`) or the named planning outputs of `approved-concept-expansion`. Reviewers return findings without editing files.
 
 ## File Schemas
 
-### PLAN.md Schema
-
-The master plan file containing story concept, narrative structure, and chapter-by-chapter summaries.
-
-#### Frontmatter
-
-```yaml
----
-title: "Story Title"                     # REQUIRED: Full story title
-world: "Telvaren"                        # REQUIRED: World name (or "Original" for non-established worlds)
-lens: "Mystery"                          # OPTIONAL: Genre lens transformation (or null/None)
-format: "Epic"                           # REQUIRED: Story format (Flash Fiction, Short Story, Epic, Serialized)
-created: "2025-11-16"                    # REQUIRED: ISO date (YYYY-MM-DD) of creation
-total_chapters: 30                       # REQUIRED: Total number of chapters planned
-part_structure: "3-act"                  # OPTIONAL: Part organization ("3-act", "4-part", "trilogy", etc.)
-version: "1.0.0"                         # REQUIRED: Semantic version of this plan
----
-```
-
-**Field Specifications**:
-- `title`: String, no character limit, used to derive directory name
-- `world`: String, must match existing world definition or "Original"
-- `lens`: String or null, must match existing lens definition if provided
-- `format`: Enum: `"Flash Fiction"`, `"Short Story"`, `"Epic"`, `"Serialized"`
-- `created`: String in ISO 8601 format (YYYY-MM-DD)
-- `total_chapters`: Integer, minimum 1, no upper limit
-- `part_structure`: String or null, free-form description of part organization
-- `version`: String in semantic versioning format (MAJOR.MINOR.PATCH)
-
-#### Markdown Body
-
-```markdown
-# [Story Title] - Master Plan
-
-## Story Concept
-
-[Comprehensive narrative overview generated by story-engine-wyrd-concept-developer agent, including:]
-- Central conflict and stakes
-- Protagonist's external desire and internal need
-- Antagonist's motivation and obstacles
-- World mechanics and key locations
-- Thematic focus
-- Narrative arc structure (setup, escalation, climax, resolution)
-- Tone and atmosphere
-
-## Character Summary
-
-Brief overview of main characters:
-- **Protagonist**: [Name] - [One-sentence description]
-- **Antagonist**: [Name] - [One-sentence description]
-- **Supporting**: [Names] - [Roles in narrative]
-
-## Chapter Summaries
-
-### Chapter 1: [Chapter Title]
-
-- **Purpose**: [Role in overall narrative arc - setup, escalation, climax, etc.]
-- **Events**: [Key plot beats and actions that occur]
-- **Character Arcs**: [Character development moments and decisions]
-- **Plot Threads**: [Which threads are introduced, advanced, or resolved]
-- **Word Count Target**: [e.g., 3000-4000]
-
-### Chapter 2: [Chapter Title]
-
-[Same structure as Chapter 1]
-
-[...repeat for all chapters]
-```
-
-**Section Requirements**:
-- **Story Concept**: 500-2000 words, comprehensive enough for agents to understand narrative direction
-- **Character Summary**: Brief list, full details in character files
-- **Chapter Summaries**: ONE section per chapter, numbered sequentially, all 5 fields required per chapter
-
-### Character File Schema
-
-Individual character profile files stored in `characters/` directory.
-
-#### Frontmatter
-
-```yaml
----
-name: "Character Name"                   # REQUIRED: Character's canonical name
-role: "protagonist"                      # REQUIRED: "protagonist", "antagonist", or "supporting"
-created: "2025-11-16"                    # REQUIRED: ISO date of creation
-last_updated: "2025-11-16"               # REQUIRED: ISO date of last modification
----
-```
-
-**Field Specifications**:
-- `name`: String, character's full name as it appears in narrative
-- `role`: Enum: `"protagonist"`, `"antagonist"`, `"supporting"`
-- `created`: String in ISO 8601 format (YYYY-MM-DD)
-- `last_updated`: String in ISO 8601 format (YYYY-MM-DD)
-
-#### Markdown Body
-
-```markdown
-# Character Profile: [Name]
-
-## Core Traits
-
-- **External Desire**: [Plot-level goal - what the character wants to achieve]
-- **Internal Need**: [Character growth requirement - what the character needs to learn/become]
-- **Fear**: [Core fear that creates hesitation and internal conflict]
-- **Distinctive Voice**: [Speech patterns, vocabulary, mannerisms, verbal tics]
-
-## Physical Description
-
-[Detailed appearance for consistency across chapters:]
-- Age, height, build
-- Hair color, eye color, distinctive features
-- Clothing style, accessories
-- Physical mannerisms (posture, gestures, expressions)
-
-[Include enough detail for continuity validation to detect contradictions]
-
-## Character Arc
-
-- **Start**: [Initial state at beginning of story - beliefs, capabilities, relationships]
-- **Pressure**: [Forces that drive change - events, relationships, revelations]
-- **Choice**: [Key decision point(s) where character must choose between desire and need]
-- **End**: [Transformation by story's end - how character has changed or failed to change]
-
-## Relationships
-
-- **[Character Name 1]**: [Nature of relationship, dynamics, history, conflicts]
-- **[Character Name 2]**: [Nature of relationship, dynamics, history, conflicts]
-
-[List all significant relationships with other characters]
-
-## Scenes Featuring This Character
-
-- **Chapter 1**: [Role in scene, key actions, character moments]
-- **Chapter 5**: [Role in scene, key actions, character moments]
-- **Chapter 12**: [Role in scene, key actions, character moments]
-
-[Updated by agents as character appears in new chapters]
-```
-
-**Section Requirements**:
-- **Core Traits**: All 4 fields required (External Desire, Internal Need, Fear, Distinctive Voice)
-- **Physical Description**: Minimum 100 words, must include hair color, eye color, age
-- **Character Arc**: All 4 fields required (Start, Pressure, Choice, End)
-- **Relationships**: At least 1 relationship for protagonist/antagonist, optional for supporting
-- **Scenes Featuring This Character**: Updated incrementally as chapters are generated
-
 ### metadata.json Schema
 
-Progress tracking and state management file.
+Initial record:
 
 ```json
 {
-  "story_title": "Cyberpunk Rebellion",
-  "format": "Epic",
-  "total_chapters": 30,
-  "completed_chapters": 15,
+  "story_title": "The Last Crossing",
+  "format": "Short Story",
+  "created": "2026-12-25",
+  "last_session": "2026-12-25",
+  "last_updated": "2026-12-25",
   "current_status": "in_progress",
-  "current_phase": "prose-approved",
+  "current_phase": "concept-sampling",
   "selection_pending": false,
-  "last_session": "2025-11-16",
-  "continuity_checkpoints": [3, 6, 9, 12, 15],
-  "continuity_checkpoint_results": [
-    {"chapter": 3, "status": "passed", "issues_found": 0},
-    {"chapter": 6, "status": "accepted_with_issues", "issues_found": 2}
-  ],
-  "quality_issues_found": 2,
-  "quality_issues_resolved": 2,
-  "continuity_issues_found": 2,
-  "continuity_issues_resolved": 0,
+  "plan_approved": false,
+  "total_chapters": null,
+  "part_structure": null,
+  "completed_chapters": 0,
   "incomplete_chapters": [],
-  "part_structure": "3-act"
+  "continuity_checkpoints": [],
+  "continuity_checkpoint_results": [],
+  "quality_issues_found": 0,
+  "quality_issues_resolved": 0,
+  "continuity_issues_found": 0,
+  "continuity_issues_resolved": 0,
+  "generation_notes": []
 }
 ```
 
-**Field Specifications**:
-- `story_title`: String, matches `title` from PLAN.md frontmatter
-- `format`: String, matches `format` from PLAN.md frontmatter
-- `total_chapters`: Integer, matches `total_chapters` from PLAN.md frontmatter
-- `completed_chapters`: Integer, count of fully generated chapters whose quality review was passed or whose findings were explicitly accepted by the user
-- `current_status`: Enum: `"in_progress"`, `"complete"`, `"paused"`, `"error"`
-- `current_phase`: Enum: Phase state tracking for Verbalized Sampling (VS) workflow. Supports the following states:
-  - `"concept-sampling"`: Concept generation in progress, sample file exists, awaiting user selection
-  - `"concept-approved"`: Concept selected, approved concept file created, ready for character building
-  - `"character-sampling"`: Character generation in progress for one or more characters, sample files exist
-  - `"character-approved"`: All characters selected and approved, ready for prose generation
-  - `"prose-sampling"`: Chapter generation in progress, sample file exists, awaiting auto-selection or user selection
-  - `"prose-approved"`: Chapter selected and approved, ready for next chapter or completion
-- `selection_pending`: Boolean, true if user cancelled selection during user-choice phases (concept/character), preserves sample file and allows workflow resume from selection step (per REQ-F-27)
-- `last_session`: String in ISO 8601 format (YYYY-MM-DD), date of last generation session
-- `continuity_checkpoints`: Array of integers, chapter numbers completed by automatic continuity checkpoints; on-demand reviews do not modify it
-- `continuity_checkpoint_results`: Array of automatic-checkpoint `{chapter, status, issues_found}` records; status is `"passed"`, `"needs_revision"`, or `"accepted_with_issues"`
-- `quality_issues_found`: Integer, cumulative count of issues flagged by the shared story reviewer in quality mode
-- `quality_issues_resolved`: Integer, cumulative count of issues resolved
-- `continuity_issues_found`: Integer, cumulative count of issues reported by continuity review
-- `continuity_issues_resolved`: Integer, cumulative count of continuity issues resolved
-- `incomplete_chapters`: Array of integers, chapter numbers with partial/failed generation
-- `part_structure`: String or null, matches `part_structure` from PLAN.md frontmatter
+`current_status` is `in_progress`, `paused`, `error` or `complete`. `current_phase` identifies the creative work, **not** the review result. A sampling phase starts before its file exists.
 
-**Update Triggers**:
-- `completed_chapters`: Incremented after each successful chapter generation + quality check
-- `current_status`: Set to "complete" when `completed_chapters == total_chapters`
-- `current_phase`: Updated after each VS workflow step:
-  - Set to `"concept-sampling"` when story-engine-wyrd-concept-developer begins generating samples
-  - Set to `"concept-approved"` when user selects concept and concept-approved.md is created
-  - Set to `"character-sampling"` when story-engine-wyrd-character-builder begins generating samples for a character
-  - Set to `"character-approved"` when all character selections are complete
-  - Set to `"prose-sampling"` when story-engine-wyrd-prose-writer begins generating chapter samples
-  - Set to `"prose-approved"` when chapter selection (auto or manual) is complete
-- `selection_pending`: Set to `true` when user cancels selection during user-choice phases (concept/character), set to `false` when selection completes
-- `last_session`: Updated at start of each `story-write-story` or resume session
-- `continuity_checkpoints`: Updated after each automatic checkpoint; records coverage, not a pass result
-- `continuity_checkpoint_results`: Appended after each automatic checkpoint with its actual outcome; never record a failed or user-accepted review as `passed`
-- `quality_issues_found`: Incremented by the parent when the shared story reviewer in quality mode flags issues
-- `quality_issues_resolved`: Incremented when issues are fixed (regeneration or user approval)
-- `continuity_issues_found`: Incremented by the parent for continuity findings
-- `continuity_issues_resolved`: Incremented by the parent when continuity issues are fixed
-- `incomplete_chapters`: Chapters added when generation produces empty/error output
+| `current_phase` | Meaning |
+| --- | --- |
+| `concept-sampling` | Initial work or concept choice outstanding. |
+| `concept-approved` | Author approved the saved concept. Expansion and plan approval are separate. |
+| `character-sampling` | Developing or choosing a particular profile. |
+| `character-approved` | Author approved the saved profile. Repeat for other planned profiles. |
+| `prose-sampling` | Drafting or choosing a chapter. |
+| `prose-approved` | Selected text saved. Check chapter review state before advancing. |
 
-**VS Workflow State Transitions**:
+- **Before generation**, save and reread `generation_notes` for the subject, requested draft count and named variants in order, who chooses (author, explicitly delegated parent or ordinary single-draft advancement), and any required stops for approval. Set `selection_pending: true` for an outstanding author choice, even if the author wants to see and approve just one draft. Preserve the hold and any samples on interruption. Clear it only after verifying the chosen destination.
+- **On resume**, recover those instructions before applying defaults. Check actual drafts against the request, not just `k`. A lone surviving draft doesn't cancel a requested comparison or author hold. Resolve missing options or unclear authority with the author before advancing.
+- `total_chapters` stays `null` until a plan exists. Then match its positive chapter count, title, format and `part_structure` (description or `null`). **Before expansion or revision**, set `plan_approved: false`, record the requested change and affected output paths in `generation_notes`, and verify the saved state. Plan approval is separate from `selection_pending`.
+- `completed_chapters` counts distinct chapters with a passing quality review or explicit acceptance of findings. `incomplete_chapters` lists global numbers requiring attention, including interrupted work and blocked reviews. A continuity issue may affect an already quality-reviewed chapter. Clear only the cause addressed; retain the number while another cause remains.
+- `generation_notes` is an array of strings. Identify the active character or chapter, selections, approvals, unresolved findings and explicit acceptances so resume doesn't depend on counts or the latest filename. `last_session` dates the session; `last_updated` dates the latest record change.
+- Issue counters are cumulative by review type. Count actual findings and fixes, not attempts. Acceptance is **not** a fix. Neither a chapter count nor `prose-approved` completes the story; see [final review](#final-review-notesmd-schema).
 
-The `current_phase` field tracks progress through the Verbalized Sampling (VS) workflow. VS is a prompting technique that generates k=5 candidate outputs at key decision points, allowing users to select from creative variations instead of accepting a single "most typical" output.
+## Sample Files
 
-Phase states use `-sampling` and `-approved` suffixes to distinguish between generation and selection steps:
+Each temporary Markdown file has YAML frontmatter with `phase`, `story_directory`, `created`, integer `k` (actual number of complete samples) and the identity fields below. Use consecutive `## Sample N: label` headings. Put a differentiator for alternatives and any counts **before** the payload. No probabilities or ranking fields.
 
-```
-Story Creation Flow:
-┌─────────────────────┐
-│  concept-sampling   │  ← story-engine-wyrd-concept-developer generates 5 concept variations
-└──────────┬──────────┘
-           │ (user selects one)
-           ▼
-┌─────────────────────┐
-│  concept-approved   │  ← selected concept written to concept-approved.md
-└──────────┬──────────┘
-           │ (PLAN.md generated from approved concept)
-           ▼
-┌─────────────────────┐
-│ character-sampling  │  ← story-engine-wyrd-character-builder generates 5 variations per character
-└──────────┬──────────┘
-           │ (user selects each character)
-           ▼
-┌─────────────────────┐
-│ character-approved  │  ← all characters selected, written to character files
-└──────────┬──────────┘
-           │ (prose generation begins)
-           ▼
-┌─────────────────────┐
-│   prose-sampling    │  ← story-engine-wyrd-prose-writer generates 5 chapter variations
-└──────────┬──────────┘
-           │ (auto-select highest probability, or user override)
-           ▼
-┌─────────────────────┐
-│   prose-approved    │  ← chapter written, ready for next chapter
-└─────────────────────┘
-           │ (repeat prose cycle for each chapter)
-           ▼
-        (complete)
-```
-
-**Resume from Interrupted Sampling**:
-
-The `-sampling` and `-approved` states enable workflow resume from interrupted VS phases:
-
-1. If `current_phase` is `"concept-sampling"` and `concept-samples.md` exists but `concept-approved.md` does not, resume workflow applies the parent-owned `sample-selection.md` procedure to complete selection
-2. If `current_phase` is `"character-sampling"` and `character-samples-[name].md` exists, resume workflow applies the parent-owned `sample-selection.md` procedure for that character
-3. If `current_phase` is `"prose-sampling"` and `chapter-[NN]-samples.md` exists, resume workflow applies the parent-owned `sample-selection.md` procedure for that chapter
-4. If `selection_pending` is `true`, user cancelled during selection - sample file is preserved for manual selection on resume
-
-This state tracking prevents re-running generation when only selection is needed, improving resume efficiency and preserving user progress.
-
-### quality-rubrics.md Schema
-
-Validation criteria loaded by `story-engine-wyrd-story-reviewer` in quality mode for per-chapter validation.
-
-```markdown
-# Quality Rubrics for [Story Title]
-
-## World Consistency
-
-- [ ] No violations of established world mechanics (magic/technology rules)
-- [ ] Technology/magic use follows defined capabilities and limitations
-- [ ] Geography and locations match previous descriptions
-- [ ] Timeline and chronology are accurate (no time contradictions)
-- [ ] Cultural norms and social structures remain consistent
-
-## Character Voice
-
-- [ ] Speech patterns consistent with character profile (vocabulary, syntax, verbal tics)
-- [ ] Decisions align with established motivations and internal conflicts
-- [ ] Character reactions fit personality and emotional state
-- [ ] Character knowledge reflects what they've experienced (no unexplained insights)
-- [ ] Physical descriptions match character files (eye color, height, etc.)
-
-## Prose Clarity
-
-- [ ] No unclear antecedents or ambiguous pronoun references
-- [ ] Scene transitions are clear (time, location, POV shifts marked)
-- [ ] Action sequences are followable (cause and effect explicit)
-- [ ] Pacing appropriate for scene type (action fast, introspection slower)
-- [ ] No confusing sentence structures or grammatical errors
-
-## Dialogue Authenticity
-
-- [ ] Characters sound distinct from each other (unique voices)
-- [ ] Dialogue serves plot advancement or character development (no filler)
-- [ ] Subtext present in important conversations (characters don't state everything)
-- [ ] Dialogue tags vary appropriately (not all "said")
-- [ ] Balance of dialogue and narrative description
-
-## Plot Logic
-
-- [ ] Events follow causally from previous chapters (no unexplained occurrences)
-- [ ] No unresolved contradictions with prior plot points
-- [ ] Stakes escalate appropriately for story position (rising tension)
-- [ ] Character goals and obstacles are clear
-- [ ] Chapter advances plot threads identified in PLAN.md
-
-## Thematic Alignment
-
-- [ ] Chapter serves story's central themes (from PLAN.md Story Concept)
-- [ ] Motifs are reinforced (recurring symbols, images, phrases)
-- [ ] Tone matches established atmosphere (horror stays tense, romance stays hopeful, etc.)
-- [ ] Character arcs advance thematic questions
-- [ ] Scene choices support thematic resonance
-```
-
-**Structure Requirements**:
-- **6 rubric categories**: World Consistency, Character Voice, Prose Clarity, Dialogue Authenticity, Plot Logic, Thematic Alignment
-- **5 checklist items per category**: Each item is a specific, measurable criterion
-- **Checkbox format**: The reviewer reports each checklist result without editing this rubric; the parent records approved status in workflow metadata/frontmatter
-- **Story-specific**: Generated per story based on PLAN.md (e.g., mystery stories add "clue placement" checks)
-
-**Usage**:
-- The story reviewer in quality mode reads this file before validating each chapter
-- The reviewer returns checklist results and detailed feedback for failed criteria; the parent owns metadata/frontmatter updates
-- Rubrics can be customized by user (edit file to add story-specific checks)
-
-### world-state/mechanics.md Schema
-
-Tracks established world rules, magic/technology systems, and their usage across chapters.
+| Story-root file | `phase` | Additional fields | Payload |
+| --- | --- | --- | --- |
+| `concept-samples.md` | `concept-sampling` | `title` | `### Story Concept`, `### Character Summary`, `### Chapter Summary Preview` |
+| `character-samples-[name].md` | `character-sampling` | `character_name`, `role` | `### Core Traits`, `### Physical Description`, `### Character Arc`, `### Relationships` |
+| `chapter-[NN]-samples.md` | `prose-sampling` | `chapter_number`, `chapter_title`, `target_word_count` | Complete text under `### Chapter Prose` |
 
 ```markdown
 ---
-created: "2025-11-16"
-last_updated: "2025-11-16"
+chapter_number: 1
+chapter_title: "Toll"
+phase: prose-sampling
+story_directory: ".story-state/the-last-crossing/"
+created: "2026-12-25"
+k: 1
+target_word_count: "Brief opening"
 ---
+# Chapter 01 Samples
 
-# World Mechanics for [Story Title]
-
-## Established Rules
-
-### [System Name - e.g., "Neural Hacking"]
-
-- **Description**: [How this system/rule works]
-- **Capabilities**: [What can be done with this system]
-- **Limitations**: [What cannot be done, constraints, costs]
-- **First Introduced**: Chapter X
-- **Usage History**:
-  - Chapter X: [How used, outcome]
-  - Chapter Y: [How used, outcome]
-
-[Repeat for each magic/tech system or world rule]
-
-## Locations
-
-### [Location Name]
-
-- **Description**: [Physical appearance, atmosphere, key features]
-- **Significance**: [Why this location matters to plot]
-- **First Appeared**: Chapter X
-- **Subsequent Appearances**: Chapters Y, Z
-
-[Repeat for each location]
-```
-
-### world-state/timeline.md Schema
-
-Chronological event tracking to prevent timeline contradictions.
-
-```markdown
----
-created: "2025-11-16"
-last_updated: "2025-11-16"
----
-
-# Timeline for [Story Title]
-
-## Story Duration
-
-- **Start Date**: [In-world date when story begins]
-- **End Date**: [In-world date when story ends]
-- **Total Duration**: [Days/weeks/months/years]
-
-## Event Chronology
-
-### [Event Name] - Day 1
-
-- **Chapter**: Chapter X
-- **Summary**: [What happened]
-- **Characters Involved**: [Names]
-- **Location**: [Where it occurred]
-
-### [Event Name] - Day 3
-
-- **Chapter**: Chapter Y
-- **Summary**: [What happened]
-- **Characters Involved**: [Names]
-- **Location**: [Where it occurred]
-
-[Events listed in chronological order]
-
-## Flashbacks/Time Jumps
-
-- **Chapter X**: Flashback to [when], shows [event]
-- **Chapter Y**: Time jump forward [duration], reason: [why]
-```
-
-### plot-threads/thread-[name].md Schema
-
-Individual plot thread tracking files.
-
-```markdown
----
-thread_name: "Redemption Arc"
-status: "active"                         # "active", "resolved", "abandoned"
-introduced: "Chapter 1"
-resolved: null                           # Chapter number or null if unresolved
----
-
-# Plot Thread: [Thread Name]
-
-## Description
-
-[What this thread is about - character arc, mystery, conflict, etc.]
-
-## Key Questions
-
-- [Question this thread raises]
-- [Question this thread raises]
-
-## Chapter Progression
-
-### Chapter 1: Introduction
-
-[How thread was introduced, key setup]
-
-### Chapter 5: Development
-
-[How thread advanced, new complications]
-
-### Chapter 12: Escalation
-
-[How stakes increased, pressure mounted]
-
-[Updated as thread progresses through story]
-
-## Resolution Notes
-
-[Filled in when thread resolves - how it concluded, satisfaction level, thematic payoff]
-```
-
-### plot-threads/thread-status.md Schema
-
-Summary file tracking all plot threads.
-
-```markdown
----
-created: "2025-11-16"
-last_updated: "2025-11-16"
----
-
-# Plot Thread Status for [Story Title]
-
-## Active Threads
-
-- **Redemption Arc**: Protagonist's journey to forgive themselves (introduced Ch. 1)
-- **Conspiracy Reveal**: Uncover who's controlling the city (introduced Ch. 3)
-- **Mentor Betrayal**: Mentor's secret allegiance (introduced Ch. 5)
-
-## Resolved Threads
-
-- **First Mission**: Completed in Chapter 8 (success, established protagonist's skill)
-- **Family Reconciliation**: Resolved in Chapter 15 (partial reconciliation, ongoing tension)
-
-## Abandoned Threads
-
-- **Romantic Subplot**: Abandoned in Chapter 10 (didn't serve main narrative, character left story)
-```
-
-### final-review-notes.md Schema
-
-Progressive notes returned by independent final-review-mode invocations; parent writes each batch section and carries notes forward.
-
-```markdown
----
-created: "2025-11-16"
-last_updated: "2025-11-16"
-review_status: "in_progress"             # "in_progress", "complete"
----
-
-# Final Review Notes for [Story Title]
-
-## Chapters 1-3: Opening Act
-
-### Strengths
-
-- Strong character introduction in Chapter 1
-- World mechanics clearly established
-- Pacing moves quickly into inciting incident
-
-### Issues Identified
-
-- Chapter 2: Minor timeline inconsistency (mentioned "two days later" but events suggest one day)
-- Chapter 3: Supporting character's motivation unclear
-
-### Continuity Checks
-
-- Protagonist eye color: brown (Chapter 1, confirmed)
-- Neural hacking limitations: established as requiring physical contact
-- City population: mentioned as "millions" in Chapter 2
-
-### Carry-Forward Notes
-
-- Watch for mentor character's behavior - setup suggests betrayal coming
-- Protagonist's fear of authority established, should influence future encounters
-- Technology reliance vs human connection theme emerging
-
-## Chapters 4-6: Escalation
-
-[Same structure - Strengths, Issues, Continuity Checks, Carry-Forward Notes]
-
-[Agent appends new section after reviewing each chapter batch]
-```
-
-### Chapter File Schema
-
-Individual generated prose files.
-
-#### Frontmatter
-
-```yaml
----
-chapter_number: 1                        # REQUIRED: Chapter number in sequence
-chapter_title: "The Awakening"           # REQUIRED: Chapter title
-word_count: 3524                         # REQUIRED: Actual word count
-target_word_count: "3000-4000"           # REQUIRED: Target from PLAN.md
-generated: "2025-11-16"                  # REQUIRED: ISO date of generation
-quality_checked: true                    # REQUIRED: True only after reviewer returns PASS
-quality_review_status: "passed"          # REQUIRED: "pending", "passed", "revision_needed", "accepted_with_issues"
-status: "complete"                       # REQUIRED: "complete", "partial", "error", "revision_needed"
----
-```
-
-**Field Specifications**:
-- `chapter_number`: Integer, sequential chapter number
-- `chapter_title`: String, from PLAN.md chapter summary
-- `word_count`: Integer, actual word count of generated prose
-- `target_word_count`: String, range from PLAN.md (e.g., "3000-4000")
-- `generated`: String in ISO 8601 format (YYYY-MM-DD)
-- `quality_checked`: Boolean, true only when the reviewer returns PASS; user acceptance of a failed review never changes this to true
-- `quality_review_status`: Enum: `"pending"`, `"passed"`, `"revision_needed"`, `"accepted_with_issues"`; parent-recorded outcome
-- `status`: Enum: `"complete"`, `"partial"` (interrupted generation), `"error"` (generation failed), `"revision_needed"` (failed review awaiting revision)
-
-#### Markdown Body
-
-```markdown
-# Chapter [Number]: [Title]
-
-[Generated prose from story-engine-wyrd-prose-writer agent]
-
-[Standard narrative prose in paragraphs, dialogue, scene breaks as appropriate]
-
-[No special formatting requirements - agent follows prose craft theory]
-```
-
-**Content Requirements**:
-- Minimum 100 words (below this triggers empty chapter error handling)
-- Maximum 10,000 words (above this triggers length warning)
-- No frontmatter repetition in body (chapter number/title in heading only)
-- Standard markdown formatting (emphasis, dialogue, scene breaks)
-
-
-## Verbalized Sampling Files
-
-The Verbalized Sampling (VS) system generates temporary sample files containing k=5 candidate outputs at specific generation phases. These files follow a consistent schema across all VS-enabled agents (story-engine-wyrd-concept-developer, story-engine-wyrd-character-builder, story-engine-wyrd-prose-writer).
-
-### concept-samples.md Schema
-
-Temporary file containing 5 concept variations for user selection.
-
-#### Frontmatter
-
-```yaml
----
-title: "[Story Title]"                       # REQUIRED: Story title
-phase: concept-sampling                      # REQUIRED: Fixed value "concept-sampling"
-story_directory: .story-state/[Story-Title]/ # REQUIRED: Path to story state directory
-created: YYYY-MM-DD                          # REQUIRED: ISO date of generation
-k: 5                                         # REQUIRED: Fixed value 5 (number of samples)
----
-```
-
-**Field Specifications**:
-- `title`: String, proposed story title
-- `phase`: Enum: `"concept-sampling"` (fixed value indicating VS phase)
-- `story_directory`: String, path to story state directory
-- `created`: String in ISO 8601 format (YYYY-MM-DD)
-- `k`: Integer, fixed at 5 for all VS phases
-
-#### Markdown Body
-
-```markdown
-# Concept Samples
-
-## Sample 1: [Approach Name]
-**Probability: 0.XX**
-**Differentiator:** [One sentence on unique direction]
-**Diversity Dimensions:** [narrative-voice, structural-approach, emotional-arc, thematic-focus - list 2+]
-
-### Story Concept
-[Full concept content matching PLAN.md Story Concept section format]
-
-### Character Summary
-[Characters as would appear in PLAN.md]
-
-### Chapter Summary Preview
-[First 3-5 chapters to show structural approach]
-
----
-## Sample 2: [Approach Name]
-**Probability: 0.XX**
-**Differentiator:** [One sentence on unique direction]
-**Diversity Dimensions:** [narrative-voice, structural-approach, emotional-arc, thematic-focus - list 2+]
-
-### Story Concept
-[Full concept content]
-
-### Character Summary
-[Characters]
-
-### Chapter Summary Preview
-[Preview chapters]
-
----
-## Sample 3: [Approach Name]
-[Same structure as Sample 1-2]
-
----
-## Sample 4: [Approach Name]
-[Same structure as Sample 1-2]
-
----
-## Sample 5: [Approach Name]
-[Same structure as Sample 1-2]
-```
-
-**Sample Structure Requirements**:
-- **Approach Name**: String, descriptive label for the creative approach (e.g., "Dark Revenge Tale", "Redemption Journey", "Mystery Unraveling")
-- **Probability**: Float in 0.XX format (e.g., 0.23, 0.18), must sum to approximately 1.0 across all 5 samples (acceptable range: 0.95-1.05)
-- **Differentiator**: String, one-sentence explanation of what makes this concept unique compared to other samples
-- **Diversity Dimensions**: Array of strings, lists which creative dimensions vary in this sample. Valid dimensions for concept phase:
-  - `narrative-voice`: First person vs third person, intimate vs distant, reliable vs unreliable narrator
-  - `structural-approach`: Linear vs non-linear, single POV vs multiple, chapter structure style
-  - `emotional-arc`: Tragedy vs triumph, steady vs rollercoaster, hopeful vs dark
-  - `thematic-focus`: Primary theme emphasis (justice, identity, power, love, survival, etc.)
-  - Must list at least 2 dimensions per sample to demonstrate creative diversity
-
-**Content Sections**:
-- **Story Concept**: Full narrative overview matching PLAN.md format (500-2000 words)
-- **Character Summary**: Brief character list as would appear in approved PLAN.md
-- **Chapter Summary Preview**: First 3-5 chapter summaries to demonstrate structural approach and pacing
-
-**Lifecycle**:
-- Created by story-engine-wyrd-concept-developer agent with VS mode enabled
-- Parsed by parent-owned `sample-selection.md` procedure for user selection
-- Deleted after successful selection (winning concept written to concept-approved.md)
-- Preserved on user cancellation to allow workflow resume
-
-### character-samples-[name].md Schema
-
-Temporary file containing 5 character interpretations for a single character.
-
-#### Frontmatter
-
-```yaml
----
-character_name: "[Name]"                     # REQUIRED: Character name
-role: "[protagonist|antagonist|supporting]"  # REQUIRED: Character role
-phase: character-sampling                    # REQUIRED: Fixed value "character-sampling"
-story_directory: .story-state/[Story-Title]/ # REQUIRED: Path to story state directory
-created: YYYY-MM-DD                          # REQUIRED: ISO date of generation
-k: 5                                         # REQUIRED: Fixed value 5
----
-```
-
-**Field Specifications**:
-- `character_name`: String, character's canonical name
-- `role`: Enum: `"protagonist"`, `"antagonist"`, `"supporting"`
-- `phase`: Enum: `"character-sampling"` (fixed value)
-- `story_directory`: String, path to story state directory
-- `created`: String in ISO 8601 format (YYYY-MM-DD)
-- `k`: Integer, fixed at 5
-
-#### Markdown Body
-
-```markdown
-# Character Samples: [Name]
-
-## Sample 1: [Arc Type]
-**Probability: 0.XX**
-**Differentiator:** [One sentence on unique interpretation]
-**Diversity Dimensions:** [arc-type, voice-style, fear-desire-balance, relationship-dynamics - list 2+]
-
-### Core Traits
-- **External Desire**: [Plot-level goal]
-- **Internal Need**: [Character growth requirement]
-- **Fear**: [Core fear creating internal conflict]
-- **Distinctive Voice**: [Speech patterns, vocabulary, mannerisms]
-
-### Physical Description
-[Detailed appearance for consistency across chapters]
-
-### Character Arc
-- **Start**: [Initial state]
-- **Pressure**: [Forces driving change]
-- **Choice**: [Key decision point]
-- **End**: [Transformation outcome]
-
-### Relationships
-- **[Character Name]**: [Relationship description]
-- **[Character Name]**: [Relationship description]
-
----
-## Sample 2: [Arc Type]
-[Same structure as Sample 1]
-
----
-## Sample 3: [Arc Type]
-[Same structure as Sample 1]
-
----
-## Sample 4: [Arc Type]
-[Same structure as Sample 1]
-
----
-## Sample 5: [Arc Type]
-[Same structure as Sample 1]
-```
-
-**Sample Structure Requirements**:
-- **Arc Type**: String, character arc classification (e.g., "Fall from Grace", "Reluctant Hero", "Corruption Arc", "Redemption Journey")
-- **Probability**: Float in 0.XX format, must sum to approximately 1.0 across all 5 samples
-- **Differentiator**: String, one-sentence explanation of unique interpretation
-- **Diversity Dimensions**: Array of strings, lists which creative dimensions vary. Valid dimensions for character phase:
-  - `arc-type`: Redemption vs corruption, growth vs fall, static vs dynamic
-  - `voice-style`: Formal vs casual, verbose vs terse, poetic vs blunt
-  - `fear-desire-balance`: Fear-driven vs desire-driven, internal vs external focus
-  - `relationship-dynamics`: Isolated vs connected, mentor vs rival focus, trust vs suspicion
-  - Must list at least 2 dimensions per sample
-
-**Content Sections**:
-- **Core Traits**: All 4 fields required (External Desire, Internal Need, Fear, Distinctive Voice)
-- **Physical Description**: Minimum 100 words, sufficient for continuity validation
-- **Character Arc**: All 4 fields required (Start, Pressure, Choice, End)
-- **Relationships**: At least 1 relationship for protagonist/antagonist
-
-**Lifecycle**:
-- Created by story-engine-wyrd-character-builder agent with VS mode enabled (one file per character)
-- Parsed by parent-owned `sample-selection.md` procedure for user selection
-- Deleted after successful selection (winning interpretation written to character file)
-- Preserved on user cancellation
-
-### chapter-[NN]-samples.md Schema
-
-Temporary file containing 5 chapter prose variations.
-
-#### Frontmatter
-
-```yaml
----
-chapter_number: NN                           # REQUIRED: Chapter number
-chapter_title: "[Title]"                     # REQUIRED: Chapter title from PLAN.md
-phase: prose-sampling                        # REQUIRED: Fixed value "prose-sampling"
-story_directory: .story-state/[Story-Title]/ # REQUIRED: Path to story state directory
-created: YYYY-MM-DD                          # REQUIRED: ISO date of generation
-k: 5                                         # REQUIRED: Fixed value 5
-target_word_count: "XXXX-YYYY"               # REQUIRED: Target range from PLAN.md
----
-```
-
-**Field Specifications**:
-- `chapter_number`: Integer, sequential chapter number
-- `chapter_title`: String, chapter title from PLAN.md
-- `phase`: Enum: `"prose-sampling"` (fixed value)
-- `story_directory`: String, path to story state directory
-- `created`: String in ISO 8601 format (YYYY-MM-DD)
-- `k`: Integer, fixed at 5
-- `target_word_count`: String, word count range from PLAN.md (e.g., "3000-4000")
-
-#### Markdown Body
-
-```markdown
-# Chapter [NN] Samples
-
-## Sample 1: [Approach Name]
-**Probability: 0.XX**
-**Differentiator:** [One sentence on unique approach]
-**Diversity Dimensions:** [scene-construction, pacing-rhythm, dialogue-density, atmospheric-approach - list 2+]
-**Word Count:** XXXX
+## Sample 1: Exact fare
+**Word Count:** 12
 
 ### Chapter Prose
-[Full chapter prose - complete narrative matching target word count]
-
----
-## Sample 2: [Approach Name]
-**Probability: 0.XX**
-**Differentiator:** [One sentence on unique approach]
-**Diversity Dimensions:** [scene-construction, pacing-rhythm, dialogue-density, atmospheric-approach - list 2+]
-**Word Count:** XXXX
-
-### Chapter Prose
-[Full chapter prose]
-
----
-## Sample 3: [Approach Name]
-[Same structure as Sample 1-2]
-
----
-## Sample 4: [Approach Name]
-[Same structure as Sample 1-2]
-
----
-## Sample 5: [Approach Name]
-[Same structure as Sample 1-2]
+I paid the ferryman with my name. He gave me back yours.
 ```
 
-**Sample Structure Requirements**:
-- **Approach Name**: String, prose approach label (e.g., "Action-Heavy Opening", "Atmospheric Slow Burn", "Dialogue-Driven Tension")
-- **Probability**: Float in 0.XX format, must sum to approximately 1.0 across all 5 samples
-- **Differentiator**: String, one-sentence explanation of unique approach
-- **Diversity Dimensions**: Array of strings, lists which creative dimensions vary. Valid dimensions for prose phase:
-  - `scene-construction`: Action-heavy vs introspection-heavy, single scene vs multiple scenes, linear vs fragmented
-  - `pacing-rhythm`: Fast-paced vs slow-burn, steady vs varied, breathless vs measured
-  - `dialogue-density`: Dialogue-heavy vs narrative-heavy, sharp exchanges vs long speeches
-  - `atmospheric-approach`: Tense vs calm, visceral vs cerebral, immersive description vs minimal setting
-  - Must list at least 2 dimensions per sample
-- **Word Count**: Integer, actual word count of generated prose for this sample
+Concepts and profiles need explicit author approval even when there is only one proposal. Prose defaults to one complete draft. For requested alternatives, the author chooses unless they explicitly delegate that prose choice to the parent, who must read the finished drafts before choosing.
 
-**Content Sections**:
-- **Chapter Prose**: Full chapter narrative (minimum 100 words, target range from frontmatter)
-
-**Selection Mode**:
-- Auto-select mode by default: the `story-write-story` parent selects the highest probability sample without user interaction
-- User override available: "show all options" request switches to user-choice mode for manual selection
-
-**Lifecycle**:
-- Created by story-engine-wyrd-prose-writer agent with VS mode enabled
-- Parsed by parent-owned `sample-selection.md` procedure for auto-selection
-- Deleted after successful selection (winning prose written to chapter file)
-- Preserved on user cancellation
+Copy only the exact selected payload. Keep concept and profile section headings and contents; for prose, copy the text beneath the marker, including scene breaks. Exclude sample headers, labels, differentiators and counts. Add the destination's own frontmatter and heading. The parent verifies the saved payload and updated metadata before removing that sample file. Preserve sources on failed writes, uncertain boundaries or outstanding decisions.
 
 ### concept-approved.md Schema
 
-Intermediate file storing the selected concept before PLAN.md generation.
+```yaml
+---
+title: "The Last Crossing"
+phase: concept-approved
+selected_from: concept-samples.md
+selected_sample: 1
+created: "2026-12-25"
+---
+```
 
-#### Frontmatter
+`selected_sample` is the chosen sample number. Follow `# The Last Crossing - Approved Concept` with the full selected sections. This is the source for expansion, not an approved plan.
+
+### PLAN.md Schema
+
+Expansion may produce `PLAN.md`, `quality-rubrics.md`, `world-state/mechanics.md` and `plot-threads/thread-status.md` only where explicitly authorized. Distinguish planned developments from facts already established in prose.
+
+After expansion or revision, including interrupted work, verify the recorded outputs and reconcile all three supporting files with the current plan and approved concept. Resolve missing, stale or conflicting material before seeking approval. Only explicit approval of this version restores `plan_approved: true`; neither a prior approval nor a saved `PLAN.md` suffices. Reconcile dependent profiles, chapters and reviews before continuing.
+
+```markdown
+---
+title: "The Last Crossing"
+world: "Original"
+lens: null
+format: "Short Story"
+created: "2026-12-25"
+total_chapters: 1
+part_structure: null
+version: "1.0.0"
+selected_sample: 1
+---
+# The Last Crossing - Master Plan
+
+## Story Concept
+The ferry takes a name as fare. The narrator receives someone else's in change.
+
+## Character Summary
+- Narrator (protagonist): wants to cross without being recognized.
+- Ferryman (supporting): collects and redistributes names.
+
+## Chapter Summaries
+### Chapter 1: Toll
+- Purpose: Reveal the price of anonymity.
+- Events: The narrator pays and receives a familiar name.
+- Character decisions: Surrender the only name the narrator can claim.
+- Plot threads: Establish the fare; leave the other name's owner unknown.
+- Word Count Target: Brief opening
+```
+
+Use the agreed `format`, the named world or `Original`, and a plan-specific `version`. `lens` and `part_structure` may be absent or null. Retain the source selection number when available. Give each global chapter a title, purpose, events, decisions, thread movement and word target. Identify part membership when used. The target describes this plan's intent, not a universal length check.
+
+### Character File Schema
+
+`characters/[role]-[name].md` uses the character's canonical name and planned role (e.g. `protagonist`, `antagonist`, `supporting`).
 
 ```yaml
 ---
-title: "[Story Title]"                       # REQUIRED: Story title
-phase: concept-approved                      # REQUIRED: Fixed value "concept-approved"
-selected_from: concept-samples.md            # REQUIRED: Source sample file
-selected_sample: N                           # REQUIRED: Sample number (1-5) selected
-selection_probability: 0.XX                  # REQUIRED: Probability of selected sample
-created: YYYY-MM-DD                          # REQUIRED: ISO date of selection
+name: "Ferryman"
+role: "supporting"
+created: "2026-12-25"
+last_updated: "2026-12-25"
 ---
 ```
 
-**Field Specifications**:
-- `title`: String, story title from selected concept
-- `phase`: Enum: `"concept-approved"` (fixed value indicating selection complete)
-- `selected_from`: String, filename of source sample file
-- `selected_sample`: Integer, which sample was selected (1-5)
-- `selection_probability`: Float, probability score of selected sample
-- `created`: String in ISO 8601 format (YYYY-MM-DD)
+Use `# Character Profile: Ferryman` followed by the selected profile sections. A lean profile is valid. Keep any later scene references distinct from planned appearances.
 
-#### Markdown Body
+### Chapter File Schema
+
+The parent writes the selected chapter **before review** as follows:
 
 ```markdown
-# [Story Title] - Approved Concept
+---
+chapter_number: 1
+chapter_title: "Toll"
+word_count: 12
+target_word_count: "Brief opening"
+generated: "2026-12-25"
+quality_checked: false
+quality_review_status: pending
+status: pending
+---
+# Chapter 1: Toll
 
-[Full concept content from selected sample, exactly as generated]
+I paid the ferryman with my name. He gave me back yours.
 ```
 
-**Purpose**:
-- Preserves selection metadata (which sample, probability score)
-- Provides clean input for PLAN.md generation step
-- Allows traceability from sample to final plan
+Count prose alone. Match title, number and target to the plan. Apply review results to the actual saved version; revised text needs a fresh review.
 
-**Lifecycle**:
-- Created by parent-owned `sample-selection.md` procedure after concept selection
-- Read by story-engine-wyrd-concept-developer or orchestrator to generate full PLAN.md
-- Retained in story state directory (not deleted like sample files)
+For each new ready outcome, append exactly one of these strings to `generation_notes`:
 
-### VS File Validation Rules
+- `Chapter N quality passed; body SHA-256: <64 hex>`
+- `Chapter N quality accepted_with_issues; body SHA-256: <64 hex>`
 
-**Probability Validation**:
-- All 5 samples must have probability field
-- Each probability must be in 0.XX format (0.00 to 1.00)
-- Sum of all 5 probabilities must be between 0.95 and 1.05 (accounts for rounding)
-- If parsing fails: assign equal weights (0.20 each) and warn user
+Replace `N` with the unpadded global chapter number and `<64 hex>` with the 64 hexadecimal digits computed by a tool, never a model. Hash the exact UTF-8 body bytes after the closing YAML delimiter line, including the heading and original line endings, excluding mutable YAML. Preserve history: the latest appended canonical result for that chapter supersedes earlier ones. Other notes are not verdicts.
 
-**Diversity Validation**:
-- Each sample must list at least 2 diversity dimensions
-- Dimensions must come from valid set for that phase (concept/character/prose)
-- Dimension names must match expected values (exact string match)
+Compare the digest on resume and compilation. A mismatch requires fresh review. Explicit `quality_checked: false` without `quality_review_status: accepted_with_issues` is unready. Compilation may omit unready text only with explicit approval for partial output. Contradictions or malformed reserved quality records require reconciliation even for partial output.
 
-**Content Completeness**:
-- All required sections must be present (Story Concept, Character Summary, etc.)
-- Minimum word counts apply (e.g., 100 words for Physical Description)
-- No placeholder text (e.g., "[TODO]", "[Insert content here]")
+| State | `status` | `quality_review_status` | `quality_checked` |
+| --- | --- | --- | --- |
+| Awaiting review | `pending` | `pending` | `false` |
+| Interrupted or failed generation | `partial` or `error` | `pending` | `false` |
+| Reviewer passed the text | `complete` | `passed` | `true` |
+| Failed review awaiting revision | `revision_needed` | `revision_needed` | `false` |
+| Author explicitly accepted the findings as-is | `complete` | `accepted_with_issues` | `false` |
 
-**Insufficient Candidates Error Handling**:
-- If fewer than 5 samples generated: retry once with explicit instruction
-- If retry still produces <5: proceed with available samples and warn user
-- Never block workflow on insufficient samples after retry
+### quality-rubrics.md Schema
 
-**Cleanup Verification**:
-- After selection, sample files must be deleted
-- If cleanup fails: log warning but do not block workflow
-- User cancellation preserves sample files for resume
+Use Markdown sections naming the story's intended effects. Describe evidence that would support or undermine each effect. For example: *The reader should understand what the narrator paid without knowing whose name came back. An unexplained fare would obscure the exchange; an unidentified recipient need not.* Review findings cite the passage and explain its effect, not a score or quota.
+
+## Continuity records
+
+Use `created` and `last_updated` in YAML frontmatter for mechanics, timeline and thread index. Cite the chapter where a fact became established.
+
+### world-state/mechanics.md Schema
+
+Record rules, costs, limits and locations. Distinguish exceptions from contradictions and note who knows about them.
+
+### world-state/timeline.md Schema
+
+When chronology needs tracking, record event order, story time, participants and chapter references. Distinguish when an event happened from when it was revealed.
+
+### plot-threads/thread-status.md Schema
+
+Index active, resolved and abandoned threads. Identify open questions, planned developments and payoffs separately from observed progress.
+
+### plot-threads/thread-[name].md Schema
+
+For threads needing detail, use `thread_name`, `status` (`active`, `resolved`, `abandoned`), `introduced` (chapter reference) and `resolved` (global chapter number or `null`) in YAML. Track chapter developments and the actual resolution in the body.
+
+### Automatic checkpoints
+
+Every three chapters, record automatic continuity coverage in `continuity_checkpoints` (e.g. `[3, 6]`) and outcomes in `continuity_checkpoint_results`, for example:
+
+```json
+[
+  {"chapter": 3, "status": "passed", "issues_found": 0},
+  {"chapter": 6, "status": "accepted_with_issues", "issues_found": 1}
+]
+```
+
+Coverage does not imply success. `needs_revision` blocks continuation; identify affected chapters and retain findings. `accepted_with_issues` requires explicit author acceptance and retains the findings count. Only a passing review earns `passed`. On-demand reviews are informational and do not change state.
+
+### final-review-notes.md Schema
+
+```yaml
+---
+created: "2026-12-25"
+last_updated: "2026-12-25"
+review_status: in_progress
+---
+```
+
+Use a section per reviewed range, e.g. `## Chapters 4–6`. Record evidence, effects, outstanding issues, decisions and concise carry-forward notes. Each batch gets a fresh independent review with the relevant prior notes. Preserve completed ranges on interruption.
+
+Only after all planned chapters, required checkpoints and final batches are accounted for and blocking findings addressed or explicitly accepted may the parent set `review_status: complete` here and `current_status: complete` in metadata. Verify the notes first. Completion does not erase accepted issues.
+
+## Optional editorial guidance
+
+[story-compound](../skills/story-compound/SKILL.md) governs both optional Markdown files. Neither is created on read. Each change requires author approval of the exact text and destination, separate from story approvals.
+
+- `<story>/editorial-notes.md`: historical decision reasons and any explicitly reusable story-only preferences.
+- `.story-state/author-guidance.md`: preferences explicitly approved for reuse across applicable stories in this workspace.
+
+Use a short heading per item. Reusable entries have **Preference**, **Why / source** (brief pointer), **Applies when** and **Active** or **Retired** status. Never infer a preference from a selection or review. Guidance is not canon, a ranking rule or a rubric.
+
+## Reading older stories
+
+- Read `title` and `status` as legacy metadata aliases for `story_title` and `current_status`. Preserve existing names, paths, extensions and author edits. If records disagree, surface the conflict rather than silently choosing a value.
+- Reconcile phases with saved artifacts and documented decisions. Missing approval fields are not proof of approval or rejection. Preserve verified approvals; ask only about unresolved decisions. A missing legacy digest alone doesn't invalidate a review. A legacy chapter marked `complete` with a pending review is not a pass.
+- On resume, continue the single established layout: flat chapters or `part-N/` directories, either at the story root or under `chapters/`. Never silently move files or mix layouts. Resolve competing layouts with the author first.
+- Keep pending samples, their numbering and approved content intact. Ignore historical probabilities and ranking metadata. Resume an outstanding choice from the original text; do not regenerate, reorder or migrate it. A leftover sample file alone does not supersede a verified selection.
+
+### Part-local chapter numbers
+
+Older stories may restart at `chapter-01.md` in each part. For resume and review, match each `(part, local number)` to its global position using the planned part boundaries in `PLAN.md` and verified story records. If part 1 spans chapters 1–8, part 2's local chapter 1 is global chapter 9. Never infer offsets from the number of files present. If the sequence is unclear or records disagree, stop and ask the author.
+
+Use the verified global identities in memory for ordering, review ranges and checkpoints. Preserve existing paths, local frontmatter and checkpoint numbering; don't rename, renumber or silently edit files. Only with explicit author approval may the parent save the verified mapping for compilation as an optional `metadata.json` object:
+
+```json
+{
+  "legacy_chapter_numbers": {
+    "chapters/part-2/chapter-01.md": 9
+  }
+}
+```
+
+Keys must be story-relative paths to existing legacy part chapters. Their local `chapter_number` must still match the filename. Values are positive integers within the planned global range. Unmapped chapters retain normal global identity. Validate the combined sequence: reject missing mapped targets, duplicate identities, out-of-range numbers or conflicts with part and chapter order.
 
 ## Compilation Output Schema
 
-When compilation skill generates full novel file.
-
-```markdown
----
-story_title: "Cyberpunk Rebellion"
-format: "Epic"
-total_chapters: 30
-total_word_count: 95847
-compilation_date: "2025-11-16"
----
-
-# [Story Title]
-
-*A [Format] Novel*
-
-*World: [World Name]*
-
-*Generated by Story Engine Wyrd*
-
----
-
-## Table of Contents
-
-1. [Chapter 1 Title](#chapter-1-chapter-title)
-2. [Chapter 2 Title](#chapter-2-chapter-title)
-...
-30. [Chapter 30 Title](#chapter-30-chapter-title)
-
----
-
-# Chapter 1: [Title]
-
-[Full chapter prose]
-
----
-
-# Chapter 2: [Title]
-
-[Full chapter prose]
-
-[...continues for all chapters]
-
----
-
-## Story Bible Reference
-
-This novel was generated using the story bible located at:
-`.story-state/[Story-Title]/`
-
-For character profiles, world mechanics, and plot thread tracking, see the story bible files.
-```
-
-## Validation Rules
-
-### Frontmatter Validation
-
-**Required Fields**:
-- All schemas specify which frontmatter fields are REQUIRED
-- Missing required fields should be flagged as errors on file read
-- Validation should report specific missing field names
-
-**Data Type Validation**:
-- String fields: any text
-- Integer fields: whole numbers only
-- Boolean fields: true/false
-- Date fields: YYYY-MM-DD format
-- Enum fields: must match one of specified values exactly
-
-**Example Validation Errors**:
-```
-ERROR: characters/protagonist-aria.md
-  - Missing required field: 'role'
-  - Invalid date format in 'created': '11-16-2025' (expected YYYY-MM-DD)
-
-ERROR: PLAN.md
-  - Invalid enum value in 'format': 'Novel' (expected one of: Flash Fiction, Short Story, Epic, Serialized)
-  - Field 'total_chapters' must be integer, got: '30'
-```
-
-### Content Validation
-
-**PLAN.md**:
-- Must have chapter summaries matching `total_chapters` count
-- Each chapter summary must have all 5 required fields (Purpose, Events, Character Arcs, Plot Threads, Word Count Target)
-
-**Character Files**:
-- Physical Description must be minimum 100 words
-- All 4 Core Traits fields required
-- All 4 Character Arc fields required
-
-**Chapter Files**:
-- Minimum 100 words in body
-- Maximum 10,000 words (warning, not error)
-- `chapter_number` must match filename (chapter-05.md must have `chapter_number: 5`)
-
-### Cross-File Consistency Validation
-
-**metadata.json vs PLAN.md**:
-- `story_title` must match
-- `format` must match
-- `total_chapters` must match
-
-**Chapter Files vs PLAN.md**:
-- Each chapter number in PLAN.md should have corresponding file
-- Chapter titles should match between PLAN.md and chapter frontmatter
-
-**Character Files vs Chapters**:
-- Character names in chapters should have corresponding character files
-- Physical descriptions in prose should match character file descriptions
-
-## Schema Extension Guidelines
-
-When adding new fields to schemas:
-
-1. **Add to Frontmatter**: New structured data goes in YAML frontmatter
-2. **Add to Sections**: New narrative content goes in markdown body sections
-3. **Maintain Backwards Compatibility**: Make new fields optional initially
-4. **Document in This File**: Update schema documentation with new fields
-5. **Update Validation**: Add validation rules for new fields
-6. **Version Bump**: Increment schema version in this file's frontmatter
-
-**Example Extension**:
-```yaml
-# Adding mood tracking to chapter files
----
-chapter_number: 1
-chapter_title: "The Awakening"
-word_count: 3524
-target_word_count: "3000-4000"
-generated: "2025-11-16"
-quality_checked: true
-status: "complete"
-mood: "tense"                            # NEW FIELD (optional)
-pov_character: "Aria"                    # NEW FIELD (optional)
----
-```
-
-## Agent Output Responsibilities
-
-### story-engine-wyrd-concept-developer Agent
-
-**Outputs**:
-- `PLAN.md` (complete file with frontmatter + all sections)
-- `quality-rubrics.md` (customized for story's world/genre/themes)
-- `world-state/mechanics.md` (initial world rules from plan)
-- `plot-threads/thread-status.md` (initial thread list)
-- Individual thread files for each major plot thread
-
-### story-engine-wyrd-character-builder Agent
-
-**Outputs**:
-- `characters/[role]-[name].md` (one file per character)
-- Updates `PLAN.md` Character Summary section with character list
-
-### story-engine-wyrd-prose-writer Agent
-
-**Outputs**:
-- `chapters/chapter-[NN].md` or `chapters/part-[N]/chapter-[NN].md`
-- Updates character files' "Scenes Featuring This Character" sections
-- Updates `world-state/timeline.md` with new events
-- Updates plot thread files with chapter progression
-
-### story-engine-wyrd-story-reviewer Agent
-
-**Outputs**:
-- Validation report (not persisted to file, returned to orchestrator)
-- Returns findings and proposed `quality_checked` status; parent alone updates chapter frontmatter and metadata
-
-### story-engine-wyrd-story-reviewer (continuity mode)
-
-**Outputs**:
-- Continuity report (not persisted to file, returned to orchestrator)
-- Returns findings and proposed checkpoint status; parent alone updates metadata and resolves the workflow gate
-
-### story-engine-wyrd-story-reviewer (final-review mode)
-
-**Outputs**:
-- Batch findings, overall assessment on the final batch, and carry-forward notes returned to parent
-- Parent writes each batch report to `final-review-notes.md` and supplies carry-forward notes to a fresh reviewer invocation
-
-## Usage Examples
-
-### Creating a New Story Bible
-
-```bash
-# Orchestrator creates directory structure
-mkdir -p .story-state/Cyberpunk-Rebellion/{characters,world-state,plot-threads,chapters}
-
-# story-engine-wyrd-concept-developer agent creates PLAN.md
-# (agent writes file with full schema)
-
-# story-engine-wyrd-character-builder agent creates character files
-# (agent writes protagonist-aria.md, antagonist-kade.md, etc.)
-
-# Orchestrator creates metadata.json
-# (orchestrator writes initial state)
-```
-
-### Reading Story Bible on Resume
-
-```python
-# Orchestrator reads metadata.json
-metadata = read_json('.story-state/Cyberpunk-Rebellion/metadata.json')
-last_chapter = metadata['completed_chapters']  # 15
-
-# Orchestrator reads PLAN.md
-plan = read_markdown_with_frontmatter('.story-state/Cyberpunk-Rebellion/PLAN.md')
-total_chapters = plan['frontmatter']['total_chapters']  # 30
-
-# Orchestrator identifies next chapter
-next_chapter = last_chapter + 1  # 16
-
-# story-engine-wyrd-prose-writer agent loads context
-# - Read PLAN.md chapter 16 summary
-# - Read characters/*.md files
-# - Read chapters/chapter-{13,14,15}.md (last 3 chapters)
-# - Read plot-threads/*.md for active threads
-```
-
-### Validating User-Edited Files
-
-```python
-# User edits characters/protagonist-aria.md
-# On resume, orchestrator validates:
-
-frontmatter = extract_frontmatter('characters/protagonist-aria.md')
-
-# Check required fields
-required = ['name', 'role', 'created', 'last_updated']
-for field in required:
-    if field not in frontmatter:
-        report_error(f"Missing required field: {field}")
-
-# Check role enum
-if frontmatter['role'] not in ['protagonist', 'antagonist', 'supporting']:
-    report_error(f"Invalid role: {frontmatter['role']}")
-
-# Check date format
-if not is_valid_date(frontmatter['created']):
-    report_error(f"Invalid date format: {frontmatter['created']}")
-```
-
-## Version History
-
-- **1.0.0** (2025-11-16): Initial schema documentation for the multi-agent story-writing workflow
+See [story-compiler](../skills/story-compiler/SKILL.md) for compilation inputs and output format.
