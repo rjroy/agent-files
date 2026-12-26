@@ -129,7 +129,7 @@
     "go": {
       "extends": "openai",
       "orchestrator": {
-        "model": "opencode-go/muse-ember-1.1",
+        "model": "opencode-go/gpt-6-luna",
         "variant": "max"
       },
       "oracle": {
@@ -145,8 +145,8 @@
         "variant": "medium"
       },
       "fixer": {
-        "model": "opencode-go/iceman-contributor-free",
-        "variant": ""
+        "model": "opencode-go/muse-ember-1.1",
+        "variant": "max"
       },
       "craftsman": {
         "model": "opencode-go/gemini-4-argon",
