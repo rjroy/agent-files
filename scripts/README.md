@@ -1,5 +1,32 @@
 # Repository setup scripts
 
+## Codex setup
+
+Run from the checkout with Python 3 and symlink support.
+
+```sh
+./scripts/setup-codex.py          # preview without writing
+./scripts/setup-codex.py --apply  # create missing links
+```
+
+Setup links the shared `AGENTS.md` and individual skill directories into the
+Codex profile at `~/.codex/AGENTS.md` and `~/.codex/skills/`. Set `CODEX_HOME` to
+select another profile or use `--home PATH` to override it for this command.
+Codex CLI 0.180.0 was verified to read both the profile skills directory and
+[`~/.agents/skills`](https://developers.openai.com/codex/skills/). Setup skips
+skills already visible at the latter path with the same name and source.
+This keeps generated links out of a checkout at `~/.agents`.
+
+Setup looks for child directories containing `SKILL.md` under `.agents/skills`,
+`skills`, then `plugins/*/skills` in plugin name order. For matching directory
+names, the last source wins. Setup leaves correct links alone and stops before
+writing if a managed path holds a conflicting file, directory or link, or if
+the profile skills directory resolves into the checkout. It leaves
+`config.toml` and installed plugins alone. Rerun after adding skills and start
+a new Codex session to pick up changes.
+
+Run the offline tests with `python3 scripts/tests/test_setup_codex.py`.
+
 ## OpenCode and Slim setup
 
 Requires Node.js 18 or later. From the repository root, inspect the default
