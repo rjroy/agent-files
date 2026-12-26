@@ -7,6 +7,8 @@ description: Check continuity, spot contradictions or trace who knows what acros
 
 ## Standalone game narrative check
 
+For a Wyrd interactive YAML design or a deterministic graph check, use `story-interactive` read-only validation or trace to check authored transitions. If the design is missing, ask for it and wait. Stop after the graph check unless dialogue or lore also needs review; handle that separately below without routing back.
+
 For continuity questions about quest branches, game dialogue or scenes, stay on this path even if no excerpts are supplied. Use available sources. If needed, ask for the relevant game excerpts or file paths and any missing route conditions, then wait here. Never fall through to the manuscript procedure.
 
 Give a fresh read-only `craftsman` the user's question and the exact excerpts, nodes or file paths to compare. Limit the comparison to those sources and supplied route conditions. No story directory, state creation or edits.

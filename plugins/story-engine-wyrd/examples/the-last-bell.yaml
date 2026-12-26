@@ -1,0 +1,184 @@
+version: 1
+title: The Last Bell
+start: apron
+state:
+  cradle.load: [empty, cabinet, tools, stripped]
+  tide: [below_plank, over_plank]
+  inez.trust: [wary, earned]
+  rigger.knows_catch: [false, true]
+  inez.knows_catch: [false, true]
+scenes:
+  apron:
+    text: |
+      The mill cats went over in a pillowcase. The last ferry has room
+      for one more load. By morning the mill will be under the new reservoir.
+
+      Inez plants a boot against the time-card cabinet. The company says
+      nobody worked overtime. The late punches are locked in there.
+      Beside it is the machinists' chest, packed for the bare benches
+      they've rented across the water.
+
+      You've got the loading sling. Inez holds out her hand for it.
+    choices:
+      help_inez:
+        text: Help Inez sling the time-card cabinet first.
+        to: cabinet_skid
+        set:
+          cradle.load: cabinet
+          inez.trust: earned
+      rig_tools:
+        text: Sling the machinists' chest first.
+        to: tool_skid
+        set:
+          cradle.load: tools
+  cabinet_skid:
+    requires:
+      cradle.load: cabinet
+    text: |
+      The cabinet settles into the cradle with a sound like a dropped
+      stove. Inez keeps a hand on it until the cable takes the load.
+      The lamp is still burning over the fitter's bench by the stairs.
+    choices:
+      follow_cable:
+        text: Follow the cable down to the ferry.
+        to: landing
+  tool_skid:
+    requires:
+      cradle.load: tools
+    text: |
+      Something in the chest knocks three times as the sling tightens.
+      Inez props the cabinet with a shoe she finds under the fitter's
+      bench. She doesn't ask for the sling again.
+    choices:
+      head_down:
+        text: Leave the chest rigged and head down to the ferry.
+        to: landing
+  fitter_bench:
+    requires:
+      rigger.knows_catch: true
+    text: |
+      An old cabinet runner is clamped in the vise. Under it the fitter
+      has chalked two words: LIFT, THEN PULL. You try it. The catch
+      comes free with less pressure than it takes to crack an egg.
+
+      Only the blue drawer has this runner. It holds this week's cards.
+      Inside the chest, the hand-tool tray is pinned under a crossbar
+      you fitted yourself. You know where to put your shoulder so the
+      pin slides free. Inez has never worked it.
+
+      By the time you free the tray, the last step will be going under.
+      Inez would have to pull the drawer while you work. The older
+      cards and the bolted-in boring heads would stay.
+
+      On the cabinet the catch is hidden. Here you can show Inez where
+      to feel for it, but the plank will go under while you teach her.
+      You could still take the load you've rigged, but not swap it.
+    choices:
+      keep_moving:
+        text: Keep the trick to yourself and get down before the plank goes under.
+        to: landing
+      show_inez:
+        text: Show Inez the catch. Give up the dry swap but keep the chance to take parts of both loads.
+        to: landing
+        set:
+          inez.knows_catch: true
+          tide: over_plank
+  landing:
+    text: |
+      The ferryman slips the loose end of the mooring through his palm.
+      "Ring when you're aboard. Soon as I hear it, I let go."
+
+      The winch can lower the cradle straight from the edge of the
+      apron. To swap loads, you have to reach the sling buckle from
+      the plank. Either whole load puts the ferry down to its red
+      line. Anything extra and the first wake comes over the rail.
+    beats:
+      - when: {cradle.load: cabinet}
+        text: The cabinet sits rigged at the lip of the apron. The chest is right beside it.
+      - when: {cradle.load: tools}
+        text: The chest sits rigged at the lip of the apron. The cabinet is right beside it.
+      - when: {tide: below_plank}
+        text: There's just enough dry plank left for one swap.
+      - when: {tide: over_plank}
+        text: Water turns the plank on its chain. The sling buckle is out of reach.
+      - when: {inez.trust: earned}
+        text: Inez presses her pencil into your hand. “If they ask about Sunday, tell them where you saw me.”
+      - when: {rigger.knows_catch: true, inez.knows_catch: false}
+        text: Inez turns the broken half of her key over in her palm. You know which drawer doesn't need it.
+      - when: {inez.knows_catch: true}
+        text: |
+          Inez holds two fingers up. She's got the catch. The drawers
+          and the chest lid are both within reach from the apron. The
+          stone steps are still clear: one light load each, one hand
+          on the rail.
+    choices:
+      lower_cabinet:
+        text: Lower the cabinet and take every week's cards.
+        when: {cradle.load: cabinet}
+        to: every_hour
+      lower_tools:
+        text: Lower the whole chest so the machinists can open their shop.
+        when: {cradle.load: tools}
+        to: bare_benches
+      swap_to_cabinet:
+        text: Use the last dry crossing to swap the chest for the cabinet.
+        when: {cradle.load: tools, tide: below_plank}
+        to: every_hour
+        set:
+          cradle.load: cabinet
+      swap_to_tools:
+        text: Use the last dry crossing to swap the cabinet for the chest.
+        when: {cradle.load: cabinet, tide: below_plank}
+        to: bare_benches
+        set:
+          cradle.load: tools
+      strip_both:
+        text: Take this week's cards and the hand-tool tray. Leave the older cards and the boring heads.
+        when: {inez.knows_catch: true}
+        to: one_week
+        set:
+          cradle.load: stripped
+  every_hour:
+    requires:
+      cradle.load: cabinet
+    text: |
+      You ring. The cabinet walks an inch across the deck as the ferry
+      pulls away. You ride with your knees braced against it.
+
+      On the far bank Inez borrows a crowbar and pries out the bottom
+      drawer. She puts a card in a man's hand. He finds the night the
+      press took the tip of his finger.
+      Behind him a machinist unfolds a plan of the new shop, then
+      folds it again along the same tired creases.
+    end: true
+  bare_benches:
+    requires:
+      cradle.load: tools
+    text: |
+      You ring. Across the water, the machinists crowd around the chest
+      before you've even untied the sling. Someone lifts out a micrometer
+      and spins it just to hear the ratchet.
+
+      Inez sits on an upturned bucket. "Sunday," she says to the nearest
+      man. "Start with when you got in." He gives her two different times.
+    end: true
+  one_week:
+    requires:
+      cradle.load: stripped
+      inez.knows_catch: true
+    text: |
+      The sling is still tight around what you leave on the apron.
+      You ring with your elbow. Inez has the blue drawer wedged under
+      one arm and five wet cards stuck to her sleeve.
+
+      Across the water you use a wrench to hold down the week's cards.
+      One of the machinists reaches for it, then sees what it's doing
+      and leaves it there. "We can file by hand," she says. "For a while."
+    end: true
+storylets:
+  check_the_runner:
+    at: [cabinet_skid, tool_skid]
+    text: Check the fitter's bench for a way into the cabinet.
+    to: fitter_bench
+    set:
+      rigger.knows_catch: true

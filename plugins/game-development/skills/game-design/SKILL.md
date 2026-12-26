@@ -29,6 +29,8 @@ Try the smallest comparison that separates plausible explanations. Consider remo
 
 Match evidence to the claim. A simulation can establish that the opening occurred. Watching a player dodge shows what they did. Their account can tell you what prompted it and whether they enjoyed it. Don't infer enjoyment from success, repetition, or a bot's behavior alone.
 
+If the question calls for modeling narrative state or checking which story routes a player can reach, use `story-interactive` when available.
+
 For example, a player solves a mystery but says they guessed. If you don't already know, ask what made them pick that suspect. A missed clue suggests trying a different placement. A clue they can use to implicate two suspects suggests revisiting the deduction. If the gamble was the best part, reconsider whether certainty was the goal. A correct accusation doesn't decide between those paths.
 
 Use the result to keep, change, cut, or investigate. Stop when the current decision is clear.

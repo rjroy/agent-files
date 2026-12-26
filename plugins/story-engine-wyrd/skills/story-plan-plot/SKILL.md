@@ -7,6 +7,8 @@ description: Outline a story, fix a plot hole or figure out what happens next wh
 
 Help the author find a way forward, from a single awkward transition to a whole outline. Work directly from the request and available material. Stay in planning mode. Don't start `story-write-story`.
 
+Brainstorm quests, player choice consequences and alternate endings right here, with no setup. If the author asks to build a persistent decision graph, define conditions for reusable storylets or explore and validate routes against game state, [story-interactive](../story-interactive/SKILL.md) can model that work instead of a linear outline.
+
 Before planning or refining the plot, follow [story-compound's Read and reuse](../story-compound/SKILL.md#read-and-reuse) rules for the known workspace and any identified story. Use only applicable plot guidance and check its usefulness at a natural feedback point. Approval to save an outline does not save its rationale or any preference.
 
 Keep established events, world rules and author decisions distinct from your inferences and proposals. Work in the author's original world as readily as a library setting. For a named library world or lens, find the actual file through [the reference library](../story-engine-reference/SKILL.md). A lens shapes reader expectations without changing what's possible. Consult format notes or `../story-engine-reference/story/theory/theory-narrative-structure.md` only when useful.

@@ -2,13 +2,14 @@
 
 <img src="assets/logo.svg" width="120" align="right" />
 
-Wyrd is a collection of skills for writing prose fiction with an AI collaborator. Workshop a single problem or build a story over multiple sessions. You decide what becomes part of the story.
+Wyrd helps you [write a manuscript](skills/story-write-story/SKILL.md), [build a playable branching story](skills/story-interactive/SKILL.md) or workshop a single scene. You decide what becomes part of the story.
 
 ## Start with a request
 
 Ask in ordinary language. Give the premise, constraints and stopping point you already have.
 
 - **Start a story:** “Write a short mystery about a ferryman who takes names as payment. Show me the concept before planning.”
+- **Model a quest:** “Let me play both routes to the hearing. If I told the ferryman my real name, have him remember it when he testifies.”
 - **Work on a plot:** “The reader learns the ferryman's secret too soon. Help me move the reveal without changing the ending.”
 - **Develop a character:** “Give the ferryman a reason to refuse a fare. Show how he'd say no to his daughter.”
 - **Resume:** “Continue `.story-state/the-last-crossing/`. Show me the chapter choices I left open.”
@@ -23,7 +24,29 @@ Try “If the player spares the ferryman, what changes when they return?” for 
 
 Standalone requests don't start a manuscript or edit game data. Use Wyrd for narrative, not mechanics, balance, UI implementation or general writing. The compiler is for story chapters only.
 
-## What needs your approval?
+## Try a branching story
+
+For possible outcomes, brainstorm in chat. To play through consequences, [story-interactive](skills/story-interactive/SKILL.md) tracks how choices change later scenes, including what each character knows. Start inline. Save or revise a [YAML design](docs/interactive-narrative.md) only with your approval. This is an authoring preview, not a game runtime.
+
+From `plugins/story-engine-wyrd/`, skip setup if you have the compiler environment (Python 3.10+ and PyYAML 6.0.3). Otherwise, with a recent `uv`:
+
+```sh
+test -e .venv || uv venv .venv
+uv pip install --python .venv/bin/python -r skills/story-interactive/scripts/narrative.py
+```
+
+Check and play [The Last Bell](examples/the-last-bell.yaml), then compare two arrivals at the same landing:
+
+```sh
+.venv/bin/python skills/story-interactive/scripts/narrative.py check examples/the-last-bell.yaml
+.venv/bin/python skills/story-interactive/scripts/narrative.py play examples/the-last-bell.yaml
+.venv/bin/python skills/story-interactive/scripts/narrative.py trace examples/the-last-bell.yaml help_inez check_the_runner keep_moving
+.venv/bin/python skills/story-interactive/scripts/narrative.py trace examples/the-last-bell.yaml help_inez check_the_runner show_inez
+```
+
+In `play`, enter choice IDs. Type `:quit` to see your route. Append those IDs in order after the filename in `play` to replay your choices and continue. `check` explores up to 10,000 scene–state pairs by default (`--limit N`); exceeding the limit means the check is incomplete. A clean check tests route logic, not narrative quality or author approval.
+
+## Manuscript approvals and review
 
 1. **Concept, plan and characters.** Approve the concept, then review and approve the expanded plan. Approve each proposed character profile separately. Even a sole proposal needs your decision.
 2. **Chapter drafts.** One finished draft goes to review by default. Ask for alternatives when the difference is worth reading in full: “Show this chapter from the ferryman's perspective and from his daughter's.” You choose unless you explicitly delegate that choice. In that case the writing skill reads the finished versions and explains the tradeoff. For a quicker comparison, ask to discuss the approaches without drafting both.
@@ -37,7 +60,7 @@ The writing skill coordinates decisions, saves selected text and records outcome
 
 For a different question, explicitly request a **manuscript-only first read**: “Where did you first suspect the daughter, and what tipped you off?” A separate reader sees the prose and reader-facing headings without the plan, conversation or prior findings. This reveals what comes through on the page, but can't check the text against your intentions. Both reads are informational: they don't edit files, block progress or replace scheduled reviews.
 
-## Find and resume a story
+## Find and resume a manuscript
 
 Give the story directory, even before planning, or the path to its `PLAN.md`. Files appear as work progresses:
 

@@ -25,4 +25,6 @@ Browse the directories below relative to this file. Check the actual filenames a
 
 The [reference loader](../SKILL.md) locates material. The standalone [plot](../../story-plan-plot/SKILL.md) and [character](../../story-develop-character/SKILL.md) workshops adapt to the author's request without starting a story.
 
-For story creation, approvals and saving, follow [story-write-story](../../story-write-story/SKILL.md). For file layouts and metadata, use the [story bible schema](../../../docs/story-bible-schema.md). The [review skill](../../story-review-story/SKILL.md) defines review behavior. Library examples don't set workflow requirements.
+For authored game narratives that track state across choices, [story-interactive](../../story-interactive/SKILL.md) covers decision graphs, conditional storylets, route validation, saving and resuming interactive work.
+
+For manuscript creation, approvals and saving, follow [story-write-story](../../story-write-story/SKILL.md). For manuscript file layouts and metadata, use the [story bible schema](../../../docs/story-bible-schema.md). The [review skill](../../story-review-story/SKILL.md) defines review behavior. Library examples don't set workflow requirements.
