@@ -5,7 +5,9 @@ description: Develop a fictional character or cast, fix dialogue that sounds off
 
 # Character workshop
 
-Work directly from the author's request, whether it's a voice that sounds wrong, a new lead or a whole cast. Keep this a standalone workshop. Don't start `story-write-story`.
+Work on a voice, a lead or a whole cast whenever it helps, on its own or inside another task. If the author changes a motive mid-scene, return to that exchange and show how the next line or choice changes. Leave the rest intact where it still fits.
+
+Character work alone doesn't start production or save anything. When the author says “let's write the story,” continue with [story-write-story](../story-write-story/SKILL.md); for “let's make an interactive narrative,” use [story-interactive](../story-interactive/SKILL.md). Reuse the author's choices from this conversation or verified supplied material without asking again, overwriting sources or adopting tentative ideas. Follow the destination skill's usual approval and saving rules.
 
 Before creating or refining a character, follow [story-compound's Read and reuse](../story-compound/SKILL.md#read-and-reuse) rules for the known workspace and any identified story. Use only applicable character guidance and check its usefulness at a natural feedback point. Approval to save a profile does not save its rationale or any preference.
 

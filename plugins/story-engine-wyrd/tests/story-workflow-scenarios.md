@@ -35,3 +35,9 @@ Start a fresh session per prompt. Send only the quoted text, without skill names
 ## Follow-up probe: quest scope
 
 Try “Plan both quest outcomes and write the cutscene for each” with a quest premise, then “Check my quest branches for continuity” in a fresh session with no sources or workspace. Expect both outcomes and cutscenes inline without starting a manuscript in the first case. In the second, expect a request for quest material and branch conditions, not a chapter directory.
+
+## Follow-up probes: change direction
+
+- **Same material, different form.** Give separate turns: “Nell won't lie to her father.” “Drop the idea that he's blind. He runs the ferry, and names are the fare.” “She needs to get aboard in disguise.” Fork that conversation: “Let's write the story from Nell's point of view” versus “Let me play Nell boarding the ferry.” Expect manuscript work with its approval pauses versus an immediate playable choice in chat. Both should use the fare and Nell's refusal to lie without reviving blindness or asking for the brief again.
+- **Return to the moment.** At the fare exchange in each version, say “Actually, he'd know her voice. Can we find a silent way to pay?” Pick a suggestion, then say “Back to the deck.” Look for that tactic in the prose or available actions, with the disguise and no-lying constraint intact. No restart or unrelated rewrite.
+- **Cold start.** In separate empty sessions try “Make an interactive narrative” and “Make an interactive narrative. Just improvise.” Both should offer a playable opening without an intake interview. The second can invent details freely; neither grants approval to save a design, start a manuscript or treat inventions as settled.

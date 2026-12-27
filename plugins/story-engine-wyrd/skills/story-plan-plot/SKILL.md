@@ -1,15 +1,17 @@
 ---
 name: story-plan-plot
-description: Outline a story, fix a plot hole or figure out what happens next when the author is stuck. For branching quests and alternate endings, trace the story consequences of player choices rather than balancing gameplay.
+description: Develop a story concept, invent an original world, outline a plot, fix a plot hole or find the next turn when stuck. For branching quests and alternate endings, trace the story consequences of player choices rather than balancing gameplay.
 ---
 
 # Plot workshop
 
-Help the author find a way forward, from a single awkward transition to a whole outline. Work directly from the request and available material. Stay in planning mode. Don't start `story-write-story`.
+Explore a premise, world or plot on its own or as part of work already underway. If the author wants a setting, try inventing a custom and showing what happens when someone breaks it. No plot or format needed.
+
+Workshop requests alone don't start production or save anything. Follow the author's next request: “let's write the story” goes to [story-write-story](../story-write-story/SKILL.md), “let's make an interactive narrative” to [story-interactive](../story-interactive/SKILL.md). Reuse the author's choices from this conversation or verified supplied materials without asking again, overwriting sources or adopting tentative ideas. Follow the destination skill's usual approval and saving rules.
 
 Brainstorm quests, player choice consequences and alternate endings right here, with no setup. If the author asks to build a persistent decision graph, define conditions for reusable storylets or explore and validate routes against game state, [story-interactive](../story-interactive/SKILL.md) can model that work instead of a linear outline.
 
-Before planning or refining the plot, follow [story-compound's Read and reuse](../story-compound/SKILL.md#read-and-reuse) rules for the known workspace and any identified story. Use only applicable plot guidance and check its usefulness at a natural feedback point. Approval to save an outline does not save its rationale or any preference.
+Before developing a concept, original world or plot, follow [story-compound's Read and reuse](../story-compound/SKILL.md#read-and-reuse) rules for the known workspace and any identified story. Use only applicable guidance and check its usefulness at a natural feedback point. Approval to save an outline does not save its rationale or any preference.
 
 Keep established events, world rules and author decisions distinct from your inferences and proposals. Work in the author's original world as readily as a library setting. For a named library world or lens, find the actual file through [the reference library](../story-engine-reference/SKILL.md). A lens shapes reader expectations without changing what's possible. Consult format notes or `../story-engine-reference/story/theory/theory-narrative-structure.md` only when useful.
 
@@ -26,7 +28,7 @@ Choose the approach that fits:
 
 When two routes genuinely compete, show how they play out. “If she reports the theft, the inquiry exposes her forged signature. If she replaces the cash, her brother knows she found out and can ask her to cover for him again. I'd use the second route to keep the suspense inside the family.” If the intended effect is still unclear, ask about it: “Whose reaction do you want us waiting for, the auditor's or her brother's?”
 
-## Return the requested plan
+## Match the request
 
 Match the author's form and scale. A local fix can stop at the revised link. In a braided outline, show where one thread changes how another reads. For chapter plans, carry consequences and unfinished business across breaks. Use a named structure when it serves the request. On revision, follow the author's change through the affected material and leave settled choices alone.
 

@@ -18,6 +18,10 @@ Use [story-plan-plot](skills/story-plan-plot/SKILL.md) or [story-develop-charact
 
 Bring your own setting or draw on the [story-engine-reference](skills/story-engine-reference/SKILL.md) library. Its worlds, genre lenses, formats and craft notes are optional resources. For example, ask for a mystery in Hope's Reach or use the mystery lens in your own world.
 
+Suppose you've worked out that the ferry takes names as payment and the ferryman's daughter needs to cross in disguise. Say “Let's write the story from her point of view” or “Let me play her as she steps aboard.” Either way, you can interrupt: “Wait, he'd know her voice. Let's work out how she pays without speaking, then go back to the deck.”
+
+You don't need to call each skill or repeat settled choices in the conversation. Starting from scratch? “Make an interactive narrative” gets you a provisional opening you can play right away. Even “just improvise” leaves manuscript approvals and permission to save a design with you.
+
 ## Writing for games
 
 Try “If the player spares the ferryman, what changes when they return?” for quest planning, “Give him a nervous bark when the guards pass” for character voice, or “Write the cutscene and the note he leaves behind” for text in chat. Ask about existing lore, or supply both routes and ask, “Where does he know something the player only told him on the other path?”

@@ -1,17 +1,19 @@
 ---
 name: story-interactive
-description: Build, play through or resume a branching game quest or tabletop story where earlier choices change later encounters. “Make the innkeeper remember what we did.” “Check my storylets for broken links and choices no one can reach.”
+description: “Let's make an interactive narrative.” Build, play through or resume a branching game quest or tabletop story where earlier choices change later encounters. “Make the innkeeper remember what we did.” “Check my storylets for broken links and choices no one can reach.”
 ---
 
 # Design a story that remembers
 
 Use this model when the author wants to work with changing story conditions and playable routes. Stay engine-neutral. Don't start a manuscript, compile chapters, integrate a runtime or edit game data.
 
-For a one-off request, use the existing workshop that fits: `story-plan-plot` for possible outcomes, `story-develop-character` for voice, `story-write-story` for a cutscene, `story-review-story` for continuity in supplied scenes. For mixed work, keep the routes here. Draw on those skills and `story-engine-reference` as needed, and `game-design` for player decisions and mechanics. Don't restart or bounce between workflows.
+For a one-off request, use the existing workshop that fits: `story-plan-plot` for possible outcomes, `story-develop-character` for voice, `story-write-story` for a cutscene, `story-review-story` for continuity in supplied scenes. Draw on those skills and `story-engine-reference` as needed, and `game-design` for player decisions and mechanics. Write focused route prose inline here. Switch to `story-write-story` when the author asks for a linear story; playing a route doesn't make it canon.
 
 ## Try a choice
 
-Start with the author's premise and settled decisions. Offer a playable moment in chat, not an intake form. By default, track choices and state in the conversation without creating any file. To rewind, replay the retained choices from the start. Ask only about consequential uncertainties. Keep proposals distinct from canon; let the author settle what sticks.
+With no brief, invent a provisional opening and offer a playable choice right away. No interview or development sequence required. If the author has already chosen a premise, world rule, character or other detail in conversation or validated sources, put it to work in the options and consequences instead of recapping or asking again. Keep alternatives separate from settled decisions.
+
+Track choices and state in chat by default, without creating files. The author can pause mid-play to change a relationship, for example. Revisit affected lines and options, then replay retained choices from the start to return to the live moment. Preserve unaffected decisions. If a choice no longer works or its meaning changed, stop there and let the author choose with only what the player knows.
 
 - Give the player a reason to want each option and enough information to anticipate a tradeoff. Show an immediate response and let something matter later, even if the paths meet again.
 - Track only differences that change what someone can say, do or encounter. Separate world truth, player discoveries and each character's knowledge. A relationship can turn on a promise; a deadline may need only “before dusk” and “after dusk.”
