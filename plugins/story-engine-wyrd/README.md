@@ -2,9 +2,21 @@
 
 <img src="assets/logo.svg" width="120" align="right" />
 
-Wyrd helps you [write a manuscript](skills/story-write-story/SKILL.md), [build a playable branching story](skills/story-interactive/SKILL.md) or workshop a single scene. You decide what becomes part of the story.
+Wyrd helps you [write nonfiction](#write-nonfiction), [develop a fiction manuscript](skills/story-write-story/SKILL.md), [build a playable branching story](skills/story-interactive/SKILL.md) or workshop a single scene.
 
-## Start with a request
+## Write nonfiction
+
+Start anywhere in an essay, article, newsletter, explainer, opinion piece or personal narrative. Bring a question, notes or a paragraph that doesn't sound like you. Work in chat without setting up a persona, research file or manuscript approval sequence.
+
+- **Find the angle** with [writing-develop](skills/writing-develop/SKILL.md): “Interview me about our library's late hours. What would a parent want to know before deciding whether to go?”
+- **Jump straight to prose** with [writing-nonfiction](skills/writing-nonfiction/SKILL.md): “Just draft the newsletter. We're open until eight on Thursdays. Keep my line: ‘You can come after dinner.’”
+- **Get a read-only critique** with [writing-review](skills/writing-review/SKILL.md): “Where does my argument outrun the evidence? Where do I start sounding like a press release?”
+
+Move between requests without repeating settled choices. Research can fill evidence gaps as needed. Wyrd shouldn't invent facts, findings, quotes or first-person experiences and beliefs. For a judgment call, ask explicitly: “Bring in Virelan to weigh whether we should lead with the turnout figures.” You decide: “Lead with the hours. Revise only the opening.”
+
+Feedback on this piece stays in the conversation. To reuse it, try [writing-compound](skills/writing-compound/SKILL.md): “For family newsletters, use everyday language and give the visit details first. Show me what you'd save.” Separating voice, editorial standards and audience takes inspiration from [Every's Compound Writing](https://every.to/guides/compound-writing). Saving guidance requires separate, explicit approval of the exact change and destination, `.writing-state/author-guidance.md`, apart from fiction's `.story-state/`.
+
+## Start a story
 
 Ask in ordinary language. Give the premise, constraints and stopping point you already have.
 
@@ -26,7 +38,7 @@ You don't need to call each skill or repeat settled choices in the conversation.
 
 Try “If the player spares the ferryman, what changes when they return?” for quest planning, “Give him a nervous bark when the guards pass” for character voice, or “Write the cutscene and the note he leaves behind” for text in chat. Ask about existing lore, or supply both routes and ask, “Where does he know something the player only told him on the other path?”
 
-Standalone requests don't start a manuscript or edit game data. Use Wyrd for narrative, not mechanics, balance, UI implementation or general writing. The compiler is for story chapters only.
+Standalone requests don't start a manuscript or edit game data. Game mechanics, balance, UI implementation and ordinary correspondence fall outside Wyrd. The compiler is for story chapters only.
 
 ## Try a branching story
 
@@ -50,7 +62,7 @@ Check and play [The Last Bell](examples/the-last-bell.yaml), then compare two ar
 
 In `play`, enter choice IDs. Type `:quit` to see your route. Append those IDs in order after the filename in `play` to replay your choices and continue. `check` explores up to 10,000 scene–state pairs by default (`--limit N`); exceeding the limit means the check is incomplete. A clean check tests route logic, not narrative quality or author approval.
 
-## Manuscript approvals and review
+## Fiction manuscript approvals and review
 
 1. **Concept, plan and characters.** Approve the concept, then review and approve the expanded plan. Approve each proposed character profile separately. Even a sole proposal needs your decision.
 2. **Chapter drafts.** One finished draft goes to review by default. Ask for alternatives when the difference is worth reading in full: “Show this chapter from the ferryman's perspective and from his daughter's.” You choose unless you explicitly delegate that choice. In that case the writing skill reads the finished versions and explains the tradeoff. For a quicker comparison, ask to discuss the approaches without drafting both.

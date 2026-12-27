@@ -5,6 +5,8 @@ description: Draft a story, continue a scene or chapter from existing prose or n
 
 # Write a story with the author
 
+For a true personal story or narrative nonfiction, use `writing-nonfiction` unless the author asks to fictionalize it.
+
 “Let's write the story” means build on what the author has settled in conversation or validated materials. Make that concept, world, cast and constraints the substance of relevant `creator` briefs and candidates. Explore only open choices; don't restart brainstorming, require workshops or revive discarded proposals. When the author revisits one idea, show what changes downstream and keep unaffected decisions.
 
 **Choose the form.** For interactive narratives, including persistent story models, state-dependent quest graphs, storylets and route validation or replay, use `story-interactive` instead of manuscript setup. A played branch isn't linear canon unless the author adopts it. For manuscript creation, continuation or work on an existing Wyrd manuscript, follow the workflow below. Neither prior creative work nor “just run with it” approves stored artifacts, resolves pending choices or waives review gates.
