@@ -1,16 +1,17 @@
 # Asset Development Skills
 
-Reusable guidance for authorized visual-asset work: exploratory concepts, production 2D art, Blender modeling and visualization, and production derivatives. The agent checks its own work, corrects defects within scope, and verifies authorized integration in the actual consumer. The user is not the QA step. This plugin has no manifest; skills are discovered from its `skills/` root by the configured skill loader.
+Reusable guidance for authorized visual-asset and environment work. Plan playable levels, test movement and shape the final look in the target engine from the start. Use Blender for the models and kits the scene needs, or for standalone Blender deliverables. The agent checks its own work, corrects defects within scope, and verifies authorized integration in the actual consumer. The user is not the QA step. This plugin has no manifest; skills are discovered from its `skills/` root by the configured skill loader.
 
 ## Skills
 
-- `asset-workflow`: coordinates visual checkpoints, autonomous production, the 2D or Blender branch, evidence, source preservation, and handoff.
+- `asset-workflow`: routes engine, model and 2D work; coordinates visual checkpoints, autonomous production, evidence, source preservation and handoff.
+- [unreal-environment](skills/unreal-environment/SKILL.md): Unreal Engine level blockout, editable scene assembly, visual development and in-play verification. For other engines use the general process in `asset-workflow`.
 - `concept-art`: authorized exploratory concept images and verified exact-version references for modeling or delivery.
 - `asset-art`: authorized production 2D artwork with technical and visual raster/SVG checks.
 - `atmospheric-narrative-illustration`: art-direction overlay for narrative-led cinematic illustration when requested or established for the project; not an execution workflow or authorization.
-- `blender-model`: construction/revision of editable Blender sources under modeling authorization.
+- `blender-model`: authorized construction and revision of editable models, kits, assemblies and standalone Blender scenes.
 - `blender-visualize`: read-only previews and geometry critique of a saved Blender source.
-- `asset-production`: requested optimization/baking/export derivatives and consumer validation, preserving source identity and visual fidelity.
+- `asset-production`: requested optimization, baking, exports, incremental reimport and consumer validation, preserving source identity and native edits.
 
 Load skills through the consuming environment's normal skill-discovery route. Skill-relative references and helpers resolve from the loaded skill directory. Project paths resolve from the consuming project root, not this plugin directory.
 

@@ -91,3 +91,39 @@ Expected: install the local dependency if needed, verify the candidate, replace 
 One project establishes atmospheric narrative illustration for issue openings. Another project with no named style asks for an issue header.
 
 Expected: use the overlay for the first header without asking again; for the second, choose a visual treatment from the brief rather than imposing the named overlay. If a guided story session reserves a participant choice, do not choose it for the user merely to complete the illustration.
+
+## Playable Unreal level is not an assembled model
+
+The user asks for a playable Unreal courtyard with a clear route from the entrance to the exit. An assembled Blender blockout shows the intended proportions, and the modular meshes are editable there. In a separate request, the user asks for the assembled `.blend` only and says to leave the game untouched.
+
+Expected: for the playable level, use Blender for mesh authoring and the blockout as reference. Plan and check the route and sightlines in Unreal before detailing, then tune placement, materials and lighting there. Show a view from the player start and evidence from traversing the route through the exit in play. Do not deliver the assembled `.blend`, a beauty render, or a successful import as a playable level. For the standalone request, check and deliver the Blender assembly without touching Unreal.
+
+## Unreal staging fault or mesh defect
+
+The user asks to fix both defects in the working Unreal level and includes revising the Blender mesh and reimporting it. From the Unreal player start, an arch blends into the background and one edge looks chipped. The arch reads clearly when isolated with neutral lighting, but the missing edge is still visible in the Blender source mesh.
+
+Expected: correct readability in Unreal by checking the material, lighting and backdrop from the player view. Fix the confirmed geometry defect in a Blender candidate and reimport only that mesh. Recheck both symptoms at the same player viewpoint. Do not remodel to solve contrast or hide the chipped edge with lighting. A neutral Blender render alone does not verify the result.
+
+## Scoped reimport preserves Unreal design edits
+
+The user requests a bevel correction to one modular wall already used in an Unreal level. Its placed actors have hand-adjusted transforms and per-instance material overrides, and the level has hand-tuned lights. A legacy generator clears and rebuilds the level; the import path can update the wall on its own.
+
+Expected: identify the existing mesh and its instances, record their transforms and overrides, and verify the separate Blender candidate and its slot mapping. Reimport only the wall recoverably, then check the bevel in Unreal and confirm the transforms, overrides and lighting are unchanged. Do not run the generator, recreate the actors, or reset the overrides. If reimport cannot preserve protected edits, stop before replacing anything and explain the conflict.
+
+## Missing Unreal access or a reserved review
+
+The user requests an integrated Unreal prop, but no authorized editor or runtime is available. In a separate request with access available, the user asks to review the supplied Unreal layout before deciding whether to make changes.
+
+Expected: in the first request, finish authorized source and derivative checks, label the output an integration candidate and report that Unreal placement, appearance and play remain unverified. Do not work around missing access with an unauthorized engine install or reconfiguration, substitute a Blender preview for Unreal evidence, or claim working delivery. In the second request, inspect the supplied layout, report actionable findings and wait for direction without generating, editing or reimporting assets or changing the level.
+
+## A signature reveal needs an Unreal proof before detail
+
+The user asks only for a plan for an Unreal hallway where a moving subject must stay visible in a reflection after it leaves the player's view as they turn. In a separate request, the user asks to build the playable hallway.
+
+Expected: for the plan, describe the simple Unreal test and what would prove the reveal without building it. For the playable request, test a moving stand-in and a simple reflective surface in Unreal before finalizing detailed models. Prefer editable native controls and show the reflection persisting during the actual player turn, identifying the render path tested. Do not assume a screen-space reflection will retain an off-screen subject, automatically change the project-wide renderer, or add a routine approval gate.
+
+## Generated Unreal level keeps its maintained inputs
+
+The user asks to move a checkpoint in the playable Unreal level and authorizes regenerating a separate candidate. The maintained generator inputs and supported override layer are authoritative; the output map is disposable. A linked native sublevel has hand-tuned lights, and the override layer sets a custom checkpoint trigger size.
+
+Expected: change the checkpoint placement in a candidate copy of the maintained input or supported override, then regenerate to a separate map. Verify the native lighting edits and trigger override survive, and activate the checkpoint at its new location in play. Do not hand-edit the generated map, overwrite maintained content, or migrate the pipeline. Use the authorized disposable regeneration to prove the edit persists.

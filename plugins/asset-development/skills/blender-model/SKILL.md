@@ -1,6 +1,6 @@
 ---
 name: blender-model
-description: Build or revise a requested editable Blender asset using inspected concept direction, with reproducible scripts when required by the task or consumer.
+description: Build or revise editable Blender models, modular kits, assemblies and standalone Blender scenes using inspected concept direction. Use the target engine for playable level design and appearance.
 ---
 
 # Blender model craft
@@ -15,13 +15,15 @@ Read [asset-workflow](../asset-workflow/SKILL.md) first. This skill owns constru
 
 ## Build for shape
 
-Plan at game/consumer distance: dominant silhouette, proportion landmarks, negative spaces and form hierarchy. For complex multi-assembly scenes, map the complete composition and scope, identify connected assembly owners/interfaces and reference authority, and review a full-scene blockout before detailing. Component concepts clarify parts of the whole; don't silently omit secondary elements or substitute a component study for the complete composition. Concepts guide design and are not pixel contracts unless the user requests exact matching. Check multiple views and intended camera before detail; iterate from the latest accepted aggregate and compare actual renders to the selected reference. Consumer constraints may inform feasibility, but resolve material visual tradeoffs explicitly rather than silently reducing the target.
+Within authorized level work, build individual assets or modular kits to the dimensions and views tested in-engine. Test joins and assembly fit locally; leave world placement, sightlines and final appearance in the engine. For a standalone Blender scene or complex assembled asset, map the complete composition and scope, identify connected assembly owners/interfaces and reference authority, and review the whole blockout before detailing. Component studies do not replace the whole or excuse missing secondary elements.
+
+Plan at consumer distance: dominant silhouette, proportion landmarks, negative spaces and form hierarchy. Concepts guide design and are not pixel contracts unless the user requests exact matching. Check multiple views and intended camera before detail; iterate from the latest accepted aggregate and compare actual renders to the selected reference. Consumer constraints may inform feasibility, but resolve material visual tradeoffs explicitly rather than silently reducing the target.
 
 - Build coherent forms with deliberate mesh flow/topology where silhouette or deformation warrants. Use curves for continuous paths; control bevels, endpoints and joins. Apply bevels, weighted normals, subdivision and supporting loops selectively; document modifier choices for target pipeline.
 - Primitives are useful starting stock, not a finished design language. Avoid uniform disconnected blunt primitives; intentionally shape transitions, taper, joints, overlap, contours and scale. Join/intersect where the design calls for unified mass; separate only where it reads as a designed component.
 - Inspect topology, normals, smoothing boundaries, inappropriate open/non-manifold edges, self-intersections, thin surfaces and shading artifacts. Prefer economical geometry; avoid hidden detail with no intended-view benefit.
-- Preserve meaningful material assignment/separation and export structure. Keep procedural nodes understandable; do not assume Blender shaders map identically to glTF/consumer. Model renders are geometry evidence, not final material presentation. Avoid relying on color alone for gameplay meaning.
-- Give names, collections, origins, scale, transforms, units and orientation purpose; separate logical editable parts, not incidental faces.
+- Supply usable UVs, masks, material slots and rig data as required. Keep procedural nodes understandable; preview shaders clarify material roles, not final runtime shading. Avoid relying on color alone for gameplay meaning.
+- Give names, collections, local pivots, scale, transforms, units and orientation purpose; separate logical editable parts, not incidental faces. Preserve established snap points, slot names/order and export structure across revisions.
 
 ## Editable source and reproducibility
 
@@ -32,7 +34,7 @@ Plan at game/consumer distance: dominant silhouette, proportion landmarks, negat
 
 ## Export, safety and handoff
 
-- Keep `.blend` authoritative. Requested GLB/glTF exports are included in delivery scope, including candidate exports for evaluation; do not ask again. Inspect installed exporter options rather than guessing flags; use explicit selection, modifier/material/transform settings for consumer.
+- Keep `.blend` authoritative for the model. Requested exports (including GLB/glTF when specified) and candidate exports for evaluation are included in delivery scope; do not ask again. Inspect installed exporter options rather than guessing flags; use explicit selection, modifier/material/transform settings for consumer.
 - Verify orientation, scale, origin and normals after export in the intended consumer when consumer work is in scope. Check supported materials, textures, transparency and emissive behavior. Correct and recheck within scope. An attractive Blender render does not prove consumer appearance; Cycles is not the runtime renderer.
 - Report stable source, optional generator/tools, concept and authorized export paths, measured bounds/scale, useful object counts, tool/version, assumptions, technical caveats and approval status. Keep logs/intermediates bounded and outside the maintained package unless needed to explain failure or substantiate approval.
 - Use Blender background Python for scripted work with bounded timeout; capture stdout/stderr and actual exit code. On failure/timeout, report it, preserve partial outputs for diagnosis, inspect paths before cleanup; clean only specific temporary files/processes started. Never blanket-kill processes. Diagnose before retrying; existing/partial output is not success.

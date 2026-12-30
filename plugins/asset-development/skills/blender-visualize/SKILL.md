@@ -1,6 +1,6 @@
 ---
 name: blender-visualize
-description: Render and inspect an authorized saved Blender project for visual critique without modifying its source model.
+description: Render and critique saved Blender models, kits, assemblies and standalone scenes read-only. Judge playable environments in the target engine instead.
 ---
 
 # Blender visualization and inspection
@@ -12,7 +12,8 @@ Read [asset-workflow](../asset-workflow/SKILL.md) first. This skill renders exis
 - Rendering and inspection are included in requested modeling work. Identify the saved `.blend`, direction and review purpose; select suitable cameras, diagnostic angles and output directory when not specified.
 - Use absolute source path and record modification time or checksum before rendering. Source is read-only: do not save, pack, relink, alter materials/geometry/cameras or resave as a side effect.
 - Ask only when a consequential visual choice cannot be resolved from the direction; routine camera, lens, scale and composition choices are agent-owned. References are evidence, not ground truth. Keep project direction separate from reusable visualization practice.
-- Use the specified comparison view when supplied and neutral/restrained lighting for model review, with audience/context views when needed to assess the complete composition. Render actual saved geometry; generated reference/concept imagery is not a model render. These are visual evidence, not final-product/runtime-fidelity proof. Inspect/present actual images. Assess silhouette, proportions, construction, detail, topology and geometry defects. Lighting, emission, bloom, exposure, tone mapping, reflections or final material alone need not trigger geometry revisions; preserve material separation and report appearance caveats. Keep shape/structural checks distinct from aesthetic assessment and approval. Final appearance is assessed separately in the consumer. Do not beautify or hide failures.
+- Use the specified comparison view when supplied and neutral/restrained lighting for model review, with context views for complete assemblies and standalone scenes. Render actual saved geometry; generated reference/concept imagery is not a model render. Inspect/present actual images. Assess silhouette, proportions, construction, detail, topology, joins and material separation. Keep shape/structural checks distinct from aesthetic assessment and approval. Do not beautify or hide failures.
+- For a game asset, use these views to isolate model defects, not to direct scene polish. A broken seam may be a mesh defect; a seam visible only under runtime shading warrants checking the import and engine material first. Judge scene composition, lighting, effects and movement in-engine, not from a Blender reconstruction.
 - Render separate labeled diagnostics as needed: front/three-quarter silhouette and useful side/back; neutral material/shape view; wireframe/topology or orthographic only for a specific diagnostic. Use temporary copy or separately generated scene state, never alter source. Do not overwrite comparison image; distinguish diagnostics from gameplay truth. Blender output does not promise consumer appearance.
 - Verify asset in frame and not clipped; confirm projection, lens, aspect, framing and side. Check how emission/transparency/shadows/tone mapping/color management/reflections affect shape. Use smallest meaningful resolution/sample count; do not add dependencies or change system settings. Keep views within the requested scope.
 
