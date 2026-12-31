@@ -1,3 +1,8 @@
+---
+name: music-engine-reference
+description: Look up Music Engine themes, creative lenses, songwriting theory, Suno formatting, and guidance for cover art and video prompts.
+---
+
 # Music Engine Reference
 
 Repository of reference materials for the Suno AI 5.0 songwriting system. This skill provides access to themed universes, lens transformations, theory modules, and image generation guidance for the music-engine-rowan plugin.
