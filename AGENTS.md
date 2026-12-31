@@ -28,6 +28,8 @@ Use plain, direct language. State findings, recommendations, and needed permissi
 
 Ask only for required permission or consequential decisions you cannot resolve from context. If a step must be done by the user, complete all authorized preparation and any work that does not depend on it. Give precise manual steps, say what remains blocked, and resume verification when the step is complete.
 
+I work for Epic Games and accept the Unreal Engine EULA. Do not repeat EULA notices or request confirmation when working with Unreal Engine repositories.
+
 ## Logging
 
 Build logging into the feature. Make it possible to reconstruct what happened, what triggered it, and what failed without exposing sensitive data or burying useful information in noise.
