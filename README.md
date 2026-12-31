@@ -41,25 +41,17 @@ node scripts/setup-opencode.mjs --apply
 
 On Windows, run the same Node commands in PowerShell from the checkout:
 
-<<<<<<< Updated upstream
-| Installed path | Repository source |
-| --- | --- |
-| `AGENTS.md` | `AGENTS.md` |
-| `oh-my-opencode-slim/` | `omo-slim-agents/` |
-| `oh-my-opencode-slim.json` | `config/oh-my-opencode-slim.json` |
-=======
 ```powershell
 Set-Location "$env:USERPROFILE\.agents"
 node scripts/setup-opencode.mjs
 node scripts/setup-opencode.mjs --apply
 ```
->>>>>>> Stashed changes
 
 Setup registers skill roots directly from the checkout. The integration differs by platform:
 
 | Repository source | Linux | Native Windows |
 | --- | --- | --- |
-| `COMMON.md` | Global `AGENTS.md` symlink | Direct `instructions` entry |
+| `AGENTS.md` | Global `AGENTS.md` symlink | Direct `instructions` entry |
 | `omo-slim-agents/` | `oh-my-opencode-slim/` symlink | `oh-my-opencode-slim/` directory junction |
 | `config/oh-my-opencode-slim.json` | `oh-my-opencode-slim.json` symlink | Installed copy; refresh with `node scripts/setup-opencode.mjs --apply --refresh-slim` |
 
@@ -103,11 +95,9 @@ See the [agent guide](omo-slim-agents/README.md) for prompt ownership and preced
 
 ## Maintaining the toolkit
 
-<<<<<<< Updated upstream
-Edit shared guidance in `AGENTS.md`, roster settings in `config/oh-my-opencode-slim.json`, and prompt text in `omo-slim-agents/`. Skills keep their instructions in `SKILL.md` alongside supporting resources. Preview setup again after adding skills or moving the checkout, and restart OpenCode after config or prompt changes.
-=======
-Edit shared guidance in `COMMON.md`, roster settings in `config/oh-my-opencode-slim.json`, and prompt text in `omo-slim-agents/`. Skills keep their instructions in `SKILL.md` alongside supporting resources. Preview setup again after adding a skill collection or moving the checkout. On Windows, refresh the installed Slim JSON after changing the roster.
->>>>>>> Stashed changes
+Edit shared guidance in `AGENTS.md`, roster settings in `config/oh-my-opencode-slim.json`, and prompt text in `omo-slim-agents/`. Skills keep their instructions in `SKILL.md` alongside supporting resources.
+
+Preview setup again after adding a skill collection or moving the checkout. On Windows, run `node scripts/setup-opencode.mjs --apply --refresh-slim` after changing the roster. Restart OpenCode after configuration or prompt changes.
 
 Run the isolated OpenCode setup tests with:
 
